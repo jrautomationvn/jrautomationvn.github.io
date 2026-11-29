@@ -22,7 +22,7 @@
     maps: "https://www.google.com/maps/search/?api=1&query=16i%20%C4%90%C6%B0%E1%BB%9Dng%20Hi%E1%BB%87p%20Th%C3%A0nh%2013%2C%20T%C3%A2n%20Th%E1%BB%9Bi%20Hi%E1%BB%87p%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh"
   };
   var Z = "Zalo " + C.phone;
-  var W30 = "bảo hành trọn gói 30–60 ngày";
+  var W30 = "bảo hành trọn gói: đồ án môn học 30 ngày, đồ án tốt nghiệp 60 ngày";
 
   /* Câu trả lời cho việc cần chủ shop báo trực tiếp (chưa có trên web) */
   function owner(lead) {
@@ -32,13 +32,13 @@
   /* Câu hỏi nối tiếp đang nói về đồ án PLC, HMI */
   function isPlc(ctx) {
     var h = ctx.hit || {};
-    return !!(h.plc || h.hmi || h.study || h.plcsim || h.plcbrand || h.plcdeliver) || ctx.last === "plc";
+    return !!(h.plc || h.hmi || h.study || h.plcsim || h.plcbrand || h.plcdeliver || h.thuyetminh) || ctx.last === "plc";
   }
 
   function priceText(ctx) {
     var t = "Dạ, giá bên em báo riêng theo từng yêu cầu, rõ ràng trước khi làm. Trên web anh/chị không phải thanh toán gì.";
     var h = ctx.hit || {};
-    var topic = h.plc || h.hmi || h.study || h.plcsim || h.plcbrand || h.plcdeliver ? "plc"
+    var topic = h.plc || h.hmi || h.study || h.plcsim || h.plcbrand || h.plcdeliver || h.thuyetminh ? "plc"
       : h.buy || h.upgrade || h.features || h.gift || h.kids ? "store"
       : h.repair || h.server || h.battery || h.wifi || h.charging || h.screen || h.wheels || h.recovery ? "repair"
       : h.ai || h.dog || h.car || h.loona || h.esp32 ? "ai" : ctx.last;
@@ -374,7 +374,7 @@
     { id: "hmi", q: "Giao diện HMI", topic: "plc", w: 1.3,
       k: ["hmi", "weintek", "easybuilder", "easy builder", "man hinh hmi", "giao dien hmi", "man hinh cam ung", "man hinh dieu khien", "wincc", "scada", "giao dien dieu khien"],
       ex: ["làm giao diện HMI không", "thiết kế màn hình HMI weintek", "HMI kết nối PLC siemens", "làm easybuilder pro được không", "vẽ màn hình cảm ứng cho máy", "làm scada cho đồ án", "hmi hiển thị số lượng sản phẩm", "có làm wincc không"],
-      a: "Dạ, bên em làm giao diện <b>HMI Weintek</b> bằng EasyBuilder Pro, nối với PLC Siemens S7-1200: nút chạy dừng, chọn chế độ Auto, Manual, trạng thái máy, báo lỗi, bộ đếm sản phẩm, công thức. HMI mô phỏng được trên máy tính trước khi có màn hình thật.<br><br>HMI hãng khác (ví dụ WinCC của Siemens) anh/chị nhắn trước để em xem có nhận được không ạ. Đồ án " + W30 + ".",
+      a: "Dạ, bên em làm giao diện <b>HMI Weintek</b> bằng EasyBuilder Pro, nối với PLC Siemens S7-1200: nút chạy dừng, chọn chế độ Auto, Manual, trạng thái máy, báo lỗi, bộ đếm sản phẩm, công thức. HMI mô phỏng được trên máy tính trước khi có màn hình thật.<br><br>HMI hãng khác (ví dụ WinCC của Siemens) anh/chị nhắn trước để em xem có nhận được không ạ. Đồ án được " + W30 + ".",
       act: ["plcForm", "plc", "zalo"], chips: ["plc", "plcdeliver", "price"] },
     { id: "plcsim", q: "Không có PLC thật thì sao?", topic: "plc", w: 1.5,
       k: ["plcsim", "mo phong", "khong co plc", "chua co plc", "khong co may that", "chua co may that", "khong co mo hinh", "chua co mo hinh", "chua lap mo hinh", "chay thu tren may tinh", "test tren may tinh", "chay tren may tinh", "chay tren laptop", "tren laptop", "gia lap", "simulation", "khong co phan cung", "khong co thiet bi", "plc that"],
@@ -387,10 +387,15 @@
       a: "Dạ, thế mạnh bên em là <b>PLC Siemens S7-1200</b> lập trình bằng TIA Portal và <b>HMI Weintek</b>. Với PLC, HMI hãng khác (Mitsubishi, Omron, Delta...) hoặc dòng Siemens khác, anh/chị nhắn " + Z + " kèm đề bài và thiết bị để anh Tuan Cong Jr xem có nhận được không ạ.",
       act: ["zalo", "plcForm"], chips: ["plc", "plcsim"] },
     { id: "plcdeliver", q: "Bàn giao đồ án những gì?", topic: "plc", w: 1.3,
-      k: ["ban giao gi", "ban giao nhung gi", "ban giao do an", "file project", "file nguon", "source", "bang io", "luu do", "luu do thuat toan", "thuyet minh", "giai thich chuong trinh", "giai thich code", "hieu code", "hieu chuong trinh", "khi bao ve", "di bao ve", "luc bao ve", "buoi bao ve", "hoi dong", "thay co hoi", "tra loi thay", "hoi thi", "tra loi sao", "tra loi the nao", "comment", "so do network"],
-      ex: ["bàn giao đồ án gồm những gì", "có gửi file project không", "có bảng I/O và lưu đồ không", "mình không hiểu code thì bảo vệ sao", "có giải thích chương trình không", "thầy cô hỏi thì trả lời sao", "có làm thuyết minh không", "có gửi source không"],
-      a: "Dạ, khi bàn giao đồ án anh/chị nhận:<ul><li>File project TIA Portal cho PLC và file EasyBuilder Pro cho HMI.</li><li>Bảng I/O, lưu đồ thuật toán, sơ đồ từng network.</li><li>Comment tiếng Việt cho từng biến.</li><li>Phần giải thích chương trình chạy thế nào, đã test gì, để anh/chị trả lời được khi thầy cô hỏi.</li></ul>Sau bàn giao, bên em " + W30 + ". Quyển thuyết minh hay phần nội dung khác anh/chị nhắn Zalo để em xác nhận ạ.",
+      k: ["ban giao gi", "ban giao nhung gi", "ban giao do an", "file project", "file nguon", "source", "bang io", "luu do", "luu do thuat toan", "giai thich chuong trinh", "giai thich code", "hieu code", "hieu chuong trinh", "khi bao ve", "di bao ve", "luc bao ve", "buoi bao ve", "hoi dong", "thay co hoi", "tra loi thay", "hoi thi", "tra loi sao", "tra loi the nao", "comment", "so do network"],
+      ex: ["bàn giao đồ án gồm những gì", "có gửi file project không", "có bảng I/O và lưu đồ không", "mình không hiểu code thì bảo vệ sao", "có giải thích chương trình không", "thầy cô hỏi thì trả lời sao", "có gửi source không"],
+      a: "Dạ, khi bàn giao đồ án anh/chị nhận:<ul><li>File project TIA Portal cho PLC và file EasyBuilder Pro cho HMI.</li><li>Bảng I/O, lưu đồ thuật toán, sơ đồ từng network.</li><li>Comment tiếng Việt cho từng biến.</li><li>Phần giải thích chương trình chạy thế nào, đã test gì, để anh/chị trả lời được khi thầy cô hỏi.</li></ul>Bên em không nhận viết quyển thuyết minh; bảng I/O, lưu đồ và phần giải thích anh/chị dùng để tự viết. Đồ án được " + W30 + " ạ.",
       act: ["plcForm", "plc", "zalo"], chips: ["price", "plcsim"] },
+    { id: "thuyetminh", q: "Có viết thuyết minh không?", topic: "plc", w: 2,
+      k: ["thuyet minh", "quyen thuyet minh", "viet thuyet minh", "bao cao do an", "viet bao cao", "lam bao cao", "file word", "quyen do an", "viet quyen"],
+      ex: ["có viết quyển thuyết minh không", "có làm thuyết minh không", "viết luôn báo cáo đồ án được không", "làm luôn file word đồ án không", "nhận viết quyển đồ án không"],
+      a: "Dạ, bên em <b>không nhận viết quyển thuyết minh</b> ạ. Bên em làm phần chương trình PLC và giao diện HMI, bàn giao kèm bảng I/O, lưu đồ thuật toán, sơ đồ từng network và phần giải thích chương trình để anh/chị tự viết thuyết minh và trả lời khi bảo vệ.",
+      act: ["plcForm", "plc", "zalo"], chips: ["plcdeliver", "price"] },
 
     /* ---------- Mua bán, chính sách ---------- */
     { id: "price", q: "Giá bao nhiêu?", w: 1.1,
@@ -430,7 +435,7 @@
     { id: "warranty", q: "Bảo hành bao lâu?", w: 2,
       k: ["bao hanh", "bao hanh bao lau", "bao hanh do an", "sua lai mien phi", "doi tra", "doi hang", "tra hang", "doi moi", "hoan tien", "chinh sach", "giao bi hu", "nhan bi hu", "bi vo"],
       ex: ["bảo hành bao lâu", "có đổi trả không", "nhận hàng bị hư thì sao", "sửa xong có bảo hành không", "chính sách bảo hành thế nào", "hoàn tiền được không", "đồ án có bảo hành không", "giao đồ án xong chạy lỗi có sửa không"],
-      a: "Dạ, chính sách bảo hành bên em:<ul><li><b>Robot Vector</b>: bảo hành 6 tháng.</li><li><b>Sửa chữa</b>: bảo hành 6 tháng.</li><li><b>Phần mềm cho Vector và phần mềm AI</b>: bảo hành 3 tháng.</li><li><b>Lập trình PLC & HMI cho đồ án</b>: bảo hành trọn gói 30–60 ngày, thời hạn cụ thể ghi rõ khi báo giá.</li></ul><b>Đổi trả trong 24 giờ</b> nếu robot có hư hỏng khi nhận hàng: anh/chị quay video hoặc chụp ảnh chỗ hư hỏng rồi nhắn Zalo cho em trong 24 giờ kể từ khi nhận ạ.",
+      a: "Dạ, chính sách bảo hành bên em:<ul><li><b>Robot Vector</b>: bảo hành 6 tháng.</li><li><b>Sửa chữa</b>: bảo hành 6 tháng.</li><li><b>Phần mềm cho Vector và phần mềm AI</b>: bảo hành 3 tháng.</li><li><b>Lập trình PLC & HMI cho đồ án</b>: bảo hành trọn gói, đồ án môn học 30 ngày, đồ án tốt nghiệp 60 ngày.</li></ul><b>Đổi trả trong 24 giờ</b> nếu robot có hư hỏng khi nhận hàng: anh/chị quay video hoặc chụp ảnh chỗ hư hỏng rồi nhắn Zalo cho em trong 24 giờ kể từ khi nhận ạ.",
       act: ["zalo", "policy"], chips: ["buy", "shipping", "contact"] },
     { id: "process", q: "Quy trình làm việc",
       k: ["quy trinh", "cac buoc", "buoc dat hang", "lam sao de", "cach dat", "dat nhu the nao", "bat dau the nao", "lam viec the nao", "cach thuc", "cach lam viec", "thu tuc"],
@@ -606,7 +611,9 @@
     /* PLC, HMI hãng khác (Mitsubishi, Omron...) → trả lời theo hãng */
     if (hit.plcbrand && !hit.price && !hit.warranty && !hit.time) lift("plcbrand");
     /* Đồ án: hỏi thời gian, muốn học, xin giảm giá → trả lời đúng ý đó */
-    if (hit.time && ranked[0] && BY_ID[ranked[0].id].topic === "plc") lift("time");
+    if (hit.time && !hit.warranty && ranked[0] && BY_ID[ranked[0].id].topic === "plc") lift("time");
+    /* "bảo hành mấy ngày", "bảo hành bao lâu" → bảo hành, không phải thời gian làm */
+    if (hit.warranty && hit.time) lift("warranty");
     if (hit.course && !hit.price) lift("course");
     if (hit.discount && !hit.payment) lift("discount");
     /* Hỏi phí của Xiaozhi → chủ đề riêng */
@@ -664,7 +671,7 @@
   var script = document.currentScript;
   var BASE = script ? script.src.replace(/assets\/js\/chatbot\.js.*$/, "") : "";
   /* Đổi BOT_VERSION mỗi lần sửa câu trả lời → khung chat tự xoá tin nhắn cũ của bản trước */
-  var BOT_VERSION = "20261129a";
+  var BOT_VERSION = "20261129b";
   var STORE_KEY = "jrbot." + BOT_VERSION;
   try { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf("jrbot.") === 0 && k !== STORE_KEY) sessionStorage.removeItem(k); }); } catch (e) {}
 
