@@ -747,3 +747,6 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
 .flow .ln{stroke:var(--bp-line);stroke-width:3;fill:none}
 .flow .ct{stroke:var(--amber);stroke-width:3;fill:none;stroke-linecap:round}
 .wslip--line{border:2px solid var(--ink)}
+
+/* Kiến thức: nút YouTube và TikTok cạnh nhau */
+.yt__links{display:flex;flex-wrap:wrap;gap:12px}
