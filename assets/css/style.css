@@ -750,3 +750,5 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
 
 /* Kiến thức: nút YouTube và TikTok cạnh nhau */
 .yt__links{display:flex;flex-wrap:wrap;gap:12px}
+.hero__jump{margin-top:18px;color:var(--ice)}
+.hero__jump a{color:var(--amber-soft);text-decoration:underline;text-underline-offset:3px}
