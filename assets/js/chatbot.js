@@ -22,22 +22,31 @@
     maps: "https://www.google.com/maps/search/?api=1&query=16i%20%C4%90%C6%B0%E1%BB%9Dng%20Hi%E1%BB%87p%20Th%C3%A0nh%2013%2C%20T%C3%A2n%20Th%E1%BB%9Bi%20Hi%E1%BB%87p%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh"
   };
   var Z = "Zalo " + C.phone;
+  var W30 = "bảo hành trọn gói 30–60 ngày";
 
   /* Câu trả lời cho việc cần chủ shop báo trực tiếp (chưa có trên web) */
   function owner(lead) {
     return lead + " Anh/chị nhắn " + Z + " để anh Tuan Cong Jr báo chính xác cho mình ạ.";
   }
 
+  /* Câu hỏi nối tiếp đang nói về đồ án PLC, HMI */
+  function isPlc(ctx) {
+    var h = ctx.hit || {};
+    return !!(h.plc || h.hmi || h.study || h.plcsim || h.plcbrand || h.plcdeliver) || ctx.last === "plc";
+  }
+
   function priceText(ctx) {
     var t = "Dạ, giá bên em báo riêng theo từng yêu cầu, rõ ràng trước khi làm. Trên web anh/chị không phải thanh toán gì.";
     var h = ctx.hit || {};
-    var topic = h.buy || h.upgrade || h.features || h.gift || h.kids ? "store"
+    var topic = h.plc || h.hmi || h.study || h.plcsim || h.plcbrand || h.plcdeliver ? "plc"
+      : h.buy || h.upgrade || h.features || h.gift || h.kids ? "store"
       : h.repair || h.server || h.battery || h.wifi || h.charging || h.screen || h.wheels || h.recovery ? "repair"
       : h.ai || h.dog || h.car || h.loona || h.esp32 ? "ai" : ctx.last;
     if (topic === "store") t += "<br><br>Với robot Vector, giá tùy anh/chị mua robot cài sẵn hay nâng cấp robot đang có, model AI anh/chị chọn và số lượng.";
     else if (topic === "repair") t += "<br><br>Với sửa chữa và cài server, giá báo theo tình trạng robot sau khi em chẩn đoán lỗi.";
     else if (topic === "ai") t += "<br><br>Với lập trình AI, giá theo phạm vi dự án: loại robot, tính năng cần làm và model AI.";
-    else t += "<ul><li>Robot Vector: tùy mua mới hay nâng cấp, model AI, số lượng.</li><li>Sửa chữa, cài server: báo theo tình trạng robot.</li><li>Lập trình AI: theo phạm vi dự án.</li></ul>";
+    else if (topic === "plc") t += "<br><br>Với đồ án PLC và HMI, giá theo đề tài: số I/O, số màn hình HMI, độ phức tạp và hạn bàn giao. Anh/chị gửi đề bài (ảnh chụp cũng được) để em báo giá ạ.";
+    else t += "<ul><li>Robot Vector: tùy mua mới hay nâng cấp, model AI, số lượng.</li><li>Sửa chữa, cài server: báo theo tình trạng robot.</li><li>Lập trình AI: theo phạm vi dự án.</li><li>Đồ án PLC, HMI: theo đề tài và hạn bàn giao.</li></ul>";
     return t + (topic ? "<br><br>" : "") + "Anh/chị nhắn " + Z + " kèm mô tả ngắn, em báo giá nhanh nhất ạ.";
   }
 
@@ -91,13 +100,13 @@
     { id: "about", q: "Jr. Automation là ai?",
       k: ["gioi thieu", "jr automation", "jrautomation", "cua ai", "tuan cong", "ai so huu", "thuong hieu", "la chu shop", "chu shop la ai", "ai la chu"],
       ex: ["Jr. Automation là gì", "giới thiệu về shop đi", "shop của ai vậy", "Tuan Cong Jr là ai", "bên bạn là công ty gì", "ai là chủ shop này"],
-      a: "Dạ, Jr. Automation là thương hiệu của anh Tuan Cong Jr tại TP Hồ Chí Minh, chuyên robot Vector nói tiếng Việt, server riêng và phần mềm AI cho robot. Kênh YouTube Jr. Automation chia sẻ kiến thức về robot và AI.<br><br>Em là trợ lý tự động trên web. Cần trao đổi trực tiếp, anh/chị nhắn " + Z + " ạ.",
+      a: "Dạ, Jr. Automation là thương hiệu của anh Tuan Cong Jr tại TP Hồ Chí Minh, chuyên robot Vector nói tiếng Việt, server riêng, phần mềm AI cho robot và lập trình PLC, HMI cho đồ án sinh viên. Kênh YouTube Jr. Automation chia sẻ kiến thức về robot và AI.<br><br>Em là trợ lý tự động trên web. Cần trao đổi trực tiếp, anh/chị nhắn " + Z + " ạ.",
       act: ["zalo", "yt"], chips: ["services", "trust", "contact"] },
     { id: "services", q: "Shop làm những gì?",
-      k: ["dich vu", "nhan lam", "cung cap", "co nhung gi", "ban nhung gi", "ho tro gi", "kinh doanh gi", "chuyen ve", "chuyen gi", "shop lam gi", "ben ban lam gi", "nhung viec gi", "nhan viec gi", "nhan nhung"],
+      k: ["dich vu", "nhan lam", "cung cap", "co nhung gi", "ban nhung gi", "ho tro gi", "kinh doanh gi", "chuyen ve", "chuyen gi", "shop lam gi", "ben ban lam gi", "nhung viec gi", "nhan viec gi", "nhan nhung", "lam nhung gi", "lam ve gi", "lam mang gi", "ben em lam gi", "shop lam"],
       ex: ["bên bạn làm dịch vụ gì", "shop bán gì vậy", "có những dịch vụ nào", "nhận làm những gì", "bên em hỗ trợ được gì", "shop chuyên về mảng gì", "bên bạn nhận những việc gì"],
-      a: "Dạ, bên em có ba dịch vụ chính:<ul><li><b>Cửa hàng Vector</b>: mua robot Vector cài sẵn tiếng Việt và AI, hoặc nâng cấp robot anh/chị đang có.</li><li><b>Sửa chữa & máy chủ Vector</b>: sửa phần cứng, cài server riêng, Việt hóa giọng nói, kết nối AI.</li><li><b>Lập trình AI cho robot</b>: chó robot, xe tự hành, robot thú cưng, robot tự chế; tích hợp Xiaozhi, ChatGPT, Gemini, DeepSeek.</li></ul>Anh/chị quan tâm mục nào ạ?",
-      chips: ["buy", "upgrade", "repair", "ai"] },
+      a: "Dạ, bên em có bốn dịch vụ chính:<ul><li><b>Cửa hàng Vector</b>: mua robot Vector cài sẵn tiếng Việt và AI, hoặc nâng cấp robot anh/chị đang có.</li><li><b>Sửa chữa & máy chủ Vector</b>: sửa phần cứng, cài server riêng, Việt hóa giọng nói, kết nối AI.</li><li><b>Lập trình AI cho robot</b>: chó robot, xe tự hành, robot thú cưng, robot tự chế; tích hợp Xiaozhi, ChatGPT, Gemini, DeepSeek.</li><li><b>Lập trình PLC & HMI cho đồ án sinh viên</b>: PLC Siemens S7-1200 (TIA Portal), HMI Weintek, mô phỏng PLCSIM, bảo hành trọn gói 30–60 ngày.</li></ul>Anh/chị quan tâm mục nào ạ?",
+      chips: ["buy", "repair", "ai", "plc"] },
     { id: "trust", q: "Mua có an toàn không?",
       k: ["uy tin", "lua dao", "dam bao khong", "tin duoc khong", "an toan khong", "chinh hang", "that khong", "hang dom", "hang gia", "so mat tien", "co that khong"],
       ex: ["shop có uy tín không", "mua ở đây có bị lừa không", "làm sao tin được shop", "có đảm bảo không vậy", "hàng chính hãng không", "sợ mất tiền"],
@@ -275,7 +284,7 @@
     /* ---------- AI ---------- */
     { id: "models", q: "Nên chọn model AI nào?",
       k: ["chatgpt", "chat gpt", "gpt", "openai", "deepseek", "gemini", "model", "mo hinh", "ai nao", "claude", "qwen", "llama", "tri tue nhan tao", "chon ai"],
-      ex: ["nên dùng ChatGPT hay DeepSeek", "có kết nối Gemini được không", "model AI nào tốt", "dùng AI gì cho robot", "chatgpt có nói tiếng việt không", "có hỗ trợ deepseek không"],
+      ex: ["nên dùng ChatGPT hay DeepSeek", "có kết nối Gemini được không", "model AI nào tốt", "dùng AI gì cho robot", "chatgpt có nói tiếng việt không", "có hỗ trợ deepseek không", "vector cài được chatgpt không", "cài gemini cho robot được không"],
       a: "Dạ, bên em kết nối được ChatGPT, DeepSeek, Gemini, Xiaozhi, Qwen hoặc model chạy offline qua Ollama. Mỗi model khác nhau về chi phí, tốc độ và chất lượng tiếng Việt. Em tư vấn theo ngân sách và việc anh/chị muốn robot làm ạ.",
       act: ["aiPlat"], chips: ["xiaozhi", "aicost", "offline"] },
     { id: "smart", q: "Robot thông minh cỡ nào?",
@@ -345,11 +354,43 @@
       ex: ["shop có bán linh kiện không", "có bán kit esp32 không", "mua servo ở đâu", "có bán phụ kiện vector không", "có bán khung robot in 3d không"],
       a: owner("Dạ, linh kiện và phụ kiện em tư vấn theo từng dự án; có cung cấp sẵn hay không tùy từng loại."),
       act: ["zalo"], chips: ["esp32", "ai"] },
-    { id: "study", q: "Đồ án, học lập trình", topic: "ai",
-      k: ["do an", "luan van", "sinh vien", "day hoc", "khoa hoc", "hoc lap trinh", "day lap trinh", "huong dan lam"],
-      ex: ["nhận làm đồ án robot không", "có dạy lập trình robot không", "sinh viên có giảm giá không", "có khóa học không"],
-      a: owner("Dạ, dự án học tập, đồ án hay nhu cầu học lập trình robot, anh/chị gửi mô tả để xem bên em hỗ trợ được tới đâu."),
-      act: ["zalo", "aiForm"], chips: ["ai", "price"] },
+    { id: "study", q: "Đồ án sinh viên", topic: "plc", w: 1.2,
+      k: ["do an", "do an tot nghiep", "do an mon hoc", "luan van", "luan van tot nghiep", "khoa luan", "sinh vien", "tieu luan", "bai tap lon", "de tai", "lam de tai", "lam do an", "nhan do an", "giang vien huong dan", "thay huong dan", "nop do an", "bao ve do an"],
+      ex: ["nhận làm đồ án không", "làm đồ án tốt nghiệp về robot được không", "em là sinh viên muốn làm đề tài robot AI", "có hướng dẫn làm đồ án không", "mình cần người làm đồ án môn học", "nhận làm luận văn tốt nghiệp không", "đồ án tự động hóa có nhận không", "sinh viên cần hỗ trợ đề tài", "thầy giao đề tài mà em chưa biết làm", "sắp nộp đồ án rồi cần gấp", "anh nhận làm bài tập lớn không"],
+      a: "Dạ, bên em nhận làm <b>đồ án môn học, đồ án tốt nghiệp mảng PLC và HMI</b>:<ul><li>Lập trình PLC Siemens S7-1200 trong TIA Portal.</li><li>Giao diện HMI Weintek EasyBuilder Pro.</li><li>Chạy thử bằng PLCSIM khi chưa có PLC thật.</li><li>Bảng I/O, lưu đồ thuật toán và giải thích chương trình để anh/chị tự tin bảo vệ.</li></ul>Nhận trọn gói hoặc từng phần, <b>" + W30 + "</b>. Đồ án robot, AI (ESP32, Xiaozhi...) anh/chị cũng gửi mô tả để em xem hỗ trợ được tới đâu ạ.",
+      act: ["plcForm", "plc", "zalo"], chips: ["plcdeliver", "plcsim", "price"] },
+    { id: "course", q: "Có dạy lập trình không?",
+      k: ["day hoc", "khoa hoc", "hoc lap trinh", "day lap trinh", "day kem", "kem hoc", "lop hoc", "co lop", "hoc plc", "day plc", "dao tao", "muon hoc lap trinh", "hoc lap trinh plc"],
+      ex: ["có dạy lập trình robot không", "có lớp dạy lập trình robot không", "có khóa học không", "mình muốn học PLC", "anh có dạy kèm không", "có đào tạo lập trình không"],
+      a: owner("Dạ, việc dạy hoặc kèm học lập trình (robot, AI, PLC) em xác nhận theo từng nhu cầu. Kiến thức miễn phí anh/chị xem thêm ở trang Kiến thức và kênh YouTube Jr. Automation."),
+      act: ["zalo", "learn", "yt"], chips: ["plc", "ai"] },
+
+    /* ---------- Lập trình PLC & HMI cho đồ án ---------- */
+    { id: "plc", q: "PLC & HMI cho đồ án", topic: "plc", w: 1.2,
+      k: ["plc", "lap trinh plc", "code plc", "viet plc", "chuong trinh plc", "s7 1200", "s7 1500", "tia portal", "tia", "siemens", "ladder", "lad", "scl", "fbd", "tu dong hoa", "dieu khien tu dong", "bang tai", "phan loai san pham", "dem san pham", "tram gap", "gap dat", "xi lanh", "khi nen", "dong co buoc", "servo plc", "bien tan", "den giao thong", "thang may", "tu dien", "mo hinh plc"],
+      ex: ["nhận lập trình PLC không", "lập trình plc cho đồ án", "viết chương trình PLC S7-1200", "làm tia portal được không", "code plc siemens", "đồ án băng tải phân loại sản phẩm", "lập trình đèn giao thông bằng plc", "đồ án điều khiển thang máy dùng plc", "mô hình trạm gắp đặt khí nén", "điều khiển động cơ bước bằng plc", "viết ladder cho máy", "plc điều khiển biến tần", "mình cần viết code plc cho mô hình", "đồ án tự động hóa dùng plc s7 1200"],
+      a: "Dạ, bên em nhận lập trình <b>PLC Siemens S7-1200</b> trong TIA Portal và <b>HMI Weintek</b> cho đồ án sinh viên:<ul><li>Viết bằng LAD hoặc SCL, chia khối rõ ràng, có Auto, Manual, Home, xử lý lỗi và cảnh báo.</li><li>Động cơ bước (Technology Object), xi lanh, van hút, cảm biến, băng tải, đếm và phân loại sản phẩm.</li><li>Chạy thử bằng PLCSIM khi chưa có PLC thật.</li><li>Bàn giao kèm bảng I/O, lưu đồ, comment tiếng Việt và giải thích chương trình.</li></ul>Nhận trọn gói hoặc từng phần, <b>" + W30 + "</b>. Anh/chị gửi đề bài và hạn bàn giao để em báo giá ạ.",
+      act: ["plcForm", "plc", "zalo"], chips: ["hmi", "plcsim", "plcdeliver", "price"] },
+    { id: "hmi", q: "Giao diện HMI", topic: "plc", w: 1.3,
+      k: ["hmi", "weintek", "easybuilder", "easy builder", "man hinh hmi", "giao dien hmi", "man hinh cam ung", "man hinh dieu khien", "wincc", "scada", "giao dien dieu khien"],
+      ex: ["làm giao diện HMI không", "thiết kế màn hình HMI weintek", "HMI kết nối PLC siemens", "làm easybuilder pro được không", "vẽ màn hình cảm ứng cho máy", "làm scada cho đồ án", "hmi hiển thị số lượng sản phẩm", "có làm wincc không"],
+      a: "Dạ, bên em làm giao diện <b>HMI Weintek</b> bằng EasyBuilder Pro, nối với PLC Siemens S7-1200: nút chạy dừng, chọn chế độ Auto, Manual, trạng thái máy, báo lỗi, bộ đếm sản phẩm, công thức. HMI mô phỏng được trên máy tính trước khi có màn hình thật.<br><br>HMI hãng khác (ví dụ WinCC của Siemens) anh/chị nhắn trước để em xem có nhận được không ạ. Đồ án " + W30 + ".",
+      act: ["plcForm", "plc", "zalo"], chips: ["plc", "plcdeliver", "price"] },
+    { id: "plcsim", q: "Không có PLC thật thì sao?", topic: "plc", w: 1.5,
+      k: ["plcsim", "mo phong", "khong co plc", "chua co plc", "khong co may that", "chua co may that", "khong co mo hinh", "chua co mo hinh", "chua lap mo hinh", "chay thu tren may tinh", "test tren may tinh", "chay tren may tinh", "chay tren laptop", "tren laptop", "gia lap", "simulation", "khong co phan cung", "khong co thiet bi", "plc that"],
+      ex: ["không có PLC thật thì test thế nào", "mình chưa có mô hình thì làm được không", "chạy mô phỏng PLCSIM được không", "test trên máy tính được không", "chưa mua PLC có làm được không", "giả lập plc được không", "trường không có thiết bị thì sao"],
+      a: "Dạ không sao ạ. Chương trình S7-1200 chạy thử được bằng <b>PLCSIM</b> trên máy tính, và màn hình HMI Weintek mô phỏng được ngay trong EasyBuilder Pro. Phần nào cần máy thật, em ghi thành danh sách để anh/chị kiểm tra khi lắp mô hình. Mỗi phần test xong, em giải thích đã test gì và kết quả ra sao ạ.",
+      act: ["plcForm", "plc", "zalo"], chips: ["plcdeliver", "price"] },
+    { id: "plcbrand", q: "PLC hãng khác được không?", topic: "plc", w: 2,
+      k: ["mitsubishi", "omron", "delta", "fx3u", "fx5u", "fx1s", "gx works", "gx developer", "cx programmer", "cp1l", "cp1e", "cp2e", "s7 300", "s7 200", "s7 400", "step 7", "logo siemens", "keyence", "schneider", "rockwell", "allen bradley", "panasonic", "fatek", "kinco", "proface", "pro face", "codesys", "plc hang khac", "hmi hang khac", "plc khac", "loai plc", "plc gi", "plc nao"],
+      ex: ["làm PLC Mitsubishi được không", "có nhận plc omron không", "đồ án mình dùng plc delta", "lập trình s7 300 được không", "dùng PLC hãng khác có nhận không", "làm gx works được không", "nên dùng plc gì cho đồ án", "anh làm được những loại plc nào", "plc fx3u lập trình được không", "có làm keyence hay panasonic không", "schneider có nhận không"],
+      a: "Dạ, thế mạnh bên em là <b>PLC Siemens S7-1200</b> lập trình bằng TIA Portal và <b>HMI Weintek</b>. Với PLC, HMI hãng khác (Mitsubishi, Omron, Delta...) hoặc dòng Siemens khác, anh/chị nhắn " + Z + " kèm đề bài và thiết bị để anh Tuan Cong Jr xem có nhận được không ạ.",
+      act: ["zalo", "plcForm"], chips: ["plc", "plcsim"] },
+    { id: "plcdeliver", q: "Bàn giao đồ án những gì?", topic: "plc", w: 1.3,
+      k: ["ban giao gi", "ban giao nhung gi", "ban giao do an", "file project", "file nguon", "source", "bang io", "luu do", "luu do thuat toan", "thuyet minh", "giai thich chuong trinh", "giai thich code", "hieu code", "hieu chuong trinh", "khi bao ve", "di bao ve", "luc bao ve", "buoi bao ve", "hoi dong", "thay co hoi", "tra loi thay", "hoi thi", "tra loi sao", "tra loi the nao", "comment", "so do network"],
+      ex: ["bàn giao đồ án gồm những gì", "có gửi file project không", "có bảng I/O và lưu đồ không", "mình không hiểu code thì bảo vệ sao", "có giải thích chương trình không", "thầy cô hỏi thì trả lời sao", "có làm thuyết minh không", "có gửi source không"],
+      a: "Dạ, khi bàn giao đồ án anh/chị nhận:<ul><li>File project TIA Portal cho PLC và file EasyBuilder Pro cho HMI.</li><li>Bảng I/O, lưu đồ thuật toán, sơ đồ từng network.</li><li>Comment tiếng Việt cho từng biến.</li><li>Phần giải thích chương trình chạy thế nào, đã test gì, để anh/chị trả lời được khi thầy cô hỏi.</li></ul>Sau bàn giao, bên em " + W30 + ". Quyển thuyết minh hay phần nội dung khác anh/chị nhắn Zalo để em xác nhận ạ.",
+      act: ["plcForm", "plc", "zalo"], chips: ["price", "plcsim"] },
 
     /* ---------- Mua bán, chính sách ---------- */
     { id: "price", q: "Giá bao nhiêu?", w: 1.1,
@@ -387,24 +428,31 @@
       a: "Dạ, lập trình AI em test và cân chỉnh online qua video call. Lỗi phần mềm thường xử lý từ xa được, không cần gửi robot. Việc cần làm trên phần cứng thì em hướng dẫn gửi robot, ship toàn quốc ạ.",
       act: ["zalo"], chips: ["shipping", "repair"] },
     { id: "warranty", q: "Bảo hành bao lâu?", w: 2,
-      k: ["bao hanh", "bao hanh bao lau", "doi tra", "doi hang", "tra hang", "doi moi", "hoan tien", "chinh sach", "giao bi hu", "nhan bi hu", "bi vo"],
-      ex: ["bảo hành bao lâu", "có đổi trả không", "nhận hàng bị hư thì sao", "sửa xong có bảo hành không", "chính sách bảo hành thế nào", "hoàn tiền được không"],
-      a: "Dạ, chính sách bảo hành bên em:<ul><li><b>Robot Vector</b>: bảo hành 6 tháng.</li><li><b>Sửa chữa</b>: bảo hành 6 tháng.</li><li><b>Phần mềm cho Vector và phần mềm AI</b>: bảo hành 3 tháng.</li></ul><b>Đổi trả trong 24 giờ</b> nếu robot có hư hỏng khi nhận hàng: anh/chị quay video hoặc chụp ảnh chỗ hư hỏng rồi nhắn Zalo cho em trong 24 giờ kể từ khi nhận ạ.",
+      k: ["bao hanh", "bao hanh bao lau", "bao hanh do an", "sua lai mien phi", "doi tra", "doi hang", "tra hang", "doi moi", "hoan tien", "chinh sach", "giao bi hu", "nhan bi hu", "bi vo"],
+      ex: ["bảo hành bao lâu", "có đổi trả không", "nhận hàng bị hư thì sao", "sửa xong có bảo hành không", "chính sách bảo hành thế nào", "hoàn tiền được không", "đồ án có bảo hành không", "giao đồ án xong chạy lỗi có sửa không"],
+      a: "Dạ, chính sách bảo hành bên em:<ul><li><b>Robot Vector</b>: bảo hành 6 tháng.</li><li><b>Sửa chữa</b>: bảo hành 6 tháng.</li><li><b>Phần mềm cho Vector và phần mềm AI</b>: bảo hành 3 tháng.</li><li><b>Lập trình PLC & HMI cho đồ án</b>: bảo hành trọn gói 30–60 ngày, thời hạn cụ thể ghi rõ khi báo giá.</li></ul><b>Đổi trả trong 24 giờ</b> nếu robot có hư hỏng khi nhận hàng: anh/chị quay video hoặc chụp ảnh chỗ hư hỏng rồi nhắn Zalo cho em trong 24 giờ kể từ khi nhận ạ.",
       act: ["zalo", "policy"], chips: ["buy", "shipping", "contact"] },
     { id: "process", q: "Quy trình làm việc",
       k: ["quy trinh", "cac buoc", "buoc dat hang", "lam sao de", "cach dat", "dat nhu the nao", "bat dau the nao", "lam viec the nao", "cach thuc", "cach lam viec", "thu tuc"],
       ex: ["quy trình làm việc thế nào", "đặt hàng gồm những bước nào", "muốn làm thì bắt đầu từ đâu", "thủ tục ra sao", "các bước đặt hàng"],
-      a: "Dạ, cách làm việc bên em:<ol><li>Anh/chị chọn dịch vụ và gửi yêu cầu qua form hoặc nhắn Zalo.</li><li>Em liên hệ lại, đề xuất phương án và báo giá rõ ràng.</li><li>Hai bên chốt rồi bên em thực hiện.</li><li>Chạy thử cùng anh/chị, bàn giao kèm hướng dẫn tiếng Việt.</li></ol>Anh/chị không cần tạo tài khoản hay thanh toán trước trên web ạ.",
+      a: function (ctx) {
+        if (isPlc(ctx)) return "Dạ, cách bên em làm đồ án PLC, HMI:<ol><li>Anh/chị gửi đề bài, danh sách cảm biến, cơ cấu và hạn bàn giao.</li><li>Hai bên chốt phạm vi, bảng I/O và báo giá.</li><li>Anh/chị duyệt lưu đồ và sơ đồ từng network trước khi em viết chương trình.</li><li>Em lập trình, test bằng PLCSIM hoặc mô hình thật và báo kết quả từng phần.</li><li>Bàn giao chương trình, file HMI, bảng I/O và giải thích để anh/chị tự bảo vệ.</li></ol>Đồ án được " + W30 + " ạ.";
+        return "Dạ, cách làm việc bên em:<ol><li>Anh/chị chọn dịch vụ và gửi yêu cầu qua form hoặc nhắn Zalo.</li><li>Em liên hệ lại, đề xuất phương án và báo giá rõ ràng.</li><li>Hai bên chốt rồi bên em thực hiện.</li><li>Chạy thử cùng anh/chị, bàn giao kèm hướng dẫn tiếng Việt.</li></ol>Anh/chị không cần tạo tài khoản hay thanh toán trước trên web ạ.";
+      },
       act: ["form", "zalo"], chips: ["price", "time", "contact"] },
     { id: "time", q: "Bao lâu thì xong?",
-      k: ["bao lau", "mat bao lau", "may ngay", "bao nhieu ngay", "khi nao xong", "thoi gian lam", "tien do", "lam nhanh", "lay gap", "can gap", "bao gio xong", "may hom", "bao nhieu hom", "sua xong", "xong chua"],
-      ex: ["bao lâu thì xong", "sửa mất mấy ngày", "khi nào nhận được robot", "làm gấp được không", "mấy hôm thì sửa xong"],
-      a: "Dạ, thời gian tùy việc: sửa chữa phụ thuộc lỗi của robot, lập trình phụ thuộc phạm vi dự án. Em báo tiến độ cụ thể khi báo giá và bàn giao đúng tiến độ đã chốt. Cần gấp, anh/chị gọi hoặc nhắn " + Z + " ạ.",
+      k: ["bao lau", "mat bao lau", "may ngay", "bao nhieu ngay", "khi nao xong", "thoi gian lam", "tien do", "lam nhanh", "lay gap", "can gap", "bao gio xong", "may hom", "bao nhieu hom", "sua xong", "xong chua", "kip khong", "lam kip", "co kip", "kip han", "han nop", "sap nop", "nop gap"],
+      ex: ["bao lâu thì xong", "sửa mất mấy ngày", "khi nào nhận được robot", "làm gấp được không", "mấy hôm thì sửa xong", "đồ án làm mất mấy ngày", "tuần sau nộp kịp không", "làm kịp hạn nộp không"],
+      a: function (ctx) {
+        if (isPlc(ctx)) return "Dạ, thời gian làm đồ án tùy khối lượng: số I/O, số màn hình HMI và độ phức tạp. Anh/chị cho em biết <b>hạn bàn giao</b>, em chốt tiến độ theo hạn đó ngay khi báo giá. Cần gấp, anh/chị nhắn " + Z + " ạ.";
+        return "Dạ, thời gian tùy việc: sửa chữa phụ thuộc lỗi của robot, lập trình phụ thuộc phạm vi dự án. Em báo tiến độ cụ thể khi báo giá và bàn giao đúng tiến độ đã chốt. Cần gấp, anh/chị gọi hoặc nhắn " + Z + " ạ.";
+      },
       act: ["zalo", "call"] },
     { id: "prepare", q: "Cần chuẩn bị gì?",
-      k: ["chuan bi", "can gi", "can nhung gi", "can co gi", "yeu cau gi", "can mua them", "can them gi"],
-      ex: ["cần chuẩn bị những gì", "mua về cần thêm gì không", "nhà cần có gì để dùng robot", "cần mua thêm thiết bị gì"],
+      k: ["chuan bi", "can gi", "can nhung gi", "can co gi", "yeu cau gi", "can mua them", "can them gi", "can gui gi", "gui de bai", "gui de", "gui nhung gi"],
+      ex: ["cần chuẩn bị những gì", "mua về cần thêm gì không", "cần gửi gì để báo giá", "gửi đề bài như thế nào", "nhà cần có gì để dùng robot", "cần mua thêm thiết bị gì"],
       a: function (ctx) {
+        if (isPlc(ctx)) return "Dạ, để em báo giá đồ án nhanh, anh/chị gửi em:<ul><li>Đề bài hoặc mô tả mô hình chạy thế nào (ảnh chụp đề cũng được).</li><li>Danh sách cảm biến, nút nhấn, động cơ, xi lanh.</li><li>Loại PLC và HMI nếu trường đã quy định.</li><li>Hạn bàn giao.</li></ul>Chưa đủ cũng không sao, anh/chị gửi những gì đang có, em cùng chốt phần còn lại ạ.";
         if (ctx.last === "ai") return "Dạ, để em báo giá nhanh, anh/chị cho em biết:<ul><li>Robot của anh/chị: chó robot, xe tự hành, Loona, EMO, robot hãng có SDK hay robot tự chế.</li><li>Robot cần làm gì: trò chuyện, nhận lệnh, di chuyển, nhận diện bằng camera, điều khiển thiết bị.</li><li>Model AI mong muốn, hoặc để em tư vấn.</li><li>Số lượng robot.</li></ul>";
         return "Dạ, với robot Vector, anh/chị cần một mạng Wi-Fi 2.4 GHz ở nhà. Server chạy trên một thiết bị cùng mạng với robot, như máy tính cũ hoặc Raspberry Pi. Em tư vấn phương án gọn và tiết kiệm điện nhất khi báo giá ạ.";
       },
@@ -413,7 +461,7 @@
 
   var BY_ID = {};
   KB.forEach(function (it) { BY_ID[it.id] = it; });
-  var MAIN_CHIPS = ["buy", "repair", "ai", "price", "contact"];
+  var MAIN_CHIPS = ["buy", "repair", "ai", "plc", "price", "contact"];
 
   /* ================= XỬ LÝ TIẾNG VIỆT ================= */
   /* Viết tắt, từ đồng nghĩa, lỗi gõ hay gặp → chuẩn hoá */
@@ -427,6 +475,7 @@
     lm: "lam", ns: "noi", ntn: "nhu the nao", vs: "voi", r: "roi", ak: "a", uk: "u", dag: "dang", ng: "nguoi", ngta: "nguoi ta",
     mn: "moi nguoi", mng: "moi nguoi", cty: "cong ty", iu: "yeu", dth: "de thuong",
     /* người */ mk: "minh", mik: "minh", mjk: "minh", m: "minh", t: "toi", tui: "toi", ae: "anh em",
+    /* đồ án, PLC */ sv: "sinh vien", svien: "sinh vien", datn: "do an tot nghiep", damh: "do an mon hoc", lvtn: "luan van tot nghiep", gvhd: "giang vien huong dan", tdh: "tu dong hoa", s71200: "s7 1200", s71500: "s7 1500", s7300: "s7 300", s7200: "s7 200", tiaportal: "tia portal", weinview: "weintek", wientek: "weintek", weitek: "weintek", ebpro: "easybuilder", plcc: "plc",
     /* mua bán */ sp: "san pham", tv: "tu van", ck: "chuyen khoan", stk: "so tai khoan", sip: "ship", freeship: "mien phi ship", fs: "mien phi ship",
     free: "mien phi", bn: "bao nhieu", bnh: "bao nhieu", bnhieu: "bao nhieu", bnhiu: "bao nhieu", baonhieu: "bao nhieu", bhanh: "bao hanh", xai: "dung",
     /* liên hệ, shop, địa chỉ */ lh: "lien he", lhe: "lien he", sop: "shop", shp: "shop", sh0p: "shop", dchi: "dia chi", dcchi: "dia chi",
@@ -455,6 +504,10 @@
     }).join(" ");
     /* Gõ không dấu: "có hông", "được hông" ở cuối câu là "có không" (không phải "hỏng") */
     s = s.replace(/(^| )(co|duoc|phai|chua|dung|ok|ban) hong(?=( shop| ad| a| vay| ban| em| anh| chi| nha| nhe)?$)/, "$1$2 khong");
+    /* "đồ án" gộp thành một từ, để chữ "án" không lẫn với "ăn", "an toàn" */
+    s = s.replace(/(^| )do an(?= |$)(?! toan)/g, "$1doan");
+    /* "giả lập", "gia đình" không phải hỏi giá */
+    s = s.replace(/(^| )gia (lap|dinh)(?= |$)/g, "$1gia$2");
     /* "giá nhiêu", "nhiêu tiền" = giá bao nhiêu */
     s = s.replace(/(^| )(gia|het|mat) nhieu( |$)/g, "$1$2 bao nhieu$3").replace(/(^| )nhieu tien( |$)/g, "$1bao nhieu tien$2");
     return s;
@@ -550,6 +603,12 @@
     if (hit.shipping && hit.time) lift("shipping");
     /* Tên chó robot của hãng (CyberDog, Unitree, Petoi...) → chó robot */
     if (/(^| )(cyberdog|unitree|go2|bittle|petoi)( |$)/.test(n) && !hit.price) lift("dog");
+    /* PLC, HMI hãng khác (Mitsubishi, Omron...) → trả lời theo hãng */
+    if (hit.plcbrand && !hit.price && !hit.warranty && !hit.time) lift("plcbrand");
+    /* Đồ án: hỏi thời gian, muốn học, xin giảm giá → trả lời đúng ý đó */
+    if (hit.time && ranked[0] && BY_ID[ranked[0].id].topic === "plc") lift("time");
+    if (hit.course && !hit.price) lift("course");
+    if (hit.discount && !hit.payment) lift("discount");
     /* Hỏi phí của Xiaozhi → chủ đề riêng */
     if (hit.xiaozhi && (hit.aicost || hit.price)) { var xf = ranked.filter(function (r) { return r.id === "xiaozhifree"; })[0]; ranked.splice(ranked.indexOf(xf), 1); xf.s = Math.max(xf.s, CFG.high); ranked.unshift(xf); }
     /* "Xin chào, cho hỏi giá..." → trả lời phần câu hỏi */
@@ -576,7 +635,7 @@
     if (sure) return { kind: "answer", it: BY_ID[top.id], hit: r.hit, score: top.s };
     if (top.s >= CFG.mid) {
       var opts = r.ranked.filter(function (x) { return x.s >= CFG.mid * 0.75 && x.id !== "greet"; }).slice(0, 3).map(function (x) { return x.id; });
-      if (opts.length === 1 || (r.ranked[1] && top.s - r.ranked[1].s > 0.12)) return { kind: "answer", it: BY_ID[top.id], hit: r.hit, score: top.s };
+      if (opts.length === 1 || (r.ranked[1] && top.s - r.ranked[1].s > 0.12 && r.cover >= 0.7)) return { kind: "answer", it: BY_ID[top.id], hit: r.hit, score: top.s };
       return { kind: "clarify", opts: opts, hit: r.hit, score: top.s };
     }
     return { kind: "none", hit: r.hit, score: top.s };
@@ -605,7 +664,7 @@
   var script = document.currentScript;
   var BASE = script ? script.src.replace(/assets\/js\/chatbot\.js.*$/, "") : "";
   /* Đổi BOT_VERSION mỗi lần sửa câu trả lời → khung chat tự xoá tin nhắn cũ của bản trước */
-  var BOT_VERSION = "20261128k";
+  var BOT_VERSION = "20261129a";
   var STORE_KEY = "jrbot." + BOT_VERSION;
   try { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf("jrbot.") === 0 && k !== STORE_KEY) sessionStorage.removeItem(k); }); } catch (e) {}
 
@@ -629,7 +688,9 @@
     xz: { t: "Xem cách tích hợp Xiaozhi", h: "lap-trinh-ai.html#xiaozhi", in: 1 },
     yt: { t: "Kênh YouTube", h: C.yt, ext: 1 },
     learn: { t: "Đọc trang Kiến thức", h: "kien-thuc.html", in: 1 },
-    policy: { t: "Xem chính sách bảo hành, đổi trả", h: "chinh-sach.html", in: 1 }
+    policy: { t: "Xem chính sách bảo hành, đổi trả", h: "chinh-sach.html", in: 1 },
+    plc: { t: "Xem PLC & HMI cho đồ án", h: "plc-hmi-do-an.html", in: 1 },
+    plcForm: { t: "Gửi đề bài đồ án", h: "plc-hmi-do-an.html#gui-yeu-cau", in: 1 }
   };
 
   var state = { log: [], last: "", greeted: false, teased: false };
@@ -804,7 +865,7 @@
     state.greeted = true;
     botSay({
       who: "bot",
-      html: "Dạ em chào anh/chị! Em là trợ lý tự động của <b>Jr. Automation</b>.<br><br>Bên em bán và nâng cấp robot Vector nói tiếng Việt, sửa chữa và cài server cho Vector, và lập trình phần mềm AI cho robot. Anh/chị cần em hỗ trợ việc gì ạ? Anh/chị chọn gợi ý bên dưới hoặc gõ câu hỏi nhé.",
+      html: "Dạ em chào anh/chị! Em là trợ lý tự động của <b>Jr. Automation</b>.<br><br>Bên em bán và nâng cấp robot Vector nói tiếng Việt, sửa chữa và cài server cho Vector, lập trình phần mềm AI cho robot, và lập trình PLC, HMI cho đồ án sinh viên. Anh/chị cần em hỗ trợ việc gì ạ? Anh/chị chọn gợi ý bên dưới hoặc gõ câu hỏi nhé.",
       id: "hello"
     }, MAIN_CHIPS);
   }

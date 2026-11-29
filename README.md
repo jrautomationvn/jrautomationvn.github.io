@@ -12,8 +12,9 @@ index.html            trang chủ: hero, ô chọn dịch vụ, cách đặt hà
 vector-store.html     Cửa hàng robot Vector: đặt mua robot Vector tiếng Việt tích hợp AI
 vector-server.html    Sửa chữa & máy chủ Vector: sửa chữa, cài server, kết nối AI, Việt hóa giọng nói
 lap-trinh-ai.html     Lập trình AI cho robot: việc làm được, bốn ví dụ triển khai, tích hợp Xiaozhi
+plc-hmi-do-an.html    Lập trình PLC & HMI cho đồ án sinh viên: phần nhận làm, bàn giao, quy trình, bảo hành 30–60 ngày, form gửi đề bài
 kien-thuc.html        Kiến thức và kênh YouTube
-lien-he.html          liên hệ và form chung (chọn sẵn dịch vụ bằng ?dv=vector|server|ai|khac)
+lien-he.html          liên hệ và form chung (chọn sẵn dịch vụ bằng ?dv=vector|server|ai|plc|khac)
 cam-on.html           trang hiện sau khi gửi form
 404.html              trang báo lỗi
 assets/css/style.css  giao diện
@@ -25,11 +26,11 @@ assets/img/vector/    ảnh robot Vector và áp phích Vector AI
 
 ## Sửa nội dung
 
-Mở file trang tương ứng (ví dụ `lap-trinh-ai.html` để đổi các ví dụ triển khai, `vector-store.html` để đổi nội dung đặt mua), tìm đoạn cần sửa, sửa rồi commit. Menu và chân trang nằm trong từng file, khi đổi menu cần sửa ở cả 6 trang. GitHub Pages tự cập nhật sau khoảng 1 đến 2 phút.
+Mở file trang tương ứng (ví dụ `lap-trinh-ai.html` để đổi các ví dụ triển khai, `vector-store.html` để đổi nội dung đặt mua), tìm đoạn cần sửa, sửa rồi commit. Menu và chân trang nằm trong từng file, khi đổi menu cần sửa ở cả 8 trang. GitHub Pages tự cập nhật sau khoảng 1 đến 2 phút.
 
 ## Form liên hệ
 
-Các form (đặt mua Vector, sửa chữa và server, lập trình AI cho robot, liên hệ chung) gửi qua FormSubmit (miễn phí) về email trong thuộc tính `action` của thẻ `<form>`. Lần gửi đầu tiên, FormSubmit gửi một email yêu cầu xác nhận về hộp thư đó. Bấm xác nhận một lần là các yêu cầu sau về thẳng hộp thư.
+Các form (đặt mua Vector, sửa chữa và server, lập trình AI cho robot, đồ án PLC & HMI, liên hệ chung) gửi qua FormSubmit (miễn phí) về email trong thuộc tính `action` của thẻ `<form>`. Lần gửi đầu tiên, FormSubmit gửi một email yêu cầu xác nhận về hộp thư đó. Bấm xác nhận một lần là các yêu cầu sau về thẳng hộp thư.
 
 ## Gắn tên miền riêng sau này (ví dụ jrautomation.vn)
 
@@ -47,10 +48,10 @@ Có tên miền rồi, Cloudflare Email Routing cho phép tạo email dạng `li
 
 - Mã: `assets/js/chatbot.js`, giao diện ở cuối `assets/css/style.css` (khối "Trợ lý tự động").
 - Chạy hoàn toàn trên trình duyệt: không cần server, không cần API key, không giới hạn tin nhắn.
-- Bộ kiến thức `KB` có khoảng 70 chủ đề. Mỗi chủ đề có:
+- Bộ kiến thức `KB` có khoảng 75 chủ đề, gồm nhóm "Lập trình PLC & HMI cho đồ án" (plc, hmi, plcsim, plcbrand, plcdeliver, study, course). Mỗi chủ đề có:
   - `ex`: câu hỏi mẫu viết như khách gõ. Muốn dạy thêm cách hỏi mới, thêm câu vào đây.
   - `k`: từ khoá viết không dấu (tuỳ chọn, giúp nhận chủ đề chắc hơn).
   - `a`: câu trả lời; `act`: nút bấm; `chips`: câu hỏi gợi ý tiếp theo.
-- `ABBR`: từ điển chữ viết tắt (ko, đc, ib, nt, síp, in4, z, h...). Thêm từ mới vào đây.
+- `ABBR`: từ điển chữ viết tắt (ko, đc, ib, nt, síp, in4, z, h, sv, datn, gvhd, tdh...). Thêm từ mới vào đây.
 - Cách chọn câu trả lời: so độ giống giữa câu khách gõ với các câu mẫu (theo từ, cặp từ và mẩu chữ để chịu được gõ sai), cộng điểm từ khoá. Không chắc thì đưa vài chủ đề gần nhất để khách chọn; lạc đề thì mời nhắn Zalo và chép sẵn câu hỏi.
 - Tin nhắn có nhiều câu hỏi ("giá bao nhiêu? bảo hành mấy tháng?") được trả lời lần lượt.

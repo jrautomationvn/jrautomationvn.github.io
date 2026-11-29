@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lập trình PLC &amp; HMI cho đồ án sinh viên | Jr. Automation</title>
+<meta name="description" content="Nhận lập trình PLC Siemens S7-1200 trong TIA Portal và HMI Weintek cho đồ án môn học, đồ án tốt nghiệp: trọn gói hoặc từng phần, chạy thử bằng PLCSIM, giải thích chương trình, bảo hành trọn gói 30–60 ngày.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://tuancongjr10.github.io/jrautomation/plc-hmi-do-an.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Jr. Automation">
+<meta property="og:title" content="Lập trình PLC &amp; HMI cho đồ án sinh viên | Jr. Automation">
+<meta property="og:description" content="Nhận lập trình PLC Siemens S7-1200 trong TIA Portal và HMI Weintek cho đồ án môn học, đồ án tốt nghiệp: trọn gói hoặc từng phần, chạy thử bằng PLCSIM, giải thích chương trình, bảo hành trọn gói 30–60 ngày.">
+<meta property="og:url" content="https://tuancongjr10.github.io/jrautomation/plc-hmi-do-an.html">
+<meta property="og:image" content="https://tuancongjr10.github.io/jrautomation/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261129a">
+
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="Jr. Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="Jr. Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+        <li><a href="./">Trang chủ</a></li>
+        <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+        <li><a href="vector-server.html">Sửa chữa &amp; máy chủ Vector</a></li>
+        <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+        <li><a href="kien-thuc.html">Kiến thức</a></li>
+        <li><a href="plc-hmi-do-an.html" aria-current="page">PLC &amp; HMI</a></li>
+        <li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="noi-dung">
+
+<section class="hero hero--page on-dark" id="top" aria-labelledby="h1">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <h1 id="h1">Lập trình PLC và HMI cho đồ án sinh&nbsp;viên</h1>
+      <p class="hero__lead">Mình nhận viết chương trình PLC Siemens S7-1200 trong TIA Portal và giao diện HMI Weintek cho đồ án môn học, đồ án tốt nghiệp. Nhận trọn gói hoặc từng phần, chạy thử bằng PLCSIM khi chưa có PLC thật, và giải thích chương trình để bạn tự tin khi bảo vệ. Bảo hành trọn gói <span class="nw">30–60 ngày</span>.</p>
+      <div class="hero__cta">
+        <a class="btn btn--amber" href="#gui-yeu-cau">Gửi đề bài</a>
+        <a class="btn btn--ghost" href="https://zalo.me/0336341050" target="_blank" rel="noopener">Nhắn Zalo 0336 341 050</a>
+      </div>
+      <p class="price-tag"><b>Giá</b> báo theo đề tài</p>
+    </div>
+
+    <div class="stage">
+      <p class="stage__title">PLC, HMI và mô hình chạy cùng nhau</p>
+      <svg class="flow" viewBox="0 0 400 250" role="img" aria-label="Sơ đồ: PLC Siemens S7-1200 nối với HMI Weintek qua Profinet, điều khiển cảm biến, động cơ và xi lanh"><rect class="box" x="6" y="30" width="122" height="112" rx="8"/><g class="ico" transform="translate(47 42)"><rect x="6" y="5" width="28" height="30" rx="3"/><path d="M11 11h7M11 16h7M11 21h7M11 26h7M25 9v22M29 9v22"/></g><text class="t1" x="67" y="100" text-anchor="middle">PLC S7-1200</text><text class="t2" x="67" y="120" text-anchor="middle">TIA Portal</text><rect class="box box--hot" x="272" y="30" width="122" height="112" rx="8"/><g class="ico" transform="translate(313 42)"><rect x="4" y="6" width="32" height="22" rx="3"/><path d="M9 12h10M9 17h7M24 11h7v12h-7zM15 34h10M20 28v6"/></g><text class="t1" x="333" y="100" text-anchor="middle">HMI</text><text class="t2" x="333" y="120" text-anchor="middle">Weintek</text><path class="wire" d="M130 86H270"/><text class="t2" x="200" y="74" text-anchor="middle">Profinet</text><path class="wire" d="M67 144V160M67 160H333M67 160V180M200 160V180M333 160V180"/><rect class="box" x="8" y="182" width="118" height="46" rx="8"/><text class="t1" x="67" y="211" text-anchor="middle">Cảm biến</text><rect class="box" x="141" y="182" width="118" height="46" rx="8"/><text class="t1" x="200" y="211" text-anchor="middle">Động cơ</text><rect class="box" x="274" y="182" width="118" height="46" rx="8"/><text class="t1" x="333" y="211" text-anchor="middle">Xi lanh</text></svg>
+      <p class="stage__note">Chưa có PLC thật, chương trình vẫn chạy thử được trên máy tính bằng PLCSIM.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NHẬN LÀM ================= -->
+<section class="sec" id="nhan-lam" aria-labelledby="h-nl">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-nl">Mình nhận làm phần nào?</h2>
+      <p>Nhận trọn gói hoặc từng phần của đồ án. Đề tài chưa có trong danh sách, cứ gửi để mình xem có làm được không.</p>
+    </div>
+    <div class="bento">
+      <article class="tile">
+        <svg class="tile__icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="5" width="22" height="30" rx="3"/><path d="M14 11h6M14 16h6M14 21h6M14 26h6M26 9v22"/></svg>
+        <h3>Chương trình PLC S7-1200</h3>
+        <p>Viết bằng LAD hoặc SCL trong TIA Portal, chia khối rõ ràng, có chế độ Auto, Manual, Home, xử lý lỗi và cảnh báo.</p>
+      </article>
+      <article class="tile">
+        <svg class="tile__icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="22" rx="3"/><path d="M9 12h10M9 17h7M24 11h7v12h-7zM15 34h10M20 28v6"/></svg>
+        <h3>Giao diện HMI Weintek</h3>
+        <p>Màn hình EasyBuilder Pro nối với PLC Siemens: nút chạy dừng, trạng thái máy, báo lỗi, bộ đếm sản phẩm.</p>
+      </article>
+      <article class="tile">
+        <svg class="tile__icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="7" width="32" height="20" rx="3"/><path d="M14 33h12M20 27v6M11 20l5-5 4 4 7-7"/></svg>
+        <h3>Chạy thử bằng PLCSIM</h3>
+        <p>Chưa có PLC thật vẫn chạy thử được trên máy tính. Phần cần máy thật, mình ghi lại để bạn kiểm tra khi lắp mô hình.</p>
+      </article>
+      <article class="tile">
+        <svg class="tile__icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 8h28M6 16h28M6 24h28M6 32h28M14 4v32"/></svg>
+        <h3>Bảng I/O và lưu đồ</h3>
+        <p>Bảng I/O, lưu đồ thuật toán và sơ đồ từng network, dùng được cho quyển thuyết minh đồ án.</p>
+      </article>
+      <article class="tile">
+        <svg class="tile__icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="20" r="10"/><path d="M27 20h8M17 14v12M11 20h12"/></svg>
+        <h3>Động cơ, xi lanh, cảm biến</h3>
+        <p>Động cơ bước điều khiển bằng Technology Object, xi lanh khí nén, van hút, cảm biến. Đề tài hay gặp: băng tải đếm và phân loại, trạm gắp đặt, mô hình đóng gói.</p>
+      </article>
+      <article class="tile tile--amber">
+        <svg class="tile__icon" viewBox="0 0 40 40" aria-hidden="true" style="color:#8A6200"><path d="M7 8h26a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H19l-8 7v-7H7a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z"/><path d="M11 16h18M11 22h10"/></svg>
+        <h3>Giải thích để bảo vệ</h3>
+        <p>Sau khi test, mình giải thích chương trình chạy thế nào để bạn trả lời được khi thầy cô hỏi.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BÀN GIAO ================= -->
+<section class="sec sec--panel" id="ban-giao" aria-labelledby="h-bg">
+  <div class="wrap split split--figure">
+    <figure class="figure figure--dark">
+      <svg class="flow" viewBox="0 0 400 250" role="img" aria-label="Sơ đồ ladder: nút Start và Stop điều khiển cuộn Motor, có tiếp điểm Motor tự giữ"><text class="t1" x="200" y="24" text-anchor="middle">Network 1: khởi động, dừng tự giữ</text><path class="ln" d="M24 42V234M376 42V234M24 96H74M90 96H164M180 96H305M335 96H376M50 96V184H74M90 184H124V96"/><path class="ct" d="M74 82V110M90 82V110M164 82V110M180 82V110M161 113L183 79M310 82Q300 96 310 110M330 82Q340 96 330 110M74 170V198M90 170V198"/><text class="t2" x="82" y="70" text-anchor="middle">Start</text><text class="t2" x="82" y="128" text-anchor="middle">I0.0</text><text class="t2" x="172" y="70" text-anchor="middle">Stop</text><text class="t2" x="172" y="128" text-anchor="middle">I0.1</text><text class="t2" x="320" y="70" text-anchor="middle">Motor</text><text class="t2" x="320" y="128" text-anchor="middle">Q0.0</text><text class="t2" x="82" y="160" text-anchor="middle">Motor</text><text class="t2" x="82" y="216" text-anchor="middle">Q0.0</text></svg>
+      <figcaption>Mạch khởi động và dừng tự giữ, bài nền tảng của mọi chương trình PLC.</figcaption>
+    </figure>
+    <div>
+      <h2 class="h2" id="h-bg">Bạn nhận được gì khi bàn giao</h2>
+      <ul class="ticks ticks--lg" style="margin-top:24px">
+        <li>File project TIA Portal cho PLC và file EasyBuilder Pro cho HMI.</li>
+        <li>Bảng I/O, lưu đồ thuật toán và sơ đồ từng network.</li>
+        <li>Comment tiếng Việt cho từng biến, đọc lại là hiểu.</li>
+        <li>Phần giải thích đã test gì và kết quả ra sao.</li>
+        <li>Bảo hành trọn gói <span class="nw">30–60 ngày</span> sau bàn giao.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUY TRÌNH ================= -->
+<section class="sec" id="quy-trinh" aria-labelledby="h-qt">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-qt">Bạn duyệt sơ đồ trước khi mình viết chương trình</h2>
+      <p>Mỗi bước có đầu ra rõ ràng, nên bạn luôn biết đồ án đang ở đâu.</p>
+    </div>
+    <ol class="steps" style="list-style:none;padding:0;margin:0">
+      <li class="step"><span class="step__n" aria-hidden="true">1</span><h3>Gửi đề bài</h3><p>Đề bài, sơ đồ cơ cấu, danh sách cảm biến và cơ cấu chấp hành, hạn bàn giao.</p></li>
+      <li class="step"><span class="step__n" aria-hidden="true">2</span><h3>Chốt phạm vi, báo giá</h3><p>Thống nhất chế độ chạy, bảng I/O, thiết bị sử dụng và các mốc bàn giao.</p></li>
+      <li class="step"><span class="step__n" aria-hidden="true">3</span><h3>Duyệt lưu đồ, sơ đồ</h3><p>Bạn xem lưu đồ và sơ đồ từng network trước khi mình bắt đầu viết chương trình.</p></li>
+      <li class="step"><span class="step__n" aria-hidden="true">4</span><h3>Lập trình và test</h3><p>Viết trong TIA Portal, test bằng PLCSIM hoặc mô hình thật, báo lại kết quả từng phần.</p></li>
+      <li class="step"><span class="step__n" aria-hidden="true">5</span><h3>Bàn giao, giải thích</h3><p>Chương trình, file HMI, bảng I/O và phần giải thích để bạn tự vận hành, tự bảo vệ.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= BẢO HÀNH ================= -->
+<section class="sec sec--panel" id="bao-hanh" aria-labelledby="h-bh">
+  <div class="wrap pol-split">
+    <div class="sec-head">
+      <h2 id="h-bh">Bảo hành trọn gói 30–60 ngày</h2>
+      <p>Trong thời gian bảo hành, chương trình chạy sai so với yêu cầu đã chốt, mình sửa lại cho bạn. Thời hạn cụ thể ghi rõ khi báo giá, tùy gói đồ án.</p>
+    </div>
+    <div class="wslip wslip--line">
+      <p class="wslip__title">Đồ án PLC &amp; HMI</p>
+      <dl class="wslip__rows">
+        <div><dt>Bảo hành trọn gói</dt><dd>30–60 ngày</dd></div>
+        <div><dt>Mô phỏng PLCSIM</dt><dd>Có</dd></div>
+        <div><dt>Giải thích chương trình</dt><dd>Có</dd></div>
+      </dl>
+      <p class="wslip__foot"><b>Giá báo theo đề tài:</b> số I/O, số màn hình HMI, độ phức tạp và hạn bàn giao.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HỎI ĐÁP ================= -->
+<section class="sec" id="hoi-dap" aria-labelledby="h-hd">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="h-hd">Câu hỏi thường gặp</h2></div>
+    <div class="faq">
+      <details>
+        <summary>Mình cần gửi gì để được báo giá?</summary>
+        <div><p>Càng đủ càng báo giá chính xác: đề bài hoặc mô tả mô hình chạy thế nào, danh sách cảm biến, nút nhấn, động cơ, xi lanh, loại PLC và HMI nếu đã có, và hạn bàn giao. Chưa đủ cũng không sao, bạn gửi những gì đang có, mình cùng chốt phần còn lại.</p></div>
+      </details>
+      <details>
+        <summary>Mình chưa hiểu rõ đề tài thì có làm được không?</summary>
+        <div><p>Được. Mình hỏi lại về cơ cấu và yêu cầu vận hành, rồi gửi lưu đồ và sơ đồ từng network để bạn xác nhận trước khi viết chương trình. Chỗ nào chưa chắc, mình hỏi lại thay vì tự đoán.</p></div>
+      </details>
+      <details>
+        <summary>Mình có hiểu được chương trình để trả lời thầy cô không?</summary>
+        <div><p>Có. Mỗi phần sau khi test, mình giải thích đã test gì và kết quả ra sao. Bàn giao kèm sơ đồ, bảng I/O và comment tiếng Việt cho từng biến, nên bạn đọc lại được.</p></div>
+      </details>
+      <details>
+        <summary>Không có PLC thật thì test thế nào?</summary>
+        <div><p>Chương trình S7-1200 chạy thử được bằng PLCSIM trên máy tính. Phần nào cần máy thật, mình ghi vào danh sách để bạn kiểm tra khi lắp mô hình.</p></div>
+      </details>
+      <details>
+        <summary>Mình dùng PLC hoặc HMI hãng khác thì sao?</summary>
+        <div><p>Thế mạnh của mình là Siemens S7-1200 với TIA Portal và HMI Weintek. Với thiết bị hãng khác, bạn nhắn trước để mình xem có nhận được không.</p></div>
+      </details>
+      <details>
+        <summary>Chi phí và bảo hành thế nào?</summary>
+        <div><p>Chi phí tùy khối lượng việc: số I/O, số màn hình HMI, độ phức tạp và hạn bàn giao. Mình báo giá sau khi xem đề bài. Đồ án được bảo hành trọn gói <span class="nw">30–60 ngày</span>, thời hạn cụ thể ghi rõ khi báo giá.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GỬI YÊU CẦU ================= -->
+<section class="sec contact on-dark" id="gui-yeu-cau" aria-labelledby="h-gy">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-gy">Gửi đề bài đồ án</h2>
+      <p>Mô tả ngắn đề bài và hạn bàn giao. Đề bài, bản vẽ, ảnh mô hình gửi thêm qua Zalo cho nhanh.</p>
+    </div>
+    <div class="contact__grid">
+      <ul class="info">
+        <li>
+          <span class="info__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>
+          <div><span class="info__k">Zalo</span><a class="info__v" href="https://zalo.me/0336341050" target="_blank" rel="noopener">0336 341 050</a></div>
+        </li>
+        <li>
+          <span class="info__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+          <div><span class="info__k">Điện thoại</span><a class="info__v" href="tel:+84336341050">0336 341 050</a></div>
+        </li>
+        <li>
+          <span class="info__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <div><span class="info__k">Email</span><a class="info__v" href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></div>
+        </li>
+        <li>
+          <span class="info__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+          <div><span class="info__k">Địa chỉ</span><span class="info__v info__v--plain">16i, đường Hiệp Thành 13, phường Tân Thới Hiệp, TP Hồ Chí Minh</span><br><a class="info__sub" href="https://www.google.com/maps/search/?api=1&amp;query=16i%20%C4%90%C6%B0%E1%BB%9Dng%20Hi%E1%BB%87p%20Th%C3%A0nh%2013%2C%20T%C3%A2n%20Th%E1%BB%9Bi%20Hi%E1%BB%87p%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh" target="_blank" rel="noopener">Xem trên Google Maps</a></div>
+        </li>
+        <li>
+          <span class="info__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></span>
+          <div><span class="info__k">YouTube</span><a class="info__v" href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">Jr. Automation</a></div>
+        </li>
+        <li>
+          <span class="info__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.500A.5.5 0 0 1 14.500 8z"/></svg></span>
+          <div><span class="info__k">Facebook</span><a class="info__v" href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Tuan Cong</a></div>
+        </li>
+      </ul>
+
+      <form class="form" action="https://formsubmit.co/tuancongjr10@gmail.com" method="POST">
+        <h3>Yêu cầu lập trình PLC &amp; HMI cho đồ án</h3>
+        <input type="hidden" name="_subject" value="Đồ án PLC &amp; HMI từ website Jr. Automation">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://tuancongjr10.github.io/jrautomation/cam-on.html">
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="form__row">
+          <div class="field"><label for="p-ten">Họ và tên</label><input id="p-ten" name="Họ tên" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="p-sdt">Số điện thoại hoặc Zalo</label><input id="p-sdt" name="Điện thoại / Zalo" type="tel" inputmode="tel" autocomplete="tel" required></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="p-mail">Email (không bắt buộc)</label><input id="p-mail" name="email" type="email" autocomplete="email"></div>
+          <div class="field"><label for="p-han">Hạn bàn giao (không bắt buộc)</label><input id="p-han" name="Hạn bàn giao" type="text" placeholder="Ví dụ: 20/12"></div>
+        </div>
+        <fieldset class="field">
+          <legend>Loại đồ án</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="Loại đồ án" value="Đồ án môn học" checked><span>Đồ án môn học</span></label>
+            <label class="choice"><input type="radio" name="Loại đồ án" value="Đồ án tốt nghiệp"><span>Đồ án tốt nghiệp</span></label>
+            <label class="choice"><input type="radio" name="Loại đồ án" value="Khác"><span>Khác</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Bạn cần</legend>
+          <div class="choices">
+            <label class="choice"><input type="checkbox" name="Cần - Chương trình PLC" value="Có"><span>Chương trình PLC</span></label>
+            <label class="choice"><input type="checkbox" name="Cần - Giao diện HMI" value="Có"><span>Giao diện HMI</span></label>
+            <label class="choice"><input type="checkbox" name="Cần - Chạy thử PLCSIM" value="Có"><span>Chạy thử PLCSIM</span></label>
+            <label class="choice"><input type="checkbox" name="Cần - Bảng I/O, lưu đồ" value="Có"><span>Bảng I/O, lưu đồ</span></label>
+            <label class="choice"><input type="checkbox" name="Cần - Giải thích chương trình" value="Có"><span>Giải thích chương trình</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="p-nd">Đề bài</label>
+          <textarea id="p-nd" name="Đề bài" required placeholder="Ví dụ: băng tải phân loại sản phẩm theo chiều cao, 3 cảm biến, 1 động cơ, 2 xi lanh, HMI hiển thị số lượng."></textarea>
+        </div>
+        <div class="form__foot">
+          <button class="btn btn--blue" type="submit">Gửi đề bài</button>
+          <span>Mình sẽ liên hệ lại qua số điện thoại hoặc Zalo bạn để lại.</span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="Jr. Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="Jr. Automation">
+        </a>
+        <p class="footer__tag">Robot Vector tiếng Việt, server riêng và phần mềm AI cho robot.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="vector-store.html">Cửa hàng robot Vector</a></li>
+          <li><a href="vector-server.html">Sửa chữa &amp; máy chủ Vector</a></li>
+          <li><a href="lap-trinh-ai.html">Lập trình AI cho robot</a></li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube Jr. Automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 Tuan Cong Jr. Robot Vector, server và phần mềm AI cho robot tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<!-- Thanh liên hệ nhanh trên điện thoại -->
+<div class="mbar on-dark">
+  <a class="btn btn--ghost" href="tel:+84336341050">Gọi ngay</a>
+  <a class="btn btn--amber" href="https://zalo.me/0336341050" target="_blank" rel="noopener">Nhắn Zalo</a>
+</div>
+
+<script src="assets/js/main.js?v=20261128e" defer></script>
+<script src="assets/js/chatbot.js?v=20261129a" defer></script>
+</body>
+</html>

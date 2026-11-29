@@ -87,7 +87,8 @@ ul{padding:0;list-style:none}
 .brand img{display:block;max-width:none;flex:none}
 .brand__mark{height:44px;width:auto}
 .brand__word{height:16px;width:auto}
-.nav__list{display:flex;align-items:center;gap:clamp(14px,1.8vw,24px)}
+.nav__list{display:flex;align-items:center;gap:clamp(12px,1.3vw,18px)}
+.nav__list a{white-space:nowrap}
 .nav__list a:not(.btn){color:var(--ice);text-decoration:none;font-weight:500;font-size:.95rem;padding:6px 0;border-bottom:2px solid transparent}
 .nav__list a:not(.btn):hover,.nav__list a[aria-current="page"]:not(.btn){color:#fff;border-bottom-color:var(--amber)}
 .nav__toggle{display:none;background:none;border:2px solid rgba(255,255,255,.4);color:#fff;border-radius:6px;width:46px;height:46px;cursor:pointer;align-items:center;justify-content:center}
@@ -273,7 +274,7 @@ a.info__v:hover{text-decoration:underline;text-underline-offset:4px}
   .id{position:relative;top:auto}
   .contact__grid{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:1120px){
+@media (max-width:1180px){
   .nav__toggle{display:inline-flex}
   .nav{position:absolute;left:0;right:0;top:100%;background:var(--blue-deep);border-bottom:1px solid rgba(255,255,255,.12);display:none}
   .nav.open{display:block}
@@ -740,3 +741,9 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
   .pledge__item{flex-direction:column;align-items:flex-start;gap:9px;padding:18px 12px}
   .pledge__more{text-align:left;padding-left:12px}
 }
+
+/* ===== Trang PLC & HMI cho đồ án ===== */
+.figure--dark .flow{background:var(--blue-deep);border:2px solid var(--bp-line);border-radius:var(--r);padding:10px 12px}
+.flow .ln{stroke:var(--bp-line);stroke-width:3;fill:none}
+.flow .ct{stroke:var(--amber);stroke-width:3;fill:none;stroke-linecap:round}
+.wslip--line{border:2px solid var(--ink)}
