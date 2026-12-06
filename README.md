@@ -12,9 +12,10 @@ index.html            trang chủ: hero, ô chọn dịch vụ, cách đặt hà
 vector-store.html     Cửa hàng robot Vector: đặt mua robot Vector tiếng Việt tích hợp AI
 vector-server.html    Sửa chữa & máy chủ Vector: sửa chữa, cài server, kết nối AI, Việt hóa giọng nói
 lap-trinh-ai.html     Lập trình AI cho robot: việc làm được, bốn ví dụ triển khai, tích hợp Xiaozhi
-plc-hmi-do-an.html    Lập trình PLC & HMI cho đồ án sinh viên: phần nhận làm, bàn giao, quy trình, bảo hành 30–60 ngày, form gửi đề bài
+plc-hmi-do-an.html    Lập trình PLC & HMI cho đồ án sinh viên: phần nhận làm, bàn giao, quy trình, bảo hành 1 tháng, báo cáo Word, form gửi đề bài
+co-khi-do-an.html     Thiết kế cơ khí & chế tạo máy cho đồ án: Chi tiết máy, CN chế tạo máy, SolidWorks, mô hình thật, báo cáo Word, bảo hành 1 tháng
 kien-thuc.html        Kiến thức (robot Vector và AI; PLC và HMI) và kênh YouTube
-lien-he.html          liên hệ và form chung (chọn sẵn dịch vụ bằng ?dv=vector|server|ai|plc|khac)
+lien-he.html          liên hệ và form chung (chọn sẵn dịch vụ bằng ?dv=vector|server|ai|plc|cokhi|khac)
 cam-on.html           trang hiện sau khi gửi form
 404.html              trang báo lỗi
 assets/css/style.css  giao diện
@@ -26,7 +27,7 @@ assets/img/vector/    ảnh robot Vector và áp phích Vector AI
 
 ## Sửa nội dung
 
-Mở file trang tương ứng (ví dụ `lap-trinh-ai.html` để đổi các ví dụ triển khai, `vector-store.html` để đổi nội dung đặt mua), tìm đoạn cần sửa, sửa rồi commit. Menu và chân trang nằm trong từng file, khi đổi menu cần sửa ở cả 8 trang. GitHub Pages tự cập nhật sau khoảng 1 đến 2 phút.
+Mở file trang tương ứng (ví dụ `lap-trinh-ai.html` để đổi các ví dụ triển khai, `vector-store.html` để đổi nội dung đặt mua), tìm đoạn cần sửa, sửa rồi commit. Menu và chân trang nằm trong từng file, khi đổi menu cần sửa ở cả 9 trang. GitHub Pages tự cập nhật sau khoảng 1 đến 2 phút.
 
 ## Form liên hệ
 

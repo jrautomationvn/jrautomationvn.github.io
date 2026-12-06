@@ -752,3 +752,10 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
 .yt__links{display:flex;flex-wrap:wrap;gap:12px}
 .hero__jump{margin-top:18px;color:var(--ice)}
 .hero__jump a{color:var(--amber-soft);text-decoration:underline;text-underline-offset:3px}
+
+/* Bản vẽ kỹ thuật: đường kích thước, cạnh khuất */
+.flow .dim{stroke:var(--bp-line);stroke-width:1.6;fill:none}
+.tile p a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* Menu 8 mục: vẫn vừa một hàng trên laptop */
+@media (min-width:1181px){.nav__list{gap:12px}.nav__list a:not(.btn){font-size:.9rem}}
