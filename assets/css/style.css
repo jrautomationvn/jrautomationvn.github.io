@@ -762,3 +762,7 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
 
 /* Tiêu đề trang chủ dài: cỡ chữ nhỏ hơn để không chiếm quá nhiều dòng */
 .hero h1.h1--long{font-size:clamp(2rem,3.7vw,3.15rem);line-height:1.08}
+
+/* Video đồ án đã làm */
+.svc__media--video{aspect-ratio:16 / 9;background:#000}
+.svc__media>video{display:block;width:100%;height:100%;object-fit:cover;background:#000}

@@ -407,10 +407,10 @@
 
     /* ---------- Thiết kế cơ khí & chế tạo máy cho đồ án ---------- */
     { id: "cokhi", q: "Cơ khí & chế tạo máy cho đồ án", topic: "cokhi", w: 1.2,
-      k: ["co khi", "thiet ke co khi", "che tao may", "thiet ke may", "solidworks", "solid works", "ve 3d", "thiet ke 3d", "mo hinh 3d", "ban ve", "ban ve 2d", "ban ve lap", "ban ve chi tiet", "chi tiet co khi", "co cau", "mo phong chuyen dong", "robot delta", "co dien tu", "ky thuat co khi", "thiet ke ky thuat co khi", "cad", "bang chuyen co khi"],
-      ex: ["nhận thiết kế cơ khí không", "vẽ solidworks cho đồ án", "thiết kế máy cho đồ án tốt nghiệp", "nhận vẽ 3D không", "làm bản vẽ lắp được không", "thiết kế robot delta trên solidworks", "đồ án thiết kế kỹ thuật cơ khí", "đồ án cơ điện tử phần cơ khí", "vẽ cơ cấu gắp sản phẩm", "mô phỏng chuyển động máy", "nhận làm đồ án chế tạo máy không", "thiết kế băng tải trên solidworks", "nhận vẽ bản vẽ kỹ thuật không"],
-      a: "Dạ, bên em nhận <b>thiết kế cơ khí, chế tạo máy</b> cho đồ án môn học, đồ án tốt nghiệp:<ul><li>Thiết kế chi tiết, cụm lắp, máy hoàn chỉnh trên <b>SolidWorks</b>.</li><li>Đồ án Chi tiết máy (hệ dẫn động, hộp giảm tốc), Công nghệ chế tạo máy (quy trình gia công, đồ gá).</li><li>Bản vẽ 2D, mô phỏng chuyển động, video thuyết trình.</li><li>Làm mô hình thật: gia công, in 3D, lắp ráp.</li><li>Quyển báo cáo Word theo mẫu của trường.</li></ul>Giá rẻ phù hợp với sinh viên, " + W30 + ". Anh/chị nhắn " + Z + " để trao đổi rõ hơn ạ.",
-      act: ["zalo", "cokhi", "cokhiForm"], chips: ["chitietmay", "cntm", "mohinh", "price"] },
+      k: ["co khi", "thiet ke co khi", "che tao may", "thiet ke may", "solidworks", "solid works", "ve 3d", "thiet ke 3d", "mo hinh 3d", "ban ve", "ban ve 2d", "ban ve lap", "ban ve chi tiet", "chi tiet co khi", "co cau", "mo phong chuyen dong", "robot delta", "may cat laser", "cat laser cnc", "do an da lam", "san pham da lam", "co dien tu", "ky thuat co khi", "thiet ke ky thuat co khi", "cad", "bang chuyen co khi"],
+      ex: ["nhận thiết kế cơ khí không", "vẽ solidworks cho đồ án", "thiết kế máy cho đồ án tốt nghiệp", "nhận vẽ 3D không", "làm bản vẽ lắp được không", "thiết kế robot delta trên solidworks", "đồ án thiết kế kỹ thuật cơ khí", "đồ án cơ điện tử phần cơ khí", "vẽ cơ cấu gắp sản phẩm", "mô phỏng chuyển động máy", "nhận làm đồ án chế tạo máy không", "có video đồ án cơ khí đã làm không", "cho xem sản phẩm đồ án cơ khí", "thiết kế băng tải trên solidworks", "nhận vẽ bản vẽ kỹ thuật không"],
+      a: "Dạ, bên em nhận <b>thiết kế cơ khí, chế tạo máy</b> cho đồ án môn học, đồ án tốt nghiệp:<ul><li>Thiết kế chi tiết, cụm lắp, máy hoàn chỉnh trên <b>SolidWorks</b>.</li><li>Đồ án Chi tiết máy (hệ dẫn động, hộp giảm tốc), Công nghệ chế tạo máy (quy trình gia công, đồ gá).</li><li>Bản vẽ 2D, mô phỏng chuyển động, video thuyết trình.</li><li>Làm mô hình thật: gia công, in 3D, lắp ráp.</li><li>Quyển báo cáo Word theo mẫu của trường.</li></ul>Anh/chị xem video robot Delta và máy cắt laser CNC bên em đã làm cho khách trên trang Cơ khí. Giá rẻ phù hợp với sinh viên, " + W30 + ". Anh/chị nhắn " + Z + " để trao đổi rõ hơn ạ.",
+      act: ["zalo", "cokhiWork", "cokhiForm"], chips: ["chitietmay", "cntm", "mohinh", "price"] },
     { id: "chitietmay", q: "Đồ án Chi tiết máy", topic: "cokhi", w: 1.5,
       k: ["chi tiet may", "do an chi tiet may", "hop giam toc", "he dan dong", "banh rang", "thiet ke truc", "tinh truc", "o lan", "bo truyen", "truyen dong dai", "truyen dong xich", "bo truyen xich", "bo truyen dai", "tinh toan truc", "khop noi", "hop so", "ti so truyen", "phan phoi ti so truyen", "chon dong co", "tinh chon dong co"],
       ex: ["nhận làm đồ án chi tiết máy không", "thiết kế hộp giảm tốc 2 cấp", "tính toán hệ dẫn động băng tải", "đồ án hộp giảm tốc bánh răng trụ", "làm bản vẽ lắp hộp giảm tốc", "tính bộ truyền xích và trục", "đồ án chi tiết máy cần gấp"],
@@ -726,7 +726,7 @@
   var script = document.currentScript;
   var BASE = script ? script.src.replace(/assets\/js\/chatbot\.js.*$/, "") : "";
   /* Đổi BOT_VERSION mỗi lần sửa câu trả lời → khung chat tự xoá tin nhắn cũ của bản trước */
-  var BOT_VERSION = "20261206a";
+  var BOT_VERSION = "20261206c";
   var STORE_KEY = "jrbot." + BOT_VERSION;
   try { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf("jrbot.") === 0 && k !== STORE_KEY) sessionStorage.removeItem(k); }); } catch (e) {}
 
@@ -755,6 +755,7 @@
     plc: { t: "Xem PLC & HMI cho đồ án", h: "plc-hmi-do-an.html", in: 1 },
     plcForm: { t: "Gửi đề bài đồ án PLC", h: "plc-hmi-do-an.html#gui-yeu-cau", in: 1 },
     cokhi: { t: "Xem cơ khí & chế tạo máy", h: "co-khi-do-an.html", in: 1 },
+    cokhiWork: { t: "Xem đồ án đã làm (video)", h: "co-khi-do-an.html#da-lam", in: 1 },
     cokhiForm: { t: "Gửi đề bài đồ án cơ khí", h: "co-khi-do-an.html#gui-yeu-cau", in: 1 }
   };
 
