@@ -38,23 +38,28 @@
     if (h.cokhi || h.chitietmay || h.cntm || h.mohinh || h.cadsw) return "cokhi";
     if (h.plc || h.hmi || h.plcsim || h.plcbrand || h.plcdeliver) return "plc";
     if (last === "plc" || last === "cokhi" || last === "doan") return last;
-    if (h.study || h.thuyetminh) return "doan";
+    if (h.study || h.thuyetminh || h.passguar || h.revise || h.detai || h.doanremote) return "doan";
     return null;
   }
 
   function priceText(ctx) {
+    var h = ctx.hit || {}, sk = stuKind(ctx);
+    if (sk) {
+      var what = sk === "plc" ? "đồ án PLC & HMI" : sk === "cokhi" ? "đồ án cơ khí, chế tạo máy" : "đồ án PLC, HMI và cơ khí, chế tạo máy";
+      var by = sk === "plc" ? "số I/O, số màn hình HMI, độ phức tạp" : sk === "cokhi" ? "khối lượng tính toán, số bản vẽ, có làm mô hình thật không" : "loại đồ án, khối lượng việc";
+      return "Dạ, " + what + " bên em lấy <b>giá rẻ, hợp lý cho các bạn sinh viên qua môn và làm đồ án tốt nghiệp</b>.<br><br>Giá báo theo đề tài: " + by + ", có làm báo cáo Word không và hạn bàn giao. Đồ án được " + W30 + ". Anh/chị gửi đề bài (ảnh chụp cũng được) qua " + Z + " để em báo giá cụ thể ạ.";
+    }
     var t = "Dạ, giá bên em báo riêng theo từng yêu cầu, rõ ràng trước khi làm. Trên web anh/chị không phải thanh toán gì.";
-    var h = ctx.hit || {};
     var topic = stuKind(ctx) || (h.buy || h.upgrade || h.features || h.gift || h.kids ? "store"
       : h.repair || h.server || h.battery || h.wifi || h.charging || h.screen || h.wheels || h.recovery ? "repair"
       : h.ai || h.dog || h.car || h.loona || h.esp32 ? "ai" : ctx.last);
     if (topic === "store") t += "<br><br>Với robot Vector, giá tùy anh/chị mua robot cài sẵn hay nâng cấp robot đang có, model AI anh/chị chọn và số lượng.";
     else if (topic === "repair") t += "<br><br>Với sửa chữa và cài server, giá báo theo tình trạng robot sau khi em chẩn đoán lỗi.";
     else if (topic === "ai") t += "<br><br>Với lập trình AI, giá theo phạm vi dự án: loại robot, tính năng cần làm và model AI.";
-    else if (topic === "plc") t += "<br><br>Với đồ án PLC và HMI, giá rẻ phù hợp với sinh viên, báo theo đề tài: số I/O, số màn hình HMI, độ phức tạp và hạn bàn giao. Anh/chị gửi đề bài (ảnh chụp cũng được) để em báo giá ạ.";
-    else if (topic === "cokhi") t += "<br><br>Với đồ án cơ khí, chế tạo máy, giá rẻ phù hợp với sinh viên, báo theo đề tài: khối lượng tính toán và bản vẽ, có làm báo cáo Word hay mô hình thật không, và hạn bàn giao.";
-    else if (topic === "doan") t += "<br><br>Với đồ án sinh viên (PLC, HMI, cơ khí, chế tạo máy), giá rẻ phù hợp với sinh viên, báo theo đề tài và hạn bàn giao.";
-    else t += "<ul><li>Robot Vector: tùy mua mới hay nâng cấp, model AI, số lượng.</li><li>Sửa chữa, cài server: báo theo tình trạng robot.</li><li>Lập trình AI: theo phạm vi dự án.</li><li>Đồ án PLC, HMI, cơ khí: giá rẻ phù hợp với sinh viên, theo đề tài.</li></ul>";
+    else if (topic === "plc") t += "<br><br>Với đồ án PLC và HMI, giá rẻ, hợp lý cho các bạn sinh viên qua môn và làm đồ án tốt nghiệp, báo theo đề tài: số I/O, số màn hình HMI, độ phức tạp và hạn bàn giao. Anh/chị gửi đề bài (ảnh chụp cũng được) để em báo giá ạ.";
+    else if (topic === "cokhi") t += "<br><br>Với đồ án cơ khí, chế tạo máy, giá rẻ, hợp lý cho các bạn sinh viên qua môn và làm đồ án tốt nghiệp, báo theo đề tài: khối lượng tính toán và bản vẽ, có làm báo cáo Word hay mô hình thật không, và hạn bàn giao.";
+    else if (topic === "doan") t += "<br><br>Với đồ án sinh viên (PLC, HMI, cơ khí, chế tạo máy), giá rẻ, hợp lý cho các bạn sinh viên qua môn và làm đồ án tốt nghiệp, báo theo đề tài và hạn bàn giao.";
+    else t += "<ul><li>Robot Vector: tùy mua mới hay nâng cấp, model AI, số lượng.</li><li>Sửa chữa, cài server: báo theo tình trạng robot.</li><li>Lập trình AI: theo phạm vi dự án.</li><li>Đồ án PLC, HMI, cơ khí: giá rẻ, hợp lý cho các bạn sinh viên qua môn và làm đồ án tốt nghiệp, theo đề tài.</li></ul>";
     return t + (topic ? "<br><br>" : "") + "Anh/chị nhắn " + Z + " kèm mô tả ngắn, em báo giá nhanh nhất ạ.";
   }
 
@@ -65,7 +70,7 @@
     /* ---------- Xã giao ---------- */
     { id: "greet", q: "Xin chào", w: 1,
       k: ["xin chao", "chao", "hello", "hi", "helo", "he lo", "helu", "alo", "hey", "shop oi", "robot oi", "ad oi", "admin oi", "co ai khong", "ban oi", "anh oi", "chi oi", "em oi"],
-      ex: ["xin chào", "chào shop", "alo shop ơi", "hello ad", "có ai ở đó không", "chào em", "hi", "shop ơi cho hỏi", "helo shop", "chào bạn", "cho mình hỏi chút", "hế lô shop", "robot ơi"],
+      ex: ["xin chào", "chào shop", "alo shop ơi", "hello ad", "có ai ở đó không", "chào em", "hi", "shop ơi cho hỏi", "helo shop", "chào bạn", "cho mình hỏi chút", "hế lô shop", "robot ơi", "sao vậy shop", "shop ơi sao vậy"],
       a: "Dạ em chào anh/chị! Em là trợ lý tự động của Jr. Automation. Anh/chị cần em hỗ trợ việc gì ạ?" },
     { id: "chot", q: "Chốt đơn", w: 2.5,
       k: ["chot", "chot don", "len don", "dat luon", "lay luon", "mua luon", "lay 1 con", "lay mot con"],
@@ -113,8 +118,8 @@
     { id: "services", q: "Shop làm những gì?",
       k: ["dich vu", "nhan lam", "cung cap", "co nhung gi", "ban nhung gi", "ho tro gi", "kinh doanh gi", "chuyen ve", "chuyen gi", "shop lam gi", "ben ban lam gi", "nhung viec gi", "nhan viec gi", "nhan nhung", "lam nhung gi", "lam ve gi", "lam mang gi", "ben em lam gi", "shop lam"],
       ex: ["bên bạn làm dịch vụ gì", "shop bán gì vậy", "có những dịch vụ nào", "nhận làm những gì", "bên em hỗ trợ được gì", "shop chuyên về mảng gì", "bên bạn nhận những việc gì"],
-      a: "Dạ, bên em có năm dịch vụ chính:<ul><li><b>Cửa hàng Vector</b>: mua robot Vector cài sẵn tiếng Việt và AI, hoặc nâng cấp robot anh/chị đang có.</li><li><b>Sửa chữa & máy chủ Vector</b>: sửa phần cứng, cài server riêng, Việt hóa giọng nói, kết nối AI.</li><li><b>Lập trình AI cho robot</b>: chó robot, xe tự hành, robot thú cưng, robot tự chế; tích hợp Xiaozhi, ChatGPT, Gemini, DeepSeek.</li><li><b>Lập trình PLC & HMI cho đồ án sinh viên</b>: PLC Siemens S7-1200 (TIA Portal), HMI Weintek, mô phỏng PLCSIM.</li><li><b>Thiết kế cơ khí & chế tạo máy cho đồ án</b>: SolidWorks, đồ án Chi tiết máy, Công nghệ chế tạo máy, làm mô hình thật.</li></ul>Đồ án sinh viên giá rẻ phù hợp với sinh viên, có làm báo cáo Word, bảo hành 1 tháng. Anh/chị quan tâm mục nào ạ?",
-      chips: ["buy", "repair", "ai", "plc", "cokhi"] },
+      a: "Dạ, bên em có năm dịch vụ chính:<ul><li><b>Lập trình PLC & HMI cho đồ án sinh viên</b>: PLC Siemens S7-1200 (TIA Portal), HMI Weintek, mô phỏng PLCSIM.</li><li><b>Thiết kế cơ khí & chế tạo máy cho đồ án</b>: SolidWorks, đồ án Chi tiết máy, Công nghệ chế tạo máy, làm mô hình thật.</li><li><b>Cửa hàng Vector</b>: mua robot Vector cài sẵn tiếng Việt và AI, hoặc nâng cấp robot anh/chị đang có.</li><li><b>Sửa chữa & máy chủ Vector</b>: sửa phần cứng, cài server riêng, Việt hóa giọng nói, kết nối AI.</li><li><b>Lập trình AI cho robot</b>: chó robot, xe tự hành, robot thú cưng, robot tự chế; tích hợp Xiaozhi, ChatGPT, Gemini, DeepSeek.</li></ul>Đồ án sinh viên giá rẻ, hợp lý cho các bạn sinh viên qua môn và làm đồ án tốt nghiệp, có làm báo cáo Word, bảo hành 1 tháng. Anh/chị quan tâm mục nào ạ?",
+      chips: ["plc", "cokhi", "buy", "repair", "ai"] },
     { id: "trust", q: "Mua có an toàn không?",
       k: ["uy tin", "lua dao", "dam bao khong", "tin duoc khong", "an toan khong", "chinh hang", "that khong", "hang dom", "hang gia", "so mat tien", "co that khong"],
       ex: ["shop có uy tín không", "mua ở đây có bị lừa không", "làm sao tin được shop", "có đảm bảo không vậy", "hàng chính hãng không", "sợ mất tiền"],
@@ -349,7 +354,7 @@
       act: ["aiForm", "zalo"], chips: ["ai", "price"] },
     { id: "esp32", q: "Dùng bo mạch nào?", topic: "ai",
       k: ["esp32", "esp32 s3", "bo mach", "vi dieu khien", "arduino", "mach nao", "n16r8"],
-      ex: ["nên dùng bo mạch gì", "esp32 s3 làm được không", "arduino có làm được không", "dùng raspberry hay esp32"],
+      ex: ["nên dùng bo mạch gì", "esp32 s3 làm được không", "arduino có làm được không", "dùng raspberry hay esp32", "esp32 c3 dùng được không", "dùng esp32 s3 hay c3"],
       a: "Dạ, ESP32-S3 hợp với robot nhỏ chạy Xiaozhi. Raspberry Pi hoặc Jetson hợp khi cần camera nhận diện, bản đồ LiDAR hay ROS 2. Anh/chị gửi mô tả hoặc ảnh robot, em xem rồi đề xuất ạ.",
       act: ["aiForm", "zalo"], chips: ["parts", "ai"] },
     { id: "smarthome", q: "Điều khiển thiết bị trong nhà", topic: "ai", w: 1.2,
@@ -363,9 +368,9 @@
       a: owner("Dạ, linh kiện và phụ kiện em tư vấn theo từng dự án; có cung cấp sẵn hay không tùy từng loại."),
       act: ["zalo"], chips: ["esp32", "ai"] },
     { id: "study", q: "Đồ án sinh viên", topic: "doan", w: 1.2,
-      k: ["do an", "do an tot nghiep", "do an mon hoc", "luan van", "luan van tot nghiep", "khoa luan", "sinh vien", "tieu luan", "bai tap lon", "de tai", "lam de tai", "lam do an", "nhan do an", "giang vien huong dan", "thay huong dan", "nop do an", "bao ve do an"],
-      ex: ["nhận làm đồ án không", "làm đồ án tốt nghiệp về robot được không", "em là sinh viên muốn làm đề tài robot AI", "có hướng dẫn làm đồ án không", "mình cần người làm đồ án môn học", "nhận làm luận văn tốt nghiệp không", "đồ án tự động hóa có nhận không", "sinh viên cần hỗ trợ đề tài", "thầy giao đề tài mà em chưa biết làm", "sắp nộp đồ án rồi cần gấp", "anh nhận làm bài tập lớn không", "em học cơ điện tử cần làm đồ án", "nhận làm đồ án gì vậy"],
-      a: "Dạ, bên em nhận làm <b>đồ án môn học, đồ án tốt nghiệp</b> cho sinh viên:<ul><li><b>PLC & HMI</b>: lập trình PLC Siemens S7-1200 (TIA Portal), HMI Weintek, chạy thử PLCSIM.</li><li><b>Cơ khí & chế tạo máy</b>: thiết kế trên SolidWorks, đồ án Chi tiết máy, Công nghệ chế tạo máy, bản vẽ, mô phỏng, làm mô hình thật.</li><li><b>Quyển báo cáo Word</b> theo mẫu của trường.</li></ul>Giá rẻ phù hợp với sinh viên, " + W30 + ". Anh/chị nhắn " + Z + " để trao đổi rõ hơn ạ. Đồ án robot, AI (ESP32, Xiaozhi...) anh/chị cũng gửi mô tả để em xem hỗ trợ được tới đâu.",
+      k: ["do an", "do an tot nghiep", "do an mon hoc", "luan van", "luan van tot nghiep", "khoa luan", "sinh vien", "tieu luan", "bai tap lon", "de tai", "lam de tai", "lam do an", "nhan do an", "giang vien huong dan", "thay huong dan", "nop do an", "bao ve do an", "sinh vien nam cuoi", "do an mon", "do an co dien tu", "nhan do an"],
+      ex: ["nhận làm đồ án không", "làm đồ án tốt nghiệp về robot được không", "em là sinh viên muốn làm đề tài robot AI", "có hướng dẫn làm đồ án không", "mình cần người làm đồ án môn học", "nhận làm luận văn tốt nghiệp không", "đồ án tự động hóa có nhận không", "sinh viên cần hỗ trợ đề tài", "thầy giao đề tài mà em chưa biết làm", "sắp nộp đồ án rồi cần gấp", "anh nhận làm bài tập lớn không", "em học cơ điện tử cần làm đồ án", "nhận làm đồ án gì vậy", "mình là sinh viên năm cuối cần làm đồ án tốt nghiệp", "nhận làm đồ án cơ điện tử không", "đồ án tốt nghiệp ngành tự động hóa", "làm trọn gói cả cơ khí lẫn lập trình plc", "bạn mình giới thiệu bên anh làm đồ án", "có nhận đồ án môn không", "anh ơi em cần người làm đồ án gấp", "nhận làm đồ án cho sinh viên không"],
+      a: "Dạ, bên em nhận làm <b>đồ án môn học, đồ án tốt nghiệp</b> cho sinh viên:<ul><li><b>PLC & HMI</b>: lập trình PLC Siemens S7-1200 (TIA Portal), HMI Weintek, chạy thử PLCSIM.</li><li><b>Cơ khí & chế tạo máy</b>: thiết kế trên SolidWorks, đồ án Chi tiết máy, Công nghệ chế tạo máy, bản vẽ, mô phỏng, làm mô hình thật.</li><li><b>Quyển báo cáo Word</b> theo mẫu của trường.</li></ul>Giá rẻ, hợp lý cho các bạn sinh viên qua môn và làm đồ án tốt nghiệp, " + W30 + ". Anh/chị nhắn " + Z + " để trao đổi rõ hơn ạ. Đồ án robot, AI (ESP32, Xiaozhi...) anh/chị cũng gửi mô tả để em xem hỗ trợ được tới đâu.",
       act: ["zalo", "plc", "cokhi"], chips: ["plc", "cokhi", "thuyetminh", "price"] },
     { id: "course", q: "Có dạy lập trình không?",
       k: ["day hoc", "khoa hoc", "hoc lap trinh", "day lap trinh", "day kem", "kem hoc", "lop hoc", "co lop", "hoc plc", "day plc", "dao tao", "muon hoc lap trinh", "hoc lap trinh plc", "hoc solidworks", "day solidworks", "hoc ve 3d"],
@@ -375,18 +380,18 @@
 
     /* ---------- Lập trình PLC & HMI cho đồ án ---------- */
     { id: "plc", q: "PLC & HMI cho đồ án", topic: "plc", w: 1.2,
-      k: ["plc", "lap trinh plc", "code plc", "viet plc", "chuong trinh plc", "s7 1200", "s7 1500", "tia portal", "tia", "siemens", "ladder", "lad", "scl", "fbd", "tu dong hoa", "dieu khien tu dong", "bang tai", "phan loai san pham", "dem san pham", "tram gap", "gap dat", "xi lanh", "khi nen", "dong co buoc", "servo plc", "bien tan", "phan dien", "phan dieu khien", "dien dieu khien", "den giao thong", "thang may", "tu dien", "mo hinh plc"],
-      ex: ["nhận lập trình PLC không", "lập trình plc cho đồ án", "viết chương trình PLC S7-1200", "làm tia portal được không", "code plc siemens", "đồ án băng tải phân loại sản phẩm", "lập trình đèn giao thông bằng plc", "đồ án điều khiển thang máy dùng plc", "mô hình trạm gắp đặt khí nén", "điều khiển động cơ bước bằng plc", "viết ladder cho máy", "làm luôn phần điện điều khiển cho máy", "plc điều khiển biến tần", "mình cần viết code plc cho mô hình", "đồ án tự động hóa dùng plc s7 1200"],
+      k: ["plc", "lap trinh plc", "code plc", "viet plc", "chuong trinh plc", "s7 1200", "s7 1500", "tia portal", "tia", "siemens", "ladder", "lad", "scl", "fbd", "tu dong hoa", "dieu khien tu dong", "bang tai", "phan loai san pham", "dem san pham", "tram gap", "gap dat", "xi lanh", "khi nen", "dong co buoc", "servo plc", "bien tan", "phan dien", "phan dieu khien", "dien dieu khien", "den giao thong", "thang may", "tu dien", "mo hinh plc", "bai tap plc", "thi nghiem plc", "tram tron", "bon nuoc", "dieu khien muc", "phan loai mau", "phan loai theo mau", "dem san pham", "tu dong hoa", "ky thuat dieu khien", "lap trinh do an", "phan lap trinh", "bai plc", "bai tap lap trinh plc"],
+      ex: ["nhận lập trình PLC không", "lập trình plc cho đồ án", "viết chương trình PLC S7-1200", "làm tia portal được không", "code plc siemens", "đồ án băng tải phân loại sản phẩm", "lập trình đèn giao thông bằng plc", "đồ án điều khiển thang máy dùng plc", "mô hình trạm gắp đặt khí nén", "điều khiển động cơ bước bằng plc", "viết ladder cho máy", "làm luôn phần điện điều khiển cho máy", "plc điều khiển biến tần", "mình cần viết code plc cho mô hình", "đồ án tự động hóa dùng plc s7 1200", "mình học tự động hóa cần viết chương trình plc cho đồ án", "anh viết giúp em code tia portal đồ án môn", "em cần làm phần lập trình cho đồ án tốt nghiệp", "lập trình plc cho mô hình phân loại sản phẩm theo màu", "đồ án điều khiển băng tải đếm sản phẩm", "viết chương trình điều khiển xi lanh và cảm biến", "plc s7 1200 điều khiển servo", "nhận làm bài tập plc không", "có làm bài thí nghiệm plc không", "viết code plc cho trạm trộn", "đồ án bồn nước điều khiển mức", "lập trình hệ thống bơm nước tự động", "plc điều khiển máy đóng gói", "đồ án môn kỹ thuật điều khiển dùng plc", "em cần code ladder gấp cho đồ án", "làm giúp em bài plc thầy giao", "bài tập lớn plc"],
       a: "Dạ, bên em nhận lập trình <b>PLC Siemens S7-1200</b> trong TIA Portal và <b>HMI Weintek</b> cho đồ án sinh viên:<ul><li>Viết bằng LAD hoặc SCL, chia khối rõ ràng, có Auto, Manual, Home, xử lý lỗi và cảnh báo.</li><li>Động cơ bước (Technology Object), xi lanh, van hút, cảm biến, băng tải, đếm và phân loại sản phẩm.</li><li>Chạy thử bằng PLCSIM khi chưa có PLC thật.</li><li>Bàn giao kèm bảng I/O, lưu đồ, comment tiếng Việt và giải thích chương trình.</li></ul>Nhận trọn gói hoặc từng phần, <b>" + W30 + "</b>. Anh/chị gửi đề bài và hạn bàn giao để em báo giá ạ.",
       act: ["plcForm", "plc", "zalo"], chips: ["hmi", "plcsim", "plcdeliver", "price"] },
     { id: "hmi", q: "Giao diện HMI", topic: "plc", w: 1.3,
-      k: ["hmi", "weintek", "easybuilder", "easy builder", "man hinh hmi", "giao dien hmi", "man hinh cam ung", "man hinh dieu khien", "wincc", "scada", "giao dien dieu khien"],
-      ex: ["làm giao diện HMI không", "thiết kế màn hình HMI weintek", "HMI kết nối PLC siemens", "làm easybuilder pro được không", "vẽ màn hình cảm ứng cho máy", "làm scada cho đồ án", "hmi hiển thị số lượng sản phẩm", "có làm wincc không"],
+      k: ["hmi", "weintek", "easybuilder", "easy builder", "man hinh hmi", "giao dien hmi", "man hinh cam ung", "man hinh dieu khien", "wincc", "scada", "giao dien dieu khien", "man hinh giam sat", "giam sat", "giao dien giam sat"],
+      ex: ["làm giao diện HMI không", "thiết kế màn hình HMI weintek", "HMI kết nối PLC siemens", "làm easybuilder pro được không", "vẽ màn hình cảm ứng cho máy", "làm scada cho đồ án", "hmi hiển thị số lượng sản phẩm", "có làm wincc không", "thiết kế giao diện hmi cho đồ án", "làm màn hình giám sát cho mô hình", "hmi weintek hiển thị lỗi và cảnh báo", "làm giao diện điều khiển trên màn hình cảm ứng cho đồ án", "hmi có nút chạy dừng và đếm sản phẩm"],
       a: "Dạ, bên em làm giao diện <b>HMI Weintek</b> bằng EasyBuilder Pro, nối với PLC Siemens S7-1200: nút chạy dừng, chọn chế độ Auto, Manual, trạng thái máy, báo lỗi, bộ đếm sản phẩm, công thức. HMI mô phỏng được trên máy tính trước khi có màn hình thật.<br><br>HMI hãng khác (ví dụ WinCC của Siemens) anh/chị nhắn trước để em xem có nhận được không ạ. Đồ án được " + W30 + ".",
       act: ["plcForm", "plc", "zalo"], chips: ["plc", "plcdeliver", "price"] },
     { id: "plcsim", q: "Không có PLC thật thì sao?", topic: "plc", w: 1.5,
       k: ["plcsim", "mo phong", "khong co plc", "chua co plc", "khong co may that", "chua co may that", "khong co mo hinh", "chua co mo hinh", "chua lap mo hinh", "chay thu tren may tinh", "test tren may tinh", "chay tren may tinh", "chay tren laptop", "tren laptop", "gia lap", "simulation", "khong co phan cung", "khong co thiet bi", "plc that"],
-      ex: ["không có PLC thật thì test thế nào", "mình chưa có mô hình thì làm được không", "chạy mô phỏng PLCSIM được không", "test trên máy tính được không", "chưa mua PLC có làm được không", "giả lập plc được không", "trường không có thiết bị thì sao"],
+      ex: ["không có PLC thật thì test thế nào", "mình chưa có mô hình thì làm được không", "chạy mô phỏng PLCSIM được không", "test trên máy tính được không", "chưa mua PLC có làm được không", "giả lập plc được không", "trường không có thiết bị thì sao", "em chưa có mô hình thì chạy thử sao", "test code plc không cần phần cứng được không"],
       a: "Dạ không sao ạ. Chương trình S7-1200 chạy thử được bằng <b>PLCSIM</b> trên máy tính, và màn hình HMI Weintek mô phỏng được ngay trong EasyBuilder Pro. Phần nào cần máy thật, em ghi thành danh sách để anh/chị kiểm tra khi lắp mô hình. Mỗi phần test xong, em giải thích đã test gì và kết quả ra sao ạ.",
       act: ["plcForm", "plc", "zalo"], chips: ["plcdeliver", "price"] },
     { id: "plcbrand", q: "PLC hãng khác được không?", topic: "plc", w: 2,
@@ -396,35 +401,56 @@
       act: ["zalo", "plcForm"], chips: ["plc", "plcsim"] },
     { id: "plcdeliver", q: "Bàn giao đồ án những gì?", topic: "plc", w: 1.3,
       k: ["ban giao gi", "ban giao nhung gi", "ban giao do an", "file project", "file nguon", "source", "bang io", "luu do", "luu do thuat toan", "giai thich chuong trinh", "giai thich code", "hieu code", "hieu chuong trinh", "khi bao ve", "di bao ve", "luc bao ve", "buoi bao ve", "hoi dong", "thay co hoi", "tra loi thay", "hoi thi", "tra loi sao", "tra loi the nao", "comment", "so do network"],
-      ex: ["bàn giao đồ án gồm những gì", "có gửi file project không", "có bảng I/O và lưu đồ không", "mình không hiểu code thì bảo vệ sao", "có giải thích chương trình không", "thầy cô hỏi thì trả lời sao", "có gửi source không", "bàn giao gồm file gì"],
+      ex: ["bàn giao đồ án gồm những gì", "có gửi file project không", "có bảng I/O và lưu đồ không", "mình không hiểu code thì bảo vệ sao", "có giải thích chương trình không", "thầy cô hỏi thì trả lời sao", "có gửi source không", "bàn giao gồm file gì", "làm xong có gửi file tia portal không", "em có được giải thích code không", "lỡ thầy hỏi code thì sao"],
       a: "Dạ, khi bàn giao đồ án anh/chị nhận:<ul><li>File project TIA Portal cho PLC và file EasyBuilder Pro cho HMI.</li><li>Bảng I/O, lưu đồ thuật toán, sơ đồ từng network.</li><li>Comment tiếng Việt cho từng biến.</li><li>Phần giải thích chương trình chạy thế nào, đã test gì, để anh/chị trả lời được khi thầy cô hỏi.</li><li>Quyển báo cáo Word theo mẫu của trường, nếu anh/chị cần.</li></ul>Đồ án được " + W30 + " ạ.",
       act: ["plcForm", "plc", "zalo"], chips: ["price", "plcsim"] },
     { id: "thuyetminh", q: "Có làm báo cáo Word không?", topic: "doan", w: 2,
-      k: ["thuyet minh", "quyen thuyet minh", "viet thuyet minh", "bao cao do an", "viet bao cao", "lam bao cao", "bao cao word", "file word", "lam word", "soan word", "word", "quyen bao cao", "quyen do an", "viet quyen"],
-      ex: ["có viết quyển thuyết minh không", "có làm thuyết minh không", "viết luôn báo cáo đồ án được không", "làm luôn file word đồ án không", "nhận viết quyển đồ án không", "có làm báo cáo word không", "soạn quyển báo cáo theo mẫu trường được không"],
+      k: ["thuyet minh", "quyen thuyet minh", "viet thuyet minh", "bao cao do an", "viet bao cao", "lam bao cao", "bao cao word", "file word", "lam word", "soan word", "word", "quyen bao cao", "quyen do an", "viet quyen", "co so ly thuyet", "mau truong", "mau bao cao"],
+      ex: ["có viết quyển thuyết minh không", "có làm thuyết minh không", "viết luôn báo cáo đồ án được không", "làm luôn file word đồ án không", "nhận viết quyển đồ án không", "có làm báo cáo word không", "soạn quyển báo cáo theo mẫu trường được không", "báo cáo theo mẫu trường em được không", "soạn thuyết minh tính toán giúp em", "có viết phần cơ sở lý thuyết không"],
       a: "Dạ có ạ. Bên em nhận làm <b>quyển báo cáo, thuyết minh trên Word</b> theo mẫu của trường cho cả đồ án PLC & HMI và đồ án cơ khí, chế tạo máy: cơ sở lý thuyết, tính toán, bản vẽ, hình ảnh chạy thử hoặc mô phỏng. Anh/chị gửi kèm file mẫu báo cáo và nhắn " + Z + " để trao đổi rõ hơn ạ.",
       act: ["zalo", "plcForm", "cokhiForm"], chips: ["plc", "cokhi", "price"] },
 
+    { id: "passguar", q: "Có giúp qua môn không?", topic: "doan", w: 1.8,
+      k: ["qua mon", "dam bao qua", "chac qua", "cam ket qua", "cam ket diem", "dam bao diem", "diem cao", "rot mon", "truot mon", "bi danh rot", "duoc diem", "an diem", "dau mon", "co qua duoc", "dam bao dau", "chac dau"],
+      ex: ["làm có chắc qua môn không", "có cam kết điểm không", "em sợ rớt môn", "đảm bảo qua môn không", "làm xong có được điểm cao không", "nhờ anh để qua môn được không"],
+      a: "Dạ, bên em làm đúng yêu cầu đề, chạy thử kỹ và giải thích để anh/chị hiểu, tự tin bảo vệ. Mục tiêu là giúp anh/chị qua môn và hoàn thành tốt đồ án tốt nghiệp. Điểm số còn tùy thầy cô và hội đồng nên em không dám cam kết điểm, nhưng phần nào sai so với yêu cầu đã chốt, bên em sửa lại trong " + W30.replace("bảo hành ", "") + " bảo hành ạ.",
+      act: ["zalo", "plc", "cokhi"], chips: ["revise", "price", "plc", "cokhi"] },
+    { id: "revise", q: "Thầy cô bắt sửa thì sao?", topic: "doan", w: 1.8,
+      k: ["bat sua", "gop y", "thay bat sua", "co bat sua", "thay co gop y", "giang vien gop y", "sua theo yeu cau thay", "sua theo gop y", "chinh sua do an", "sua do an", "doi yeu cau", "them yeu cau", "sua bao nhieu lan", "sua may lan", "thay khong dong y"],
+      ex: ["thầy bắt sửa thì sao", "giảng viên góp ý thì có sửa không", "sửa đồ án mấy lần", "thầy đổi yêu cầu thì sao", "làm xong thầy không đồng ý thì sao", "có chỉnh sửa theo góp ý không"],
+      a: "Dạ, trong 1 tháng bảo hành, phần nào sai so với yêu cầu đã chốt bên em sửa lại cho anh/chị. Thầy cô góp ý thêm yêu cầu mới ngoài phạm vi đã chốt, anh/chị nhắn " + Z + " để em xem và báo lại ạ.",
+      act: ["zalo"], chips: ["passguar", "warranty", "price"] },
+    { id: "detai", q: "Chưa có đề tài?", topic: "doan", w: 1.8,
+      k: ["chua co de tai", "goi y de tai", "chon de tai", "de tai nao", "de tai gi", "nen lam de tai", "y tuong do an", "tu van de tai", "chua biet lam gi", "khong biet lam de tai", "de tai de", "de tai hay"],
+      ex: ["em chưa có đề tài", "gợi ý đề tài đồ án giúp em", "nên làm đề tài gì", "đề tài nào dễ làm", "tư vấn đề tài tốt nghiệp", "có ý tưởng đồ án nào không"],
+      a: "Dạ, anh/chị nhắn " + Z + " ngành học, tên môn và yêu cầu của thầy cô, em tư vấn đề tài phù hợp, làm kịp hạn ạ. Một số đề tài hay gặp:<ul><li><b>PLC, HMI</b>: băng tải phân loại sản phẩm, trạm gắp đặt khí nén, đèn giao thông, thang máy mô hình.</li><li><b>Cơ khí</b>: robot Delta, robot SCARA, máy cắt laser CNC, hộp giảm tốc.</li></ul>",
+      act: ["zalo", "plc", "cokhi"], chips: ["plc", "cokhi", "price"] },
+    { id: "doanremote", q: "Ở xa có làm được không?", topic: "doan", w: 1.6,
+      k: ["lam do an o xa", "o xa co lam", "o tinh co lam", "sinh vien o xa", "o xa co lam duoc", "khac tinh co lam", "tinh khac co lam", "lam online duoc khong", "lam tu xa duoc khong", "khong gap truc tiep", "o ha noi co lam", "o ha noi lam duoc", "o xa lam duoc", "o tinh lam duoc", "o mien bac", "o mien trung"],
+      ex: ["em ở xa có làm đồ án được không", "em ở Hà Nội có làm được không", "làm online được không anh", "không gặp trực tiếp có làm được không", "ở tỉnh khác có nhận đồ án không"],
+      a: "Dạ được ạ. Đồ án PLC, HMI và cơ khí bên em làm rồi gửi file qua Zalo hoặc email, giải thích online qua Zalo, nên anh/chị ở tỉnh nào cũng làm được. Mô hình thật thì bên em gửi hàng toàn quốc ạ.",
+      act: ["zalo", "plc", "cokhi"], chips: ["price", "process"] },
+
     /* ---------- Thiết kế cơ khí & chế tạo máy cho đồ án ---------- */
     { id: "cokhi", q: "Cơ khí & chế tạo máy cho đồ án", topic: "cokhi", w: 1.2,
-      k: ["co khi", "thiet ke co khi", "che tao may", "thiet ke may", "solidworks", "solid works", "ve 3d", "thiet ke 3d", "mo hinh 3d", "ban ve", "ban ve 2d", "ban ve lap", "ban ve chi tiet", "chi tiet co khi", "co cau", "mo phong chuyen dong", "robot delta", "may cat laser", "cat laser cnc", "do an da lam", "san pham da lam", "co dien tu", "ky thuat co khi", "thiet ke ky thuat co khi", "cad", "bang chuyen co khi"],
-      ex: ["nhận thiết kế cơ khí không", "vẽ solidworks cho đồ án", "thiết kế máy cho đồ án tốt nghiệp", "nhận vẽ 3D không", "làm bản vẽ lắp được không", "thiết kế robot delta trên solidworks", "đồ án thiết kế kỹ thuật cơ khí", "đồ án cơ điện tử phần cơ khí", "vẽ cơ cấu gắp sản phẩm", "mô phỏng chuyển động máy", "nhận làm đồ án chế tạo máy không", "có video đồ án cơ khí đã làm không", "cho xem sản phẩm đồ án cơ khí", "thiết kế băng tải trên solidworks", "nhận vẽ bản vẽ kỹ thuật không"],
-      a: "Dạ, bên em nhận <b>thiết kế cơ khí, chế tạo máy</b> cho đồ án môn học, đồ án tốt nghiệp:<ul><li>Thiết kế chi tiết, cụm lắp, máy hoàn chỉnh trên <b>SolidWorks</b>.</li><li>Đồ án Chi tiết máy (hệ dẫn động, hộp giảm tốc), Công nghệ chế tạo máy (quy trình gia công, đồ gá).</li><li>Bản vẽ 2D, mô phỏng chuyển động, video thuyết trình.</li><li>Làm mô hình thật: gia công, in 3D, lắp ráp.</li><li>Quyển báo cáo Word theo mẫu của trường.</li></ul>Anh/chị xem video robot Delta và máy cắt laser CNC bên em đã làm cho khách trên trang Cơ khí. Giá rẻ phù hợp với sinh viên, " + W30 + ". Anh/chị nhắn " + Z + " để trao đổi rõ hơn ạ.",
+      k: ["nhan co khi", "lam co khi", "mang co khi", "ben co khi", "nganh co khi", "thiet ke co khi", "che tao may", "thiet ke may", "solidworks", "solid works", "ve 3d", "thiet ke 3d", "mo hinh 3d", "ban ve", "ban ve 2d", "ban ve lap", "ban ve chi tiet", "chi tiet co khi", "co cau", "mo phong chuyen dong", "robot delta", "may cat laser", "cat laser cnc", "do an da lam", "san pham da lam", "co dien tu", "ky thuat co khi", "thiet ke ky thuat co khi", "cad", "bang chuyen co khi", "scara", "robot scara", "tay may", "canh tay robot", "robot gap", "robot cong nghiep", "robot 4 bac", "robot 6 bac", "may cnc", "cnc mini", "may dong goi", "may chiet rot", "may dap", "may ep", "may khoan", "co cau nang", "nang ha", "khung may", "nhom dinh hinh", "ve co khi", "phan co khi", "do an co khi", "thiet ke ky thuat", "nguyen ly may", "may cat laser"],
+      ex: ["nhận thiết kế cơ khí không", "vẽ solidworks cho đồ án", "thiết kế máy cho đồ án tốt nghiệp", "nhận vẽ 3D không", "làm bản vẽ lắp được không", "thiết kế robot delta trên solidworks", "đồ án thiết kế kỹ thuật cơ khí", "đồ án cơ điện tử phần cơ khí", "vẽ cơ cấu gắp sản phẩm", "mô phỏng chuyển động máy", "nhận làm đồ án chế tạo máy không", "có video đồ án cơ khí đã làm không", "cho xem sản phẩm đồ án cơ khí", "thiết kế băng tải trên solidworks", "nhận vẽ bản vẽ kỹ thuật không", "anh có nhận lập trình đồ án cơ khí robot scara không", "thiết kế robot scara cho đồ án", "vẽ tay máy gắp sản phẩm", "thiết kế cánh tay robot 4 bậc trên solidworks", "đồ án thiết kế máy đóng gói", "thiết kế máy chiết rót cho đồ án tốt nghiệp", "vẽ máy cnc mini", "thiết kế khung máy bằng nhôm định hình", "em học cơ điện tử cần vẽ phần cơ khí", "nhận vẽ đồ án môn thiết kế máy không", "cần người vẽ solidworks gấp", "đồ án thiết kế cơ cấu nâng hạ", "làm phần cơ khí cho đồ án tốt nghiệp", "thiết kế máy ép cho đồ án"],
+      a: "Dạ, bên em nhận <b>thiết kế cơ khí, chế tạo máy</b> cho đồ án môn học, đồ án tốt nghiệp:<ul><li>Thiết kế chi tiết, cụm lắp, máy hoàn chỉnh trên <b>SolidWorks</b>.</li><li>Đồ án Chi tiết máy (hệ dẫn động, hộp giảm tốc), Công nghệ chế tạo máy (quy trình gia công, đồ gá).</li><li>Bản vẽ 2D, mô phỏng chuyển động, video thuyết trình.</li><li>Làm mô hình thật: gia công, in 3D, lắp ráp.</li><li>Quyển báo cáo Word theo mẫu của trường.</li></ul>Anh/chị xem video robot Delta và máy cắt laser CNC bên em đã làm cho khách trên trang Cơ khí. Giá rẻ, hợp lý cho các bạn sinh viên qua môn và làm đồ án tốt nghiệp, " + W30 + ". Anh/chị nhắn " + Z + " để trao đổi rõ hơn ạ.",
       act: ["zalo", "cokhiWork", "cokhiForm"], chips: ["chitietmay", "cntm", "mohinh", "price"] },
     { id: "chitietmay", q: "Đồ án Chi tiết máy", topic: "cokhi", w: 1.5,
-      k: ["chi tiet may", "do an chi tiet may", "hop giam toc", "he dan dong", "banh rang", "thiet ke truc", "tinh truc", "o lan", "bo truyen", "truyen dong dai", "truyen dong xich", "bo truyen xich", "bo truyen dai", "tinh toan truc", "khop noi", "hop so", "ti so truyen", "phan phoi ti so truyen", "chon dong co", "tinh chon dong co"],
-      ex: ["nhận làm đồ án chi tiết máy không", "thiết kế hộp giảm tốc 2 cấp", "tính toán hệ dẫn động băng tải", "đồ án hộp giảm tốc bánh răng trụ", "làm bản vẽ lắp hộp giảm tốc", "tính bộ truyền xích và trục", "đồ án chi tiết máy cần gấp"],
-      a: "Dạ, bên em nhận <b>đồ án Chi tiết máy</b>: chọn động cơ, tính toán hệ dẫn động, bộ truyền đai, xích, bánh răng, trục, ổ lăn, thiết kế hộp giảm tốc; vẽ 3D, bản vẽ lắp, bản vẽ chi tiết trên SolidWorks; kèm thuyết minh Word theo mẫu của trường. Giá rẻ phù hợp với sinh viên, " + W30 + ". Anh/chị gửi đề (công suất, tốc độ, sơ đồ dẫn động) qua " + Z + " để em báo giá ạ.",
+      k: ["chi tiet may", "do an chi tiet may", "hop giam toc", "he dan dong", "banh rang", "thiet ke truc", "tinh truc", "o lan", "bo truyen", "truyen dong dai", "truyen dong xich", "bo truyen xich", "bo truyen dai", "tinh toan truc", "khop noi", "hop so", "ti so truyen", "phan phoi ti so truyen", "chon dong co", "tinh chon dong co", "truc vit", "banh vit", "banh rang con", "thung tron", "nguyen ly chi tiet may", "chi tiet may 1", "chi tiet may 2"],
+      ex: ["nhận làm đồ án chi tiết máy không", "thiết kế hộp giảm tốc 2 cấp", "tính toán hệ dẫn động băng tải", "đồ án hộp giảm tốc bánh răng trụ", "làm bản vẽ lắp hộp giảm tốc", "tính bộ truyền xích và trục", "đồ án chi tiết máy cần gấp", "đồ án nguyên lý chi tiết máy", "thiết kế hệ thống dẫn động thùng trộn", "tính toán hộp giảm tốc trục vít bánh vít", "vẽ bản vẽ lắp A0 hộp giảm tốc", "tính bánh răng côn", "chọn ổ lăn và tính trục"],
+      a: "Dạ, bên em nhận <b>đồ án Chi tiết máy</b>: chọn động cơ, tính toán hệ dẫn động, bộ truyền đai, xích, bánh răng, trục, ổ lăn, thiết kế hộp giảm tốc; vẽ 3D, bản vẽ lắp, bản vẽ chi tiết trên SolidWorks; kèm thuyết minh Word theo mẫu của trường. Giá rẻ, hợp lý cho các bạn sinh viên qua môn và làm đồ án tốt nghiệp, " + W30 + ". Anh/chị gửi đề (công suất, tốc độ, sơ đồ dẫn động) qua " + Z + " để em báo giá ạ.",
       act: ["zalo", "cokhiForm", "cokhi"], chips: ["cntm", "thuyetminh", "price"] },
     { id: "cntm", q: "Đồ án Công nghệ chế tạo máy", topic: "cokhi", w: 1.5,
       k: ["cong nghe che tao may", "cnctm", "quy trinh cong nghe", "quy trinh gia cong", "do ga", "thiet ke do ga", "nguyen cong", "long phoi", "che do cat", "gia cong chi tiet", "luong du gia cong"],
-      ex: ["nhận đồ án công nghệ chế tạo máy không", "lập quy trình công nghệ gia công chi tiết", "thiết kế đồ gá cho nguyên công phay", "làm bản vẽ lồng phôi", "tính chế độ cắt", "đồ án cnctm", "làm sơ đồ nguyên công"],
-      a: "Dạ, bên em nhận <b>đồ án Công nghệ chế tạo máy</b>: phân tích chi tiết, chọn phôi, lập quy trình công nghệ, sơ đồ nguyên công, chế độ cắt, thiết kế đồ gá; bản vẽ trên SolidWorks và thuyết minh Word theo mẫu của trường. Giá rẻ phù hợp với sinh viên, " + W30 + ". Anh/chị gửi bản vẽ chi tiết và đề bài qua " + Z + " để em báo giá ạ.",
+      ex: ["nhận đồ án công nghệ chế tạo máy không", "lập quy trình công nghệ gia công chi tiết", "thiết kế đồ gá cho nguyên công phay", "làm bản vẽ lồng phôi", "tính chế độ cắt", "đồ án cnctm", "làm sơ đồ nguyên công", "đồ án công nghệ chế tạo máy chi tiết dạng càng", "lập quy trình gia công chi tiết hộp", "thiết kế đồ gá phay rãnh", "tính lượng dư gia công", "làm thuyết minh công nghệ chế tạo máy"],
+      a: "Dạ, bên em nhận <b>đồ án Công nghệ chế tạo máy</b>: phân tích chi tiết, chọn phôi, lập quy trình công nghệ, sơ đồ nguyên công, chế độ cắt, thiết kế đồ gá; bản vẽ trên SolidWorks và thuyết minh Word theo mẫu của trường. Giá rẻ, hợp lý cho các bạn sinh viên qua môn và làm đồ án tốt nghiệp, " + W30 + ". Anh/chị gửi bản vẽ chi tiết và đề bài qua " + Z + " để em báo giá ạ.",
       act: ["zalo", "cokhiForm", "cokhi"], chips: ["chitietmay", "thuyetminh", "price"] },
     { id: "mohinh", q: "Làm mô hình thật", topic: "cokhi", w: 1.5,
-      k: ["mo hinh that", "lam mo hinh", "che tao mo hinh", "gia cong", "in 3d", "lap rap mo hinh", "lap rap may", "cnc", "cat laser", "khung nhom", "han khung", "lam may that", "che tao may that", "mo hinh do an"],
-      ex: ["có làm mô hình thật không", "nhận gia công mô hình đồ án không", "in 3D chi tiết cho đồ án", "lắp ráp mô hình máy phân loại", "cắt laser khung mô hình", "làm máy thật cho đồ án tốt nghiệp", "chế tạo mô hình băng tải", "có máy cnc không", "nhận gia công cnc không"],
-      a: "Dạ có ạ. Bên em nhận <b>làm mô hình thật</b> cho đồ án: gia công, in 3D, lắp ráp mô hình máy theo thiết kế SolidWorks. Máy có phần điều khiển thì bên em làm luôn PLC và HMI. Chi phí tùy vật liệu, kích thước và độ phức tạp, giá rẻ phù hợp với sinh viên. Anh/chị nhắn " + Z + " để trao đổi rõ hơn ạ.",
+      k: ["mo hinh that", "lam mo hinh", "che tao mo hinh", "gia cong", "in 3d chi tiet", "in 3d mo hinh", "in 3d cho do an", "lap rap mo hinh", "lap rap may", "cnc", "cat laser", "khung nhom", "han khung", "lam may that", "che tao may that", "mo hinh do an"],
+      ex: ["có làm mô hình thật không", "nhận gia công mô hình đồ án không", "in 3D chi tiết cho đồ án", "lắp ráp mô hình máy phân loại", "cắt laser khung mô hình", "làm máy thật cho đồ án tốt nghiệp", "chế tạo mô hình băng tải", "có máy cnc không", "nhận gia công cnc không", "cần làm mô hình đồ án tốt nghiệp thật", "em cần chế tạo mô hình băng tải phân loại", "làm khung mô hình bằng nhôm định hình", "in 3d các chi tiết cho robot delta", "lắp ráp mô hình cho đồ án"],
+      a: "Dạ có ạ. Bên em nhận <b>làm mô hình thật</b> cho đồ án: gia công, in 3D, lắp ráp mô hình máy theo thiết kế SolidWorks. Máy có phần điều khiển thì bên em làm luôn PLC và HMI. Chi phí tùy vật liệu, kích thước và độ phức tạp, giá rẻ, hợp lý cho các bạn sinh viên qua môn và làm đồ án tốt nghiệp. Anh/chị nhắn " + Z + " để trao đổi rõ hơn ạ.",
       act: ["zalo", "cokhiForm", "plc"], chips: ["cokhi", "plc", "price"] },
     { id: "cadsw", q: "Vẽ bằng phần mềm gì?", topic: "cokhi", w: 2,
       k: ["inventor", "autocad", "auto cad", "fusion 360", "fusion", "catia", "creo", "siemens nx", "phan mem ve", "ve bang gi", "ve bang phan mem gi", "ve tren phan mem gi", "ve phan mem gi"],
@@ -434,8 +460,8 @@
 
     /* ---------- Mua bán, chính sách ---------- */
     { id: "price", q: "Giá bao nhiêu?", w: 1.1,
-      k: ["gia", "bao nhieu", "chi phi", "bao gia", "nhieu tien", "gia ca", "bang gia", "gia re", "mac qua", "dat qua", "tien cong", "gia sao", "het bao nhieu", "gia bao nhieu", "ban gia", "gia 1 con", "gia mot con", "bao nhieu tien", "re khong", "co re khong", "gia mem"],
-      ex: ["giá bao nhiêu vậy", "bao nhiêu tiền một con", "cho xin bảng giá", "chi phí sửa hết bao nhiêu", "báo giá giúp mình", "giá lập trình thế nào", "vector bên em bán giá nhiêu", "giá nhiêu vậy shop", "làm đồ án có rẻ không", "giá đồ án cho sinh viên"],
+      k: ["gia", "bao nhieu", "chi phi", "bao gia", "nhieu tien", "gia ca", "bang gia", "gia re", "mac qua", "dat qua", "tien cong", "gia sao", "het bao nhieu", "gia bao nhieu", "ban gia", "gia 1 con", "gia mot con", "bao nhieu tien", "re khong", "co re khong", "gia mem", "gia sinh vien", "gia cho sinh vien", "gia do an", "gia hop ly", "tien khong nhieu", "it tien", "khong du tien", "tui tien", "sinh vien ngheo"],
+      ex: ["giá bao nhiêu vậy", "bao nhiêu tiền một con", "cho xin bảng giá", "chi phí sửa hết bao nhiêu", "báo giá giúp mình", "giá lập trình thế nào", "vector bên em bán giá nhiêu", "giá nhiêu vậy shop", "làm đồ án có rẻ không", "giá đồ án cho sinh viên", "làm đồ án plc hết bao nhiêu", "giá vẽ solidworks bao nhiêu", "đồ án tốt nghiệp giá sao", "sinh viên có giá rẻ không", "đồ án môn giá bao nhiêu", "giá cho sinh viên thế nào", "em là sinh viên ít tiền", "sinh viên không có nhiều tiền"],
       a: priceText, act: ["zalo", "form"], chips: ["process", "discount", "contact"] },
     { id: "discount", q: "Có giảm giá không?",
       k: ["giam gia", "khuyen mai", "bot chut", "bot gia", "uu dai", "sale", "voucher", "giam chut"],
@@ -485,7 +511,7 @@
       act: ["form", "zalo"], chips: ["price", "time", "contact"] },
     { id: "time", q: "Bao lâu thì xong?",
       k: ["bao lau", "mat bao lau", "may ngay", "bao nhieu ngay", "khi nao xong", "thoi gian lam", "tien do", "lam nhanh", "lay gap", "can gap", "bao gio xong", "may hom", "bao nhieu hom", "sua xong", "xong chua", "kip khong", "lam kip", "co kip", "kip han", "han nop", "sap nop", "nop gap"],
-      ex: ["bao lâu thì xong", "sửa mất mấy ngày", "khi nào nhận được robot", "làm gấp được không", "mấy hôm thì sửa xong", "đồ án làm mất mấy ngày", "tuần sau nộp kịp không", "làm kịp hạn nộp không"],
+      ex: ["bao lâu thì xong", "sửa mất mấy ngày", "khi nào nhận được robot", "làm gấp được không", "mấy hôm thì sửa xong", "đồ án làm mất mấy ngày", "tuần sau nộp kịp không", "làm kịp hạn nộp không", "bao lâu xong đồ án", "1 tuần làm kịp không", "mai nộp rồi làm kịp không"],
       a: function (ctx) {
         var sk = stuKind(ctx);
         if (sk === "cokhi") return "Dạ, thời gian làm đồ án tùy khối lượng: phần tính toán, số bản vẽ, có làm báo cáo Word hay mô hình thật không. Anh/chị cho em biết <b>hạn bàn giao</b>, em chốt tiến độ theo hạn đó ngay khi báo giá. Cần gấp, anh/chị nhắn " + Z + " ạ.";
@@ -509,7 +535,7 @@
 
   var BY_ID = {};
   KB.forEach(function (it) { BY_ID[it.id] = it; });
-  var MAIN_CHIPS = ["buy", "repair", "ai", "plc", "cokhi", "price", "contact"];
+  var MAIN_CHIPS = ["plc", "cokhi", "buy", "repair", "ai", "price", "contact"];
 
   /* ================= XỬ LÝ TIẾNG VIỆT ================= */
   /* Viết tắt, từ đồng nghĩa, lỗi gõ hay gặp → chuẩn hoá */
@@ -655,6 +681,22 @@
     if (hit.plcbrand && !hit.price && !hit.warranty && !hit.time) lift("plcbrand");
     /* Đồ án: hỏi thời gian, muốn học, xin giảm giá → trả lời đúng ý đó */
     var stuTop = ranked[0] && /^(plc|cokhi|doan)$/.test(BY_ID[ranked[0].id].topic || "");
+    /* Câu nói tới đồ án, sinh viên mà điểm cao nhất lại rơi vào robot Vector hay AI → chuyển sang chủ đề đồ án */
+    var stuSig = /(^| )(doan|sinh vien|tot nghiep|mon hoc|luan van|khoa luan|giang vien|thay huong dan|qua mon|doan co khi|thiet ke co khi|ve co khi|phan co khi|nganh co khi|che tao may|solidworks|plc|hmi)( |$)/.test(n);
+    if (stuSig && ranked[0] && /^(ai|store|repair)$/.test(BY_ID[ranked[0].id].topic || "")) {
+      var best = ranked.filter(function (r) { return /^(plc|cokhi|doan)$/.test(BY_ID[r.id].topic || ""); })[0];
+      lift(best ? best.id : "study");
+      stuTop = true;
+    }
+    if (ranked[0] && ranked[0].id === "study") {
+      var spec = ranked.filter(function (r) { return hit[r.id] && /^(plc|cokhi)$/.test(BY_ID[r.id].topic || ""); })[0];
+      if (spec) lift(spec.id);
+    }
+    ["revise", "detai", "doanremote"].forEach(function (id) { if (hit[id] && !hit.price) lift(id); });
+    /* Chủ đề riêng của sinh viên mà câu không có từ khoá nào, cũng không nhắc đồ án → không chọn */
+    if (ranked[0] && /^(passguar|revise|detai|doanremote)$/.test(ranked[0].id) && !hit[ranked[0].id] && !stuSig) { ranked[0].s = Math.min(ranked[0].s, 0.2); ranked.sort(function (a, b) { return b.s - a.s; }); }
+    if (hit.passguar && !hit.price && (stuSig || stuTop || /(^| )(mon|diem|rot|truot)( |$)/.test(n))) lift("passguar");
+    if (hit.discount && (stuSig || stuTop)) lift("price");
     if (hit.time && !hit.warranty && stuTop) lift("time");
     if (hit.prepare && stuTop && !hit.price) lift("prepare");
     if (hit.process && stuTop && !hit.cntm) lift("process");
@@ -668,7 +710,7 @@
     /* "bảo hành mấy ngày", "bảo hành bao lâu" → bảo hành, không phải thời gian làm */
     if (hit.warranty && hit.time) lift("warranty");
     if (hit.course && !hit.price) lift("course");
-    if (hit.discount && !hit.payment) lift("discount");
+    if (hit.discount && !hit.payment && !stuSig && !stuTop) lift("discount");
     /* Hỏi phí của Xiaozhi → chủ đề riêng */
     if (hit.xiaozhi && (hit.aicost || hit.price)) { var xf = ranked.filter(function (r) { return r.id === "xiaozhifree"; })[0]; ranked.splice(ranked.indexOf(xf), 1); xf.s = Math.max(xf.s, CFG.high); ranked.unshift(xf); }
     /* "Xin chào, cho hỏi giá..." → trả lời phần câu hỏi */
@@ -726,7 +768,7 @@
   var script = document.currentScript;
   var BASE = script ? script.src.replace(/assets\/js\/chatbot\.js.*$/, "") : "";
   /* Đổi BOT_VERSION mỗi lần sửa câu trả lời → khung chat tự xoá tin nhắn cũ của bản trước */
-  var BOT_VERSION = "20261206c";
+  var BOT_VERSION = "20261208a";
   var STORE_KEY = "jrbot." + BOT_VERSION;
   try { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf("jrbot.") === 0 && k !== STORE_KEY) sessionStorage.removeItem(k); }); } catch (e) {}
 
@@ -931,7 +973,7 @@
     state.greeted = true;
     botSay({
       who: "bot",
-      html: "Dạ em chào anh/chị! Em là trợ lý tự động của <b>Jr. Automation</b>.<br><br>Bên em bán và nâng cấp robot Vector nói tiếng Việt, sửa chữa và cài server cho Vector, lập trình phần mềm AI cho robot, và nhận làm đồ án PLC, HMI, cơ khí cho sinh viên. Anh/chị cần em hỗ trợ việc gì ạ? Anh/chị chọn gợi ý bên dưới hoặc gõ câu hỏi nhé.",
+      html: "Dạ em chào anh/chị! Em là trợ lý tự động của <b>Jr. Automation</b>.<br><br>Bên em nhận làm đồ án PLC, HMI và thiết kế cơ khí cho sinh viên với giá rẻ, hợp lý cho các bạn sinh viên qua môn và làm đồ án tốt nghiệp, bán và nâng cấp robot Vector nói tiếng Việt, sửa chữa và cài server cho Vector, lập trình phần mềm AI cho robot. Anh/chị cần em hỗ trợ việc gì ạ? Anh/chị chọn gợi ý bên dưới hoặc gõ câu hỏi nhé.",
       id: "hello"
     }, MAIN_CHIPS);
   }
