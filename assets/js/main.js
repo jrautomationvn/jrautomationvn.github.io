@@ -41,3 +41,13 @@
     }
   });
 })();
+
+/* Video có nhạc nền: phát video này thì dừng video khác cho khỏi chồng tiếng */
+document.addEventListener('play', function (e) {
+  var v = e.target;
+  if (!v || v.tagName !== 'VIDEO') return;
+  var all = document.querySelectorAll('video');
+  for (var i = 0; i < all.length; i++) {
+    if (all[i] !== v && !all[i].paused) all[i].pause();
+  }
+}, true);
