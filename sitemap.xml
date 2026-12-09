@@ -1,36 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://tuancongjr10.github.io/jrautomation/</loc>
+    <loc>https://jrautomationvn.github.io/</loc>
     <lastmod>2026-11-22</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://tuancongjr10.github.io/jrautomation/vector-store.html</loc>
+    <loc>https://jrautomationvn.github.io/vector-store.html</loc>
     <lastmod>2026-11-22</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tuancongjr10.github.io/jrautomation/vector-server.html</loc>
+    <loc>https://jrautomationvn.github.io/vector-server.html</loc>
     <lastmod>2026-11-22</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tuancongjr10.github.io/jrautomation/lap-trinh-ai.html</loc>
+    <loc>https://jrautomationvn.github.io/lap-trinh-ai.html</loc>
     <lastmod>2026-11-22</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tuancongjr10.github.io/jrautomation/kien-thuc.html</loc>
+    <loc>https://jrautomationvn.github.io/kien-thuc.html</loc>
     <lastmod>2026-11-22</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tuancongjr10.github.io/jrautomation/lien-he.html</loc>
+    <loc>https://jrautomationvn.github.io/lien-he.html</loc>
     <lastmod>2026-11-22</lastmod>
     <priority>0.8</priority>
   </url>
-  <url><loc>https://tuancongjr10.github.io/jrautomation/chinh-sach.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://tuancongjr10.github.io/jrautomation/plc-hmi-do-an.html</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://tuancongjr10.github.io/jrautomation/co-khi-do-an.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://jrautomationvn.github.io/chinh-sach.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://jrautomationvn.github.io/plc-hmi-do-an.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jrautomationvn.github.io/co-khi-do-an.html</loc><lastmod>2026-12-06</lastmod></url>
 </urlset>

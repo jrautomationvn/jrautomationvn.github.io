@@ -1,6 +1,6 @@
 # Jr. Automation
 
-Website Jr. Automation của Tuan Cong: robot Vector tiếng Việt tích hợp AI, sửa chữa và cài server Vector, lập trình phần mềm AI cho robot (server theo yêu cầu, tích hợp Xiaozhi). Trang tĩnh (HTML, CSS, JavaScript), không cần build, chạy miễn phí trên GitHub Pages.
+Website Jr. Automation của Tuan Cong: robot Vector tiếng Việt tích hợp AI, sửa chữa và cài server Vector, lập trình phần mềm AI cho robot (server theo yêu cầu, tích hợp Xiaozhi). Trang tĩnh (HTML, CSS, JavaScript), không cần build, chạy miễn phí trên GitHub Pages tại https://jrautomationvn.github.io/ (tổ chức GitHub `jrautomationvn`). Địa chỉ cũ https://tuancongjr10.github.io/jrautomation/ tự chuyển hướng về đây.
 
 - Zalo, điện thoại: 0336 341 050
 - Email: tuancongjr10@gmail.com
@@ -39,7 +39,7 @@ Tên miền .vn có phí đăng ký hằng năm, không có gói miễn phí. Kh
 
 1. Mua tên miền ở nhà đăng ký bất kỳ (PA Vietnam, Mắt Bão, Nhân Hòa, Cloudflare Registrar cho tên miền quốc tế).
 2. Trong repo này, tạo file `CNAME` chứa đúng một dòng: `jrautomation.vn`.
-3. Ở trang quản lý DNS, trỏ bản ghi `CNAME` của `www` về `tuancongjr10.github.io`, và bản ghi `A` của tên miền gốc về 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153.
+3. Ở trang quản lý DNS, trỏ bản ghi `CNAME` của `www` về `jrautomationvn.github.io`, và bản ghi `A` của tên miền gốc về 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153.
 4. Vào Settings, Pages, bật Enforce HTTPS (GitHub cấp chứng chỉ SSL miễn phí).
 5. Đổi địa chỉ trong `canonical`, `og:url`, `og:image`, `sitemap.xml`, `robots.txt` và đường dẫn trong `404.html` sang tên miền mới.
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tuancongjr10.github.io/jrautomation/sitemap.xml
+Sitemap: https://jrautomationvn.github.io/sitemap.xml
