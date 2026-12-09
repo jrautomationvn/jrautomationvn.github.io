@@ -768,7 +768,7 @@
   var script = document.currentScript;
   var BASE = script ? script.src.replace(/assets\/js\/chatbot\.js.*$/, "") : "";
   /* Đổi BOT_VERSION mỗi lần sửa câu trả lời → khung chat tự xoá tin nhắn cũ của bản trước */
-  var BOT_VERSION = "20261208b";
+  var BOT_VERSION = "20261209a";
   var STORE_KEY = "jrbot." + BOT_VERSION;
   try { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf("jrbot.") === 0 && k !== STORE_KEY) sessionStorage.removeItem(k); }); } catch (e) {}
 
@@ -824,7 +824,7 @@
   var root = el("div", "jrbot");
   root.innerHTML =
     '<div class="jrbot__teaser" hidden>' +
-      '<button type="button" class="jrbot__teaser-text">Dạ em chào anh/chị! Anh/chị cần tư vấn robot Vector hay lập trình AI cho robot ạ?</button>' +
+      '<button type="button" class="jrbot__teaser-text">Dạ em chào anh/chị! Anh/chị cần làm đồ án PLC, HMI, thiết kế cơ khí hay tư vấn robot Vector, phần mềm AI ạ?</button>' +
       '<button type="button" class="jrbot__teaser-x" aria-label="Ẩn lời chào">' + ICON_X + '</button>' +
     '</div>' +
     '<button type="button" class="jrbot__launcher" aria-expanded="false" aria-controls="jrbot-panel">' + FACE +
