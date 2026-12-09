@@ -766,3 +766,13 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
 /* Video đồ án đã làm */
 .svc__media--video{aspect-ratio:16 / 9;background:#000}
 .svc__media>video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+
+/* Thẻ ngang: một video lớn bên trái, mô tả bên phải */
+.svc--wide{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.svc--wide .svc__media{aspect-ratio:auto;height:100%;min-height:100%;border-bottom:0;border-right:2px solid var(--ink)}
+.svc--wide .svc__media>video{object-fit:contain}
+.svc--wide .ticks{font-size:.95rem}
+@media (max-width:900px){
+  .svc--wide{grid-template-columns:minmax(0,1fr)}
+  .svc--wide .svc__media{aspect-ratio:16 / 9;height:auto;min-height:0;border-right:0;border-bottom:2px solid var(--ink)}
+}

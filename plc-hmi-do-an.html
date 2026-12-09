@@ -25,7 +25,7 @@
 
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=20261208a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261209b">
 
 </head>
 <body>
@@ -92,8 +92,8 @@
       </article>
       <article class="tile">
         <svg class="tile__icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="22" rx="3"/><path d="M9 12h10M9 17h7M24 11h7v12h-7zM15 34h10M20 28v6"/></svg>
-        <h3>Giao diện HMI Weintek</h3>
-        <p>Màn hình EasyBuilder Pro nối với PLC Siemens: nút chạy dừng, trạng thái máy, báo lỗi, bộ đếm sản phẩm.</p>
+        <h3>Giao diện HMI, SCADA</h3>
+        <p>Màn hình Weintek (EasyBuilder Pro) hoặc SCADA WinCC trong TIA Portal nối với PLC Siemens: nút chạy dừng, trạng thái máy, báo lỗi, bộ đếm sản phẩm.</p>
       </article>
       <article class="tile">
         <svg class="tile__icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="7" width="32" height="20" rx="3"/><path d="M14 33h12M20 27v6M11 20l5-5 4 4 7-7"/></svg>
@@ -119,8 +119,31 @@
   </div>
 </section>
 
+<!-- ================= ĐÃ LÀM CHO KHÁCH ================= -->
+<section class="sec sec--panel" id="da-lam" aria-labelledby="h-dl">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-dl">Đồ án đã làm cho khách</h2>
+      <p>Mẫu đồ án PLC &amp; HMI mình đã làm cho khách để bạn tham khảo. Video quay màn hình lúc chạy mô phỏng, đã tua nhanh đoạn chờ, bấm phát để nghe nhạc nền.</p>
+    </div>
+    <article class="svc svc--wide">
+      <div class="svc__media svc__media--video"><video controls playsinline preload="none" poster="assets/img/do-an/plc-tron-sua-chiet-rot.jpg" aria-label="Video mô phỏng hệ thống trộn sữa, chiết rót, đóng nắp chai trên TIA Portal V21 và WinCC Runtime"><source src="assets/video/plc-tron-sua-chiet-rot.mp4" type="video/mp4"></video></div>
+      <div class="svc__body">
+        <h3>Hệ thống trộn sữa, chiết rót, đóng nắp chai</h3>
+        <p>Chương trình PLC S7-1200 (CPU 1214C) viết trên TIA Portal V21, giao diện SCADA chạy mô phỏng trên WinCC Runtime Advanced.</p>
+        <ul class="ticks">
+          <li>Chế độ Auto, Manual, Pause, dừng khẩn và reset lỗi.</li>
+          <li>Cấp nước, sữa, đường, kem theo khối lượng cân.</li>
+          <li>Gia nhiệt, khuấy trộn, tuần hoàn rồi chuyển sang bồn trung gian để chiết rót.</li>
+          <li>Các màn hình trộn, chiết rót, manual, cài đặt và cảnh báo.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
 <!-- ================= BÀN GIAO ================= -->
-<section class="sec sec--panel" id="ban-giao" aria-labelledby="h-bg">
+<section class="sec" id="ban-giao" aria-labelledby="h-bg">
   <div class="wrap split split--figure">
     <figure class="figure figure--dark">
       <svg class="flow" viewBox="0 0 400 250" role="img" aria-label="Sơ đồ ladder: nút Start và Stop điều khiển cuộn Motor, có tiếp điểm Motor tự giữ"><text class="t1" x="200" y="24" text-anchor="middle">Network 1: khởi động, dừng tự giữ</text><path class="ln" d="M24 42V234M376 42V234M24 96H74M90 96H164M180 96H305M335 96H376M50 96V184H74M90 184H124V96"/><path class="ct" d="M74 82V110M90 82V110M164 82V110M180 82V110M161 113L183 79M310 82Q300 96 310 110M330 82Q340 96 330 110M74 170V198M90 170V198"/><text class="t2" x="82" y="70" text-anchor="middle">Start</text><text class="t2" x="82" y="128" text-anchor="middle">I0.0</text><text class="t2" x="172" y="70" text-anchor="middle">Stop</text><text class="t2" x="172" y="128" text-anchor="middle">I0.1</text><text class="t2" x="320" y="70" text-anchor="middle">Motor</text><text class="t2" x="320" y="128" text-anchor="middle">Q0.0</text><text class="t2" x="82" y="160" text-anchor="middle">Motor</text><text class="t2" x="82" y="216" text-anchor="middle">Q0.0</text></svg>
@@ -129,7 +152,7 @@
     <div>
       <h2 class="h2" id="h-bg">Bạn nhận được gì khi bàn giao</h2>
       <ul class="ticks ticks--lg" style="margin-top:24px">
-        <li>File project TIA Portal cho PLC và file EasyBuilder Pro cho HMI.</li>
+        <li>File project TIA Portal cho PLC (kèm WinCC nếu làm SCADA), file EasyBuilder Pro nếu dùng HMI Weintek.</li>
         <li>Bảng I/O, lưu đồ thuật toán và sơ đồ từng network.</li>
         <li>Comment tiếng Việt cho từng biến, đọc lại là hiểu.</li>
         <li>Phần giải thích đã test gì và kết quả ra sao.</li>
@@ -141,7 +164,7 @@
 </section>
 
 <!-- ================= QUY TRÌNH ================= -->
-<section class="sec" id="quy-trinh" aria-labelledby="h-qt">
+<section class="sec sec--panel" id="quy-trinh" aria-labelledby="h-qt">
   <div class="wrap">
     <div class="sec-head">
       <h2 id="h-qt">Bạn duyệt sơ đồ trước khi mình viết chương trình</h2>
@@ -158,7 +181,7 @@
 </section>
 
 <!-- ================= BẢO HÀNH ================= -->
-<section class="sec sec--panel" id="bao-hanh" aria-labelledby="h-bh">
+<section class="sec" id="bao-hanh" aria-labelledby="h-bh">
   <div class="wrap pol-split">
     <div class="sec-head">
       <h2 id="h-bh">Bảo hành 1 tháng</h2>
@@ -178,7 +201,7 @@
 </section>
 
 <!-- ================= HỎI ĐÁP ================= -->
-<section class="sec" id="hoi-dap" aria-labelledby="h-hd">
+<section class="sec sec--panel" id="hoi-dap" aria-labelledby="h-hd">
   <div class="wrap">
     <div class="sec-head"><h2 id="h-hd">Câu hỏi thường gặp</h2></div>
     <div class="faq">
@@ -200,7 +223,7 @@
       </details>
       <details>
         <summary>Mình dùng PLC hoặc HMI hãng khác thì sao?</summary>
-        <div><p>Thế mạnh của mình là Siemens S7-1200 với TIA Portal và HMI Weintek. Với thiết bị hãng khác, bạn nhắn trước để mình xem có nhận được không.</p></div>
+        <div><p>Thế mạnh của mình là Siemens S7-1200 với TIA Portal, HMI Weintek và SCADA WinCC. Với thiết bị hãng khác, bạn nhắn trước để mình xem có nhận được không.</p></div>
       </details>
       <details>
         <summary>Có làm quyển báo cáo Word không?</summary>
@@ -348,6 +371,6 @@
 </div>
 
 <script src="assets/js/main.js?v=20261128e" defer></script>
-<script src="assets/js/chatbot.js?v=20261209a" defer></script>
+<script src="assets/js/chatbot.js?v=20261209b" defer></script>
 </body>
 </html>
