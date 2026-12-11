@@ -776,3 +776,23 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
   .svc--wide{grid-template-columns:minmax(0,1fr)}
   .svc--wide .svc__media{aspect-ratio:16 / 9;height:auto;min-height:0;border-right:0;border-bottom:2px solid var(--ink)}
 }
+
+/* Nhóm Robot Vector & AI: thanh chuyển giữa 3 trang */
+.subnav{background:var(--blue-deep);border-bottom:1px solid rgba(255,255,255,.14)}
+.subnav__in{display:flex;align-items:center;gap:4px 22px;padding-block:9px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.subnav__in::-webkit-scrollbar{display:none}
+.subnav__k{color:var(--amber);font-weight:700;font-size:.9rem;margin-right:4px}
+.subnav a{color:var(--ice);font-size:.92rem;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.subnav a:hover,.subnav a[aria-current="page"]{color:#fff;border-bottom-color:var(--amber)}
+.subnav a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+/* Thẻ nhóm trên trang chủ */
+.svc__links{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+.svc__links li{display:grid;gap:1px;padding-left:14px;border-left:3px solid var(--amber)}
+.svc__links a{font-weight:700;color:var(--blue)}
+.svc__links span{color:var(--ink-2);font-size:.93rem}
+/* Chân trang: nhóm con */
+.footer__grp{color:var(--ice)}
+.footer__grp ul{margin:6px 0 0;padding-left:14px;border-left:2px solid rgba(255,255,255,.18)}
+/* Ảnh trong khung ví dụ */
+.case__fig img{display:block;width:100%;height:auto;border-radius:4px}
+@media (max-width:600px){.subnav__k{display:none}.subnav__in{flex-wrap:wrap;white-space:normal;gap:2px 18px}}
