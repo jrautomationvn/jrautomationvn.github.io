@@ -1,18 +1,23 @@
 /**
- * Jr. Automation - Apps Script cấp quyền khóa học
- * Gắn vào Google Sheet "Đơn khóa học" (menu Tiện ích mở rộng -> Apps Script).
- * Việc làm: chia sẻ thư mục Drive cho Gmail học viên, gửi mail hướng dẫn, ghi đơn vào Sheet.
+ * Jr. Automation - Apps Script cấp quyền khóa học (project độc lập trên script.google.com)
+ * Việc làm: chia sẻ thư mục Drive cho Gmail học viên, gửi mail hướng dẫn, ghi đơn vào Google Sheet.
  *
  * Thuộc tính tập lệnh (Cài đặt dự án -> Thuộc tính tập lệnh):
- *   SECRET           chuỗi bí mật, giống GAS_SECRET bên Cloudflare Worker
- *   FOLDER_CO_BAN    ID thư mục Drive khóa cơ bản (phần sau /folders/ trên link)
- *   FOLDER_NANG_CAO  ID thư mục Drive khóa nâng cao
+ *   SECRET           chuỗi bí mật, giống GAS_SECRET bên Cloudflare Worker (tự gõ tay)
+ *   SHEET_ID         ID Google Sheet quản lý đơn (bỏ trống thì caiDatLanDau tự tạo Sheet mới)
+ *   FOLDER_CO_BAN    ID thư mục Drive khóa cơ bản   (caiDatLanDau tự điền)
+ *   FOLDER_NANG_CAO  ID thư mục Drive khóa nâng cao (caiDatLanDau tự điền)
  *   ZALO_LINK        link nhóm Zalo hỏi đáp (bỏ trống nếu chưa có)
- *   OWNER_EMAIL      email nhận báo có đơn mới (bỏ trống thì gửi về chính Gmail này)
+ *   OWNER_EMAIL      email nhận báo có đơn mới (caiDatLanDau điền sẵn tuancongjr10@gmail.com)
+ *
+ * Thao tác tay trong Sheet (dùng được cả trên app điện thoại): ở cột "Lệnh" của một dòng,
+ * chọn "Cấp quyền" hoặc "Thu hồi". Kết quả ghi vào cột Trạng thái và Ghi chú.
  */
 
 var SHEET_NAME = 'Don hang';
-var HEADERS = ['Thời gian', 'Mã đơn', 'Họ tên', 'Gmail', 'SĐT', 'Khóa', 'Số tiền', 'Trạng thái', 'Ghi chú'];
+var HEADERS = ['Thời gian', 'Mã đơn', 'Họ tên', 'Gmail', 'SĐT', 'Khóa', 'Số tiền', 'Trạng thái', 'Ghi chú', 'Lệnh'];
+var CMD_GRANT = 'Cấp quyền';
+var CMD_REVOKE = 'Thu hồi';
 var COURSE_INFO = {
   'co-ban':   { name: 'PLC S7-1200 Cơ bản',  prop: 'FOLDER_CO_BAN' },
   'nang-cao': { name: 'PLC S7-1200 Nâng cao', prop: 'FOLDER_NANG_CAO' }
@@ -45,7 +50,7 @@ function grantOrder_(order) {
   if (row && sheet.getRange(row, 8).getValue() === ST_OK) return { ok: true, duplicate: true };
 
   var values = [new Date(), String(order.orderCode), order.name, order.email, "'" + order.phone,
-                COURSE_INFO[order.course] ? COURSE_INFO[order.course].name : order.course, order.amount, '', ''];
+                COURSE_INFO[order.course] ? COURSE_INFO[order.course].name : order.course, order.amount, '', '', ''];
   try {
     shareAndMail_(order.email, order.name, order.course);
     values[7] = ST_OK;
@@ -106,51 +111,89 @@ function notifyOwner_(order, status, note) {
   });
 }
 
-/* ---------- Menu trong Google Sheet ---------- */
-function onOpen() {
-  SpreadsheetApp.getUi().createMenu('Khóa học')
-    .addItem('Cấp quyền cho dòng đang chọn', 'grantSelectedRow')
-    .addItem('Thu hồi quyền dòng đang chọn', 'revokeSelectedRow')
-    .addSeparator()
-    .addItem('Khóa nút tải video (chạy sau khi up video)', 'lockVideoDownloads')
-    .addItem('Kiểm tra cài đặt', 'checkSetup')
-    .addToUi();
-  getSheet_();
+/* ---------- Cài đặt lần đầu: tạo thư mục khóa học trên Drive ---------- */
+// Chạy 1 lần. Tạo 2 thư mục khóa học kèm thư mục con, tự điền FOLDER_CO_BAN, FOLDER_NANG_CAO, OWNER_EMAIL.
+function caiDatLanDau() {
+  var props = PropertiesService.getScriptProperties();
+  var plan = {
+    FOLDER_CO_BAN: ['Khóa PLC S7-1200 Cơ bản', [
+      'Chương 1 - Nhập môn', 'Chương 2 - Làm quen TIA Portal', 'Chương 3 - Lệnh bit',
+      'Chương 4 - Timer và Counter', 'Chương 5 - Xử lý số', 'Chương 6 - Cấu trúc chương trình',
+      'Chương 7 - Analog', 'Chương 8 - HMI cơ bản', 'Chương 9 - Chẩn đoán và bài tổng hợp', 'File project']],
+    FOLDER_NANG_CAO: ['Khóa PLC S7-1200 Nâng cao', [
+      'Phần A - Kỹ năng nâng cao', 'Phần B - Dự án thực tế', 'Phần C - Kỹ năng đi làm', 'File project']]
+  };
+  var lines = [];
+  Object.keys(plan).forEach(function (key) {
+    if (props.getProperty(key)) { lines.push(plan[key][0] + ': đã có, bỏ qua'); return; }
+    var root = DriveApp.createFolder(plan[key][0]);
+    plan[key][1].forEach(function (name) { root.createFolder(name); });
+    props.setProperty(key, root.getId());
+    lines.push(plan[key][0] + ': ' + root.getUrl());
+  });
+  if (!props.getProperty('OWNER_EMAIL')) props.setProperty('OWNER_EMAIL', 'tuancongjr10@gmail.com');
+  if (!props.getProperty('SHEET_ID')) props.setProperty('SHEET_ID', SpreadsheetApp.create('Đơn khóa học').getId());
+  var sheet = getSheet_();
+  lines.push('Sheet quản lý đơn: ' + sheet.getParent().getUrl());
+
+  // Trigger theo dõi cột Lệnh (chỉ tạo 1 lần)
+  var has = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'onSheetEdit'; });
+  if (!has) ScriptApp.newTrigger('onSheetEdit').forSpreadsheet(sheet.getParent()).onEdit().create();
+  Logger.log(lines.join('\n'));
 }
 
-// Cấp tay: khách chuyển khoản ngoài web, hoặc cấp lại khi Gmail bị nhập sai.
-// Điền vào một dòng: cột Họ tên, Gmail, Khóa (ghi "Cơ bản" hoặc "Nâng cao"), rồi chọn dòng đó và bấm menu.
-function grantSelectedRow() {
-  var sheet = getSheet_();
-  var row = sheet.getActiveRange().getRow();
-  if (row < 2) return SpreadsheetApp.getUi().alert('Chọn một dòng đơn hàng (từ dòng 2 trở xuống).');
+/* ---------- Thao tác tay qua cột "Lệnh" trong Sheet ---------- */
+// Khách chuyển khoản ngoài web, hoặc nhập sai Gmail: điền Họ tên, Gmail, Khóa ("Cơ bản" hoặc "Nâng cao")
+// vào một dòng rồi chọn "Cấp quyền" ở cột Lệnh. Muốn khóa quyền ai đó thì chọn "Thu hồi".
+function onSheetEdit(e) {
+  var range = e.range;
+  var sheet = range.getSheet();
+  if (sheet.getName() !== SHEET_NAME || range.getColumn() !== HEADERS.length || range.getRow() < 2) return;
+  var cmd = String(range.getValue());
+  if (cmd !== CMD_GRANT && cmd !== CMD_REVOKE) return;
+  var lock = LockService.getScriptLock();
+  lock.waitLock(25000);
+  try {
+    if (cmd === CMD_GRANT) grantRow_(sheet, range.getRow());
+    else revokeRow_(sheet, range.getRow());
+  } finally {
+    range.clearContent();
+    lock.releaseLock();
+  }
+}
+
+function grantRow_(sheet, row) {
   var v = sheet.getRange(row, 1, 1, HEADERS.length).getValues()[0];
   var email = String(v[3]).trim().toLowerCase();
-  var courseKey = String(v[5]).toLowerCase().indexOf('nâng cao') >= 0 ? 'nang-cao' : 'co-ban';
-  if (!email) return SpreadsheetApp.getUi().alert('Dòng này chưa có Gmail.');
+  var courseKey = courseKeyFromText_(v[5]);
+  if (!email) return sheet.getRange(row, 8, 1, 2).setValues([[ST_ERR, 'Dòng này chưa có Gmail']]);
   try {
     shareAndMail_(email, v[2] || 'bạn', courseKey);
     if (!v[0]) sheet.getRange(row, 1).setValue(new Date());
     if (!v[1]) sheet.getRange(row, 2).setValue('TAY-' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyMMddHHmm'));
     sheet.getRange(row, 6).setValue(COURSE_INFO[courseKey].name);
-    sheet.getRange(row, 8, 1, 2).setValues([[ST_OK, 'Cấp tay ' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM HH:mm')]]);
-    SpreadsheetApp.getUi().alert('Đã cấp quyền và gửi mail cho ' + email);
+    sheet.getRange(row, 8, 1, 2).setValues([[ST_OK, 'Cấp tay ' + now_()]]);
   } catch (err) {
     sheet.getRange(row, 8, 1, 2).setValues([[ST_ERR, String(err).slice(0, 300)]]);
-    SpreadsheetApp.getUi().alert('Lỗi: ' + err);
   }
 }
 
-function revokeSelectedRow() {
-  var sheet = getSheet_();
-  var row = sheet.getActiveRange().getRow();
-  if (row < 2) return SpreadsheetApp.getUi().alert('Chọn một dòng đơn hàng.');
+function revokeRow_(sheet, row) {
   var v = sheet.getRange(row, 1, 1, HEADERS.length).getValues()[0];
-  var courseKey = String(v[5]).toLowerCase().indexOf('nâng cao') >= 0 ? 'nang-cao' : 'co-ban';
-  var folderId = PropertiesService.getScriptProperties().getProperty(COURSE_INFO[courseKey].prop);
-  DriveApp.getFolderById(folderId).removeViewer(String(v[3]).trim());
-  sheet.getRange(row, 8, 1, 2).setValues([[ST_REVOKED, 'Thu hồi ' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM HH:mm')]]);
-  SpreadsheetApp.getUi().alert('Đã thu hồi quyền của ' + v[3]);
+  try {
+    var folderId = PropertiesService.getScriptProperties().getProperty(COURSE_INFO[courseKeyFromText_(v[5])].prop);
+    DriveApp.getFolderById(folderId).removeViewer(String(v[3]).trim().toLowerCase());
+    sheet.getRange(row, 8, 1, 2).setValues([[ST_REVOKED, 'Thu hồi ' + now_()]]);
+  } catch (err) {
+    sheet.getRange(row, 8, 1, 2).setValues([[ST_ERR, String(err).slice(0, 300)]]);
+  }
+}
+
+function courseKeyFromText_(text) {
+  return String(text).toLowerCase().indexOf('nâng cao') >= 0 ? 'nang-cao' : 'co-ban';
+}
+function now_() {
+  return Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM HH:mm');
 }
 
 // Tắt nút tải xuống / in / sao chép của người xem cho mọi file video trong 2 thư mục.
@@ -162,7 +205,7 @@ function lockVideoDownloads() {
     var id = props.getProperty(p);
     if (id) count += lockFolder_(DriveApp.getFolderById(id));
   });
-  SpreadsheetApp.getUi().alert('Đã khóa nút tải cho ' + count + ' video.');
+  Logger.log('Đã khóa nút tải cho ' + count + ' video.');
 }
 function lockFolder_(folder) {
   var n = 0;
@@ -182,26 +225,30 @@ function lockFolder_(folder) {
 function checkSetup() {
   var props = PropertiesService.getScriptProperties();
   var lines = [];
-  ['SECRET', 'FOLDER_CO_BAN', 'FOLDER_NANG_CAO'].forEach(function (k) {
+  ['SECRET', 'SHEET_ID', 'FOLDER_CO_BAN', 'FOLDER_NANG_CAO'].forEach(function (k) {
     var v = props.getProperty(k);
     if (!v) { lines.push('Thiếu ' + k); return; }
     if (k === 'SECRET') { lines.push('SECRET: có (' + v.length + ' ký tự)'); return; }
-    try { lines.push(k + ': ' + DriveApp.getFolderById(v).getName()); }
+    try { lines.push(k + ': ' + DriveApp.getFileById(v).getName()); }
     catch (err) { lines.push(k + ': ID sai hoặc không có quyền'); }
   });
   lines.push('ZALO_LINK: ' + (props.getProperty('ZALO_LINK') || '(trống)'));
   lines.push('Mail còn gửi được hôm nay: ' + MailApp.getRemainingDailyQuota());
-  SpreadsheetApp.getUi().alert(lines.join('\n'));
+  Logger.log(lines.join('\n'));
 }
 
 /* ---------- Tiện ích ---------- */
 function getSheet_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
+  if (!id) throw new Error('Chưa có SHEET_ID, chạy caiDatLanDau trước');
+  var ss = SpreadsheetApp.openById(id);
   var sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) {
-    sheet = ss.insertSheet(SHEET_NAME);
+    sheet = ss.insertSheet(SHEET_NAME, 0);
     sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold').setBackground('#CFE0F7');
     sheet.setFrozenRows(1);
+    var rule = SpreadsheetApp.newDataValidation().requireValueInList([CMD_GRANT, CMD_REVOKE], true).setAllowInvalid(false).build();
+    sheet.getRange(2, HEADERS.length, 999, 1).setDataValidation(rule);
   }
   return sheet;
 }
