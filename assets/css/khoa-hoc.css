@@ -1,0 +1,53 @@
+/* Jr. Automation — khoa-hoc.css: trang bán khóa học PLC và trang kết quả thanh toán */
+
+.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.course{display:flex;flex-direction:column;gap:18px;padding:clamp(24px,3vw,36px);background:var(--panel);border:2px solid var(--ink);border-radius:var(--r)}
+.course--hot{background:var(--blue);border-color:var(--blue-deep);color:#fff}
+.course__lvl{display:inline-block;width:fit-content;padding:4px 10px;border:2px solid var(--blue-mid);border-radius:4px;font:700 .8rem/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--blue-mid)}
+.course--hot .course__lvl{border-color:var(--amber);color:var(--amber)}
+.course h3{font:800 clamp(1.7rem,2.6vw,2.15rem)/1.12 var(--head);font-stretch:78%}
+.course p{color:var(--ink-2)}
+.course--hot p{color:var(--ice)}
+.course .ticks li{font-size:.98rem}
+.course--hot .ticks li::before{background:var(--amber)}
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;padding-top:4px}
+.price__new{font:800 clamp(2.1rem,3.4vw,2.7rem)/1 var(--head);font-stretch:80%;color:var(--blue)}
+.course--hot .price__new{color:var(--amber)}
+.price__old{font-size:1.05rem;color:var(--ink-2);text-decoration:line-through;text-decoration-thickness:2px}
+.course--hot .price__old{color:var(--ice)}
+.price__cut{padding:3px 8px;border-radius:4px;background:var(--red);color:#fff;font:700 .85rem/1.2 var(--body)}
+.course .btn{margin-top:auto;width:100%}
+
+.syl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
+.syl h3{font:800 1.6rem/1.2 var(--head);font-stretch:80%;color:var(--blue);margin-bottom:6px}
+.syl__meta{color:var(--ink-2);font-size:.95rem;margin-bottom:12px}
+.syl .faq summary{font-size:1.05rem;padding:15px 4px}
+.syl .faq ol{margin:0;padding-left:1.3em;color:var(--ink-2)}
+.syl .faq ol li{margin-top:4px}
+
+.choice__price{margin-left:auto;font-weight:700;white-space:nowrap}
+.form__msg{min-height:1.4em;font-size:.95rem;font-weight:600;color:var(--red)}
+.form__msg.is-info{color:var(--blue-mid)}
+.form__note{color:var(--ink-2);font-size:.88rem;line-height:1.5}
+.btn[disabled]{opacity:.6;cursor:wait}
+
+/* Trang kết quả */
+.result{max-width:40rem}
+.result__box{margin-top:22px;padding:22px 24px;background:var(--panel);border:2px solid var(--ink);border-left-width:8px;border-radius:var(--r)}
+.result__box[data-tone="ok"]{border-left-color:var(--green)}
+.result__box[data-tone="wait"]{border-left-color:var(--amber)}
+.result__box[data-tone="bad"]{border-left-color:var(--red)}
+.result__box h2{font:800 1.5rem/1.2 var(--head);font-stretch:82%;margin-bottom:8px;color:var(--ink)}
+.result__box p{color:var(--ink-2)}
+.result__box p+p{margin-top:8px}
+.result__code{font-family:var(--mono);font-weight:600;color:var(--ink)}
+.result .btn{margin-top:22px;margin-right:10px}
+.spin{display:inline-block;width:16px;height:16px;margin-right:8px;vertical-align:-2px;border:3px solid var(--rule);border-top-color:var(--blue);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+
+@media (max-width:900px){
+  .course-grid,.syl{grid-template-columns:1fr}
+}
+.choices--stack{flex-direction:column}
+.choices--stack .choice span{width:100%;gap:12px}
