@@ -113,13 +113,13 @@ async function getOrder(code, env, ctx) {
   if (!order) throw publicError("Không tìm thấy đơn hàng", 404);
 
   // Phòng khi webhook đến chậm: hỏi thẳng payOS, tối đa 1 lần mỗi 5 giây
-  if (order.status === "PENDING" && Date.now() - (order.lastCheck || 0) > 5000) {
+  if ((order.status === "PENDING" || order.status === "UNDERPAID") && Date.now() - (order.lastCheck || 0) > 5000) {
     order.lastCheck = Date.now();
     const res = await payos(env, "GET", `/v2/payment-requests/${code}`).catch(() => null);
     const st = res && res.code === "00" && res.data ? res.data.status : null;
     if (st === "PAID" && res.data.amountPaid >= order.amount) {
       order = await markPaid(env, ctx, order, { reference: "kiem-tra-truc-tiep" });
-    } else if (st === "CANCELLED" || st === "EXPIRED") {
+    } else if (order.status === "PENDING" && (st === "CANCELLED" || st === "EXPIRED")) {
       order.status = st;
       await saveOrder(env, order);
     } else {
@@ -149,15 +149,56 @@ async function handleWebhook(request, env, ctx) {
 
   const order = await loadOrder(env, body.data.orderCode);
   if (!order) return { success: true };
-  if (order.status !== "PENDING" && order.status !== "CANCELLED" && order.status !== "EXPIRED") return { success: true };
-  if (Number(body.data.amount) < order.amount) {
-    order.status = "UNDERPAID";
-    order.note = `Khách chuyển ${body.data.amount}đ`;
+
+  // Mỗi giao dịch ngân hàng chỉ xử lý 1 lần (payOS có thể gửi lại cùng giao dịch)
+  const ref = String(body.data.reference || "");
+  order.refs = order.refs || [];
+  if (ref && order.refs.includes(ref)) return { success: true };
+  if (ref) order.refs.push(ref);
+  const amount = Number(body.data.amount) || 0;
+
+  // Đơn đã thanh toán đủ mà có thêm giao dịch mới: khách trả trùng, báo chủ shop để hoàn tiền
+  if (order.status === "PAID" || order.status === "GRANTED" || order.status === "GRANT_ERROR") {
     await saveOrder(env, order);
+    ctx.waitUntil(alertOwner(env, order, `Thanh toán trùng ${amount}đ (mã GD ${ref}), cần hoàn tiền trong 24 giờ`, `-TRUNG${order.refs.length}`));
     return { success: true };
   }
-  await markPaid(env, ctx, order, body.data);
+
+  // Tổng đã trả (gồm cả lần chuyển bù): hỏi lại payOS cho chắc
+  const paid = await totalPaid(env, order, amount);
+  if (paid >= order.amount) {
+    if (paid > order.amount) order.note = `Khách chuyển thừa ${paid - order.amount}đ, cần hoàn trong 24 giờ`;
+    await markPaid(env, ctx, order, body.data);
+    if (paid > order.amount) ctx.waitUntil(alertOwner(env, order, order.note, "-THUA"));
+  } else {
+    order.status = "UNDERPAID";
+    order.amountPaid = paid;
+    order.note = `Đã nhận ${paid}đ / ${order.amount}đ`;
+    await saveOrder(env, order);
+    ctx.waitUntil(alertOwner(env, order, `Chuyển thiếu: đã nhận ${paid}đ / ${order.amount}đ (mã GD ${ref}). Chờ chuyển bù hoặc hoàn tiền trong 24 giờ`));
+  }
   return { success: true };
+}
+
+// Số tiền khách đã trả cho đơn: ưu tiên số của payOS, lỗi mạng thì tự cộng dồn
+async function totalPaid(env, order, thisAmount) {
+  const res = await payos(env, "GET", `/v2/payment-requests/${order.orderCode}`).catch(() => null);
+  if (res && res.code === "00" && res.data && typeof res.data.amountPaid === "number") return res.data.amountPaid;
+  return (order.amountPaid || 0) + thisAmount;
+}
+
+// Ghi dòng "Cần xử lý" vào Google Sheet và gửi mail báo chủ shop
+async function alertOwner(env, order, note, suffix = "") {
+  try {
+    await fetch(env.GAS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ secret: env.GAS_SECRET, action: "alert", note, order: { ...order, orderCode: String(order.orderCode) + suffix } }),
+      redirect: "follow",
+    });
+  } catch (err) {
+    console.error("Không gửi được cảnh báo", err);
+  }
 }
 
 /* ---------- Cấp quyền (gọi Apps Script) ---------- */

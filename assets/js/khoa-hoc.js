@@ -112,8 +112,9 @@
                 'Nếu bạn đã chuyển tiền, nhắn Zalo 0336 341 050 kèm ảnh chụp giao dịch. Chưa chuyển thì quay về trang khóa học để tạo mã mới.']);
               return;
             } else if (o.status === 'UNDERPAID') {
-              show('bad', 'Số tiền chuyển chưa đủ', [codeLine, 'Nhắn Zalo 0336 341 050 kèm ảnh chụp giao dịch để mình xử lý.']);
-              return;
+              show('wait', 'Đã nhận một phần tiền, số tiền chưa đủ', [codeLine,
+                'Mình đã nhận được báo và sẽ liên hệ để bạn chuyển bù, hoặc hoàn lại tiền trong 24 giờ. Cần gấp thì nhắn Zalo 0336 341 050 kèm mã đơn.',
+                'Bạn đã chuyển bù đủ thì cứ giữ trang này mở, khóa học sẽ tự mở.'], true);
             } else if (o.error) {
               show('bad', 'Không tìm thấy đơn hàng', [codeLine, 'Nhắn Zalo 0336 341 050 kèm mã đơn để mình kiểm tra.']);
               return;

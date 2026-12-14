@@ -25,6 +25,7 @@ var COURSE_INFO = {
 var ST_OK = 'Đã cấp quyền';
 var ST_ERR = 'Lỗi';
 var ST_REVOKED = 'Đã thu hồi';
+var ST_TODO = 'Cần xử lý';
 
 /* ---------- Web app: Cloudflare Worker gọi vào đây ---------- */
 function doPost(e) {
@@ -36,6 +37,7 @@ function doPost(e) {
     if (!secret || req.secret !== secret) return out_({ ok: false, error: 'Sai khóa bí mật' });
     if (req.action === 'ping') return out_({ ok: true });
     if (req.action === 'grant') return out_(grantOrder_(req.order));
+    if (req.action === 'alert') return out_(alertOrder_(req.order, req.note));
     return out_({ ok: false, error: 'Không rõ yêu cầu' });
   } catch (err) {
     return out_({ ok: false, error: String(err) });
@@ -64,6 +66,19 @@ function grantOrder_(order) {
 
   notifyOwner_(order, values[7], values[8]);
   return values[7] === ST_OK ? { ok: true } : { ok: false, error: values[8] };
+}
+
+// Đơn chuyển thiếu, chuyển thừa, trả trùng: ghi dòng "Cần xử lý" và gửi mail báo chủ shop.
+// Chuyển thiếu mà sau đó khách chuyển bù đủ thì grantOrder_ tự đổi dòng này sang "Đã cấp quyền".
+function alertOrder_(order, note) {
+  var sheet = getSheet_();
+  var row = findRow_(sheet, order.orderCode);
+  var values = [new Date(), String(order.orderCode), order.name, order.email, "'" + order.phone,
+                COURSE_INFO[order.course] ? COURSE_INFO[order.course].name : order.course, order.amount, ST_TODO, note || '', ''];
+  if (row && sheet.getRange(row, 8).getValue() !== ST_OK) sheet.getRange(row, 1, 1, values.length).setValues([values]);
+  else if (!row) sheet.appendRow(values);
+  notifyOwner_(order, ST_TODO, note || '');
+  return { ok: true };
 }
 
 function shareAndMail_(email, name, courseKey) {
@@ -103,7 +118,7 @@ function notifyOwner_(order, status, note) {
   if (!to) return;
   MailApp.sendEmail({
     to: to,
-    subject: (status === ST_OK ? 'Đơn mới: ' : 'LỖI cấp quyền: ') + order.name + ' - ' + order.amount + 'đ',
+    subject: (status === ST_OK ? 'Đơn mới: ' : status === ST_TODO ? 'CẦN XỬ LÝ: ' : 'LỖI cấp quyền: ') + order.name + ' - ' + order.amount + 'đ',
     body: 'Mã đơn: ' + order.orderCode + '\nHọ tên: ' + order.name + '\nGmail: ' + order.email +
           '\nSĐT: ' + order.phone + '\nKhóa: ' + order.course + '\nSố tiền: ' + order.amount +
           '\nTrạng thái: ' + status + '\nGhi chú: ' + note,
