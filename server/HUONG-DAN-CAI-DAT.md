@@ -53,3 +53,16 @@ Dùng một Gmail phụ mua khóa Cơ bản 49.999đ. Tiền về tài khoản M
 ## Khi đưa video lên Drive
 
 Up video vào đúng thư mục chương, file `.zap17` vào thư mục `File project`. Xong mở Apps Script, ô chọn hàm chọn `lockVideoDownloads` → **Chạy**. Học viên vẫn xem được video và tải được file project.
+
+## Khi khách chuyển sai số tiền
+
+Hệ thống tự xử lý và báo bạn qua mail có tiêu đề "CẦN XỬ LÝ", đồng thời ghi một dòng trạng thái **Cần xử lý** vào Google Sheet.
+
+| Trường hợp | Hệ thống tự làm | Bạn làm |
+| --- | --- | --- |
+| Chuyển thiếu | Chưa mở khóa, trang kết quả báo "chưa đủ tiền" | Nhắn khách chuyển bù đúng mã QR cũ (đủ tiền là tự mở, dòng tự đổi sang "Đã cấp quyền"), hoặc hoàn lại trong 24 giờ |
+| Chuyển thừa | Vẫn mở khóa | Hoàn phần thừa trong 24 giờ |
+| Trả 2 lần cho một đơn | Không mở thêm, ghi dòng mã đơn có đuôi `-TRUNG` | Hoàn lần trả sau trong 24 giờ |
+| Khách tự gõ số tài khoản, không quét QR | payOS không biết là đơn nào | Khách nhắn Zalo kèm ảnh chuyển khoản: thêm dòng mới trong Sheet (Họ tên, Gmail, Khóa), cột **Lệnh** chọn **Cấp quyền** |
+
+Hoàn tiền xong, ghi "Đã hoàn" vào cột Ghi chú cho dễ theo dõi.
