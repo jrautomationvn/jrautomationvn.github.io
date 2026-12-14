@@ -7,7 +7,7 @@
 
   // Địa chỉ Cloudflare Worker, ví dụ 'https://jr-khoa-hoc.ten-ban.workers.dev'
   // Để trống thì form chỉ hiện lời nhắn liên hệ Zalo (chưa mở bán).
-  var API_BASE = '';
+  var API_BASE = 'https://jr-khoa-hoc.jrautomation-khoahoc.workers.dev';
 
   function $(id) { return document.getElementById(id); }
   function escapeHtml(s) {

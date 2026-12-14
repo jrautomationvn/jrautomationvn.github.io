@@ -262,5 +262,3 @@ function maskEmail(email) {
   return u.length <= 3 ? `${u[0]}***@${d}` : `${u.slice(0, 3)}***@${d}`;
 }
 
-// Cho bài kiểm tra chạy bằng Node
-export const _test = { signObject, hmacHex, COURSES };
