@@ -122,3 +122,12 @@ a.cat--open:hover{border-color:var(--amber);box-shadow:0 6px 0 var(--amber)}
 .kc__cta{margin-top:auto;display:flex;flex-wrap:wrap;gap:12px;padding-top:4px}
 .kc__cta .btn{flex:1 1 180px;text-align:center}
 @media (max-width:900px){.kc-grid{grid-template-columns:1fr}}
+
+/* Khóa chờ khai giảng: nút và lựa chọn bị khóa */
+.btn--off{background:#C9D2DC;border-color:#C9D2DC;color:#3E4A57;cursor:not-allowed}
+.btn--off:hover{background:#C9D2DC;border-color:#C9D2DC}
+.course__note{font-size:.9rem;margin:0}
+.course--hot .course__note a{color:var(--amber)}
+.kc__lvl--wait{background:#C9D2DC}
+.choice--off input{cursor:not-allowed}
+.choice--off span{opacity:.6;border-style:dashed}

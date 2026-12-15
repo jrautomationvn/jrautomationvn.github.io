@@ -16,8 +16,9 @@
 
 // Giá chốt ở máy chủ, khách không sửa được từ trình duyệt
 const COURSES = {
-  "co-ban":   { name: "Khóa PLC S7-1200 Cơ bản",  amount: 49999,  desc: "KHCOBAN" },
-  "nang-cao": { name: "Khóa PLC S7-1200 Nâng cao", amount: 99999,  desc: "KHNANGCAO" },
+  "co-ban":   { name: "Khóa PLC S7-1200 Cơ bản",  amount: 49999,  desc: "KHCOBAN",   open: true },
+  // Nâng cao đang chờ khai giảng: open false thì không tạo mã thanh toán, đổi thành true khi mở bán
+  "nang-cao": { name: "Khóa PLC S7-1200 Nâng cao", amount: 99999,  desc: "KHNANGCAO", open: false },
 };
 const PAYOS_API = "https://api-merchant.payos.vn";
 const LINK_MINUTES = 15;            // mã QR hết hạn sau 15 phút
@@ -69,6 +70,7 @@ async function createOrder(request, env) {
   }
   if (phone.length < 9 || phone.length > 11) throw publicError("Số điện thoại chưa đúng", 400);
   if (!course) throw publicError("Bạn chưa chọn khóa học", 400);
+  if (!course.open) throw publicError("Khóa này đang chờ khai giảng, chưa nhận thanh toán. Nhắn Zalo 0336 341 050 để được báo khi mở bán", 400);
 
   // Mã đơn: số nguyên 12 chữ số, payOS yêu cầu duy nhất
   const orderCode = Number(String(Date.now()).slice(-10) + String(Math.floor(Math.random() * 100)).padStart(2, "0"));

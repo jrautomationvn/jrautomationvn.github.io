@@ -23,7 +23,7 @@
     var pick = new URLSearchParams(window.location.search).get('khoa');
     if (pick) {
       var r = form.querySelector('input[name="course"][value="' + pick.replace(/[^a-z-]/g, '') + '"]');
-      if (r) r.checked = true;
+      if (r && !r.disabled) r.checked = true; // khóa chờ khai giảng thì không tích
     }
     var msg = $('buy-msg');
     var btn = $('buy-btn');

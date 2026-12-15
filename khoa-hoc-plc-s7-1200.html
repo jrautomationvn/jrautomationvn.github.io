@@ -26,7 +26,7 @@
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css?v=20261211a">
-<link rel="stylesheet" href="assets/css/khoa-hoc.css?v=20261215b">
+<link rel="stylesheet" href="assets/css/khoa-hoc.css?v=20261215c">
 </head>
 <body>
 <a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
@@ -185,7 +185,7 @@
         <a class="btn btn--blue" href="#mua" data-pick="co-ban">Mua khóa Cơ bản</a>
       </article>
       <article class="course course--hot">
-        <span class="course__lvl">Dự án thực tế</span>
+        <span class="course__lvl">Chờ khai giảng</span>
         <h3>PLC S7-1200 Nâng cao</h3>
         <p><b>Mục tiêu:</b> vận dụng một số project dự án thực tế của các doanh nghiệp để thêm tự tin và kinh nghiệm. Lập trình SCL, khung chương trình chuẩn cho máy và 6 dự án làm từ đề bài đến chạy thử như ngoài nhà máy.</p>
         <ul class="ticks">
@@ -196,7 +196,8 @@
           <li>Kỹ năng debug máy lỗi và viết tài liệu bàn giao</li>
         </ul>
         <div class="price"><span class="price__new">99.999đ</span><span class="price__old">399.999đ</span><span class="price__cut">-75%</span></div>
-        <a class="btn btn--amber" href="#mua" data-pick="nang-cao">Mua khóa Nâng cao</a>
+        <span class="btn btn--off" aria-disabled="true">Chờ khai giảng</span>
+        <p class="course__note">Khóa đang hoàn thiện video, chưa nhận thanh toán. Nhắn <a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a> để được báo khi mở bán.</p>
       </article>
     </div>
   </div>
@@ -227,7 +228,7 @@
       </div>
       <div>
         <h3>Nâng cao</h3>
-        <p class="syl__meta">Khoảng 26 video, 3 phần</p>
+        <p class="syl__meta">Chờ khai giảng, lộ trình đang cập nhật</p>
         <div class="faq">
           <details><summary>Phần A. Kỹ năng nâng cao (7 bài)</summary><div><ol><li>SCL từ đầu: IF, CASE, FOR</li><li>Lập trình tuần tự bằng state machine</li><li>Khung chương trình chuẩn cho máy: Auto, Manual, Home, Reset, E-stop</li><li>FB chuẩn cho xi lanh và động cơ, giám sát timeout, đưa vào thư viện</li><li>Quản lý alarm: mã lỗi, reset, hiển thị lên HMI</li><li>Công thức (recipe) bằng DB và HMI</li><li>PID_Compact điều khiển lò nhiệt mô phỏng</li></ol></div></details>
           <details><summary>Phần B. 6 dự án thực tế</summary><div><p>Mỗi dự án đi từ đề bài công nghệ, bảng I/O, sơ đồ trạng thái đến lập trình, HMI và chạy thử cả các tình huống lỗi.</p><ol><li>Băng tải phân loại 3 loại theo chiều cao, thống kê trên HMI</li><li>Bồn trộn, chiết rót và đóng nắp chai</li><li>Trạm bơm 3 bơm chạy luân phiên, bơm hỏng thì bơm khác chạy bù</li><li>Thang máy 4 tầng</li><li>Cánh tay pick &amp; place 2 trục khí nén</li><li>Dự án tổng: dây chuyền mini cấp phôi, phân loại, đóng thùng</li></ol></div></details>
@@ -300,7 +301,7 @@
           <legend>Chọn khóa</legend>
           <div class="choices choices--stack">
             <label class="choice"><input type="radio" name="course" value="co-ban" checked><span>PLC S7-1200 Cơ bản<b class="choice__price">49.999đ</b></span></label>
-            <label class="choice"><input type="radio" name="course" value="nang-cao"><span>PLC S7-1200 Nâng cao<b class="choice__price">99.999đ</b></span></label>
+            <label class="choice choice--off"><input type="radio" name="course" value="nang-cao" disabled><span>PLC S7-1200 Nâng cao<b class="choice__price">Chờ khai giảng</b></span></label>
           </div>
         </fieldset>
         <div class="field"><label for="b-ten">Họ và tên</label><input id="b-ten" name="name" type="text" autocomplete="name" required></div>
@@ -367,7 +368,7 @@
 </div>
 
 <script src="assets/js/main.js?v=20261209c" defer></script>
-<script src="assets/js/khoa-hoc.js?v=20261215b" defer></script>
+<script src="assets/js/khoa-hoc.js?v=20261215c" defer></script>
 <script src="assets/js/chatbot.js?v=20261211a" defer></script>
 </body>
 </html>
