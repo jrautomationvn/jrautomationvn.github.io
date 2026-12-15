@@ -19,6 +19,12 @@
   /* ---------- 1) Form mua ---------- */
   var form = $('buy-form');
   if (form) {
+    // Đến từ trang danh mục với ?khoa=co-ban hoặc ?khoa=nang-cao: tích sẵn khóa đó
+    var pick = new URLSearchParams(window.location.search).get('khoa');
+    if (pick) {
+      var r = form.querySelector('input[name="course"][value="' + pick.replace(/[^a-z-]/g, '') + '"]');
+      if (r) r.checked = true;
+    }
     var msg = $('buy-msg');
     var btn = $('buy-btn');
     var say = function (text, info) {

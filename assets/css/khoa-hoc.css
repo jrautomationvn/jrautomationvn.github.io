@@ -104,3 +104,21 @@ a.cat--open:hover{border-color:var(--amber);box-shadow:0 6px 0 var(--amber)}
 .cat__go{font:700 .98rem/1.2 var(--body)}
 .cat--soon{opacity:.8}
 @media (max-width:900px){.cat-grid{grid-template-columns:1fr}}
+
+/* ---------- Trang danh mục khóa học: 2 khóa ngay đầu trang ---------- */
+.kc-head{max-width:820px;margin-bottom:clamp(26px,3.4vw,40px)}
+.kc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,28px);align-items:stretch}
+.kc{display:flex;flex-direction:column;background:var(--blue-deep);border:2px solid var(--bp-line);border-radius:var(--r);overflow:hidden}
+.kc__img{display:block;line-height:0;border-bottom:2px solid var(--bp-line)}
+.kc__img img{display:block;width:100%;height:auto}
+.kc__img:hover img{opacity:.92}
+.kc__body{display:flex;flex-direction:column;gap:14px;flex:1;padding:clamp(20px,2.6vw,30px)}
+.kc__lvl{display:inline-block;width:fit-content;padding:4px 10px;border-radius:4px;background:var(--amber);color:var(--ink);font:700 .8rem/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase}
+.kc h2{font:800 clamp(1.6rem,2.5vw,2.1rem)/1.12 var(--head);font-stretch:78%;color:#fff}
+.kc__goal{color:var(--ice)}
+.kc__goal b{color:#fff}
+.kc .price__new{color:var(--amber)}
+.kc .price__old{color:var(--ice)}
+.kc__cta{margin-top:auto;display:flex;flex-wrap:wrap;gap:12px;padding-top:4px}
+.kc__cta .btn{flex:1 1 180px;text-align:center}
+@media (max-width:900px){.kc-grid{grid-template-columns:1fr}}
