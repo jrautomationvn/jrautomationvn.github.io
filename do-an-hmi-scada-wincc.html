@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Làm HMI và SCADA WinCC cho đồ án PLC S7-1200 | Jr. Automation</title>
+<meta name="description" content="So sánh HMI Weintek với WinCC trong TIA Portal cho đồ án PLC S7-1200, các màn hình giao diện nên có, nguyên tắc dùng màu và cách chạy mô phỏng HMI cùng PLCSIM.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/do-an-hmi-scada-wincc.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Jr. Automation">
+<meta property="og:title" content="Làm HMI và SCADA WinCC cho đồ án PLC S7-1200 | Jr. Automation">
+<meta property="og:description" content="So sánh HMI Weintek với WinCC trong TIA Portal cho đồ án PLC S7-1200, các màn hình giao diện nên có, nguyên tắc dùng màu và cách chạy mô phỏng HMI cùng PLCSIM.">
+<meta property="og:url" content="https://jrautomationvn.github.io/do-an-hmi-scada-wincc.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Làm HMI và SCADA WinCC cho đồ án PLC S7-1200",
+    "description": "So sánh HMI Weintek với WinCC trong TIA Portal cho đồ án PLC S7-1200, các màn hình giao diện nên có, nguyên tắc dùng màu và cách chạy mô phỏng HMI cùng PLCSIM.",
+    "inLanguage": "vi",
+    "image": "https://jrautomationvn.github.io/assets/img/og-image-v3.png",
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "mainEntityOfPage": "https://jrautomationvn.github.io/do-an-hmi-scada-wincc.html",
+    "author": {
+      "@type": "Person",
+      "name": "Tuan Cong Jr",
+      "url": "https://jrautomationvn.github.io/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Jr. Automation",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://jrautomationvn.github.io/assets/img/logo-full.png"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Trang chủ",
+        "item": "https://jrautomationvn.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Kiến thức",
+        "item": "https://jrautomationvn.github.io/kien-thuc.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Làm HMI và SCADA WinCC cho đồ án PLC S7-1200",
+        "item": "https://jrautomationvn.github.io/do-an-hmi-scada-wincc.html"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="Jr. Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="Jr. Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+        <li><a href="./">Trang chủ</a></li>
+        <li><a href="plc-hmi-do-an.html">PLC &amp; HMI</a></li>
+        <li><a href="co-khi-do-an.html">Cơ khí</a></li>
+        <li><a href="vector-store.html">Robot Vector &amp; AI</a></li>
+        <li><a href="kien-thuc.html" aria-current="page">Kiến thức</a></li>
+        <li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="noi-dung">
+
+<section class="hero hero--page hero--post on-dark" id="top" aria-labelledby="h1">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Đường dẫn"><a href="./">Trang chủ</a><span aria-hidden="true">/</span><a href="kien-thuc.html#bai-viet">Kiến thức</a></nav>
+    <h1 id="h1">Làm HMI và SCADA WinCC cho đồ án PLC&nbsp;S7-1200</h1>
+    <p class="hero__lead">Giao diện HMI là phần giảng viên nhìn thấy đầu tiên khi bạn bảo vệ. Bài này so sánh HMI Weintek với WinCC trong TIA Portal, gợi ý các màn hình nên có và cách chạy mô phỏng cùng PLCSIM.</p>
+    <p class="post__meta">Tuan Cong Jr, Jr. Automation. Cập nhật 15/12/2026, đọc khoảng 6 phút.</p>
+  </div>
+</section>
+
+<article class="sec post" aria-labelledby="h1">
+  <div class="wrap">
+  <div class="post__body">
+    <nav class="toc" aria-label="Trong bài này">
+      <p class="toc__t">Trong bài này</p>
+      <ol>
+      <li><a href="#khac-nhau">HMI và SCADA khác nhau thế nào</a></li>
+      <li><a href="#chon">Weintek hay WinCC: chọn cái nào</a></li>
+      <li><a href="#man-hinh">Giao diện đồ án nên có những màn hình nào</a></li>
+      <li><a href="#nguyen-tac">Nguyên tắc để giao diện dễ nhìn</a></li>
+      <li><a href="#mo-phong">Chạy mô phỏng WinCC cùng PLCSIM</a></li>
+      </ol>
+    </nav>
+    <h2 id="khac-nhau">HMI và SCADA khác nhau thế nào</h2>
+<p>HMI là màn hình cảm ứng gắn tại máy, dùng để vận hành một máy hoặc một cụm máy. SCADA là phần mềm giám sát chạy trên máy tính, theo dõi nhiều máy hoặc cả dây chuyền, thường có thêm lưu dữ liệu, đồ thị và báo cáo.</p>
+<p>Trong đồ án sinh viên, ranh giới này khá mềm. Một giao diện WinCC Runtime chạy trên máy tính để giám sát hệ thống trộn và chiết rót đã có thể gọi là SCADA quy mô nhỏ.</p>
+    <h2 id="chon">Weintek hay WinCC: chọn cái nào</h2>
+<div class="post__tablewrap"><table class="post__table">
+  <thead><tr><th scope="col"></th><th scope="col">HMI Weintek</th><th scope="col">WinCC trong TIA Portal</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Phần mềm</th><td>EasyBuilder Pro, tải miễn phí từ Weintek</td><td>Nằm trong TIA Portal, theo các gói Basic, Comfort, Advanced, Professional</td></tr>
+    <tr><th scope="row">Kết nối S7-1200</th><td>Qua Ethernet, khai báo địa chỉ IP và địa chỉ biến</td><td>Chung một project với PLC, dùng thẳng biến của PLC</td></tr>
+    <tr><th scope="row">Mô phỏng</th><td>Mô phỏng offline ngay trong EasyBuilder Pro, mô phỏng online khi nối PLC thật</td><td>Chạy runtime trên máy tính, nối với PLC ảo PLCSIM</td></tr>
+    <tr><th scope="row">Hợp với</th><td>Trường có màn hình Weintek hoặc mô hình thật dùng Weintek</td><td>Đồ án làm hoàn toàn trên máy tính, cần giao diện giám sát</td></tr>
+  </tbody>
+</table></div>
+<p>Quy tắc đơn giản: trường có màn hình hãng nào thì dùng phần mềm của hãng đó. Làm hoàn toàn bằng mô phỏng thì WinCC trong TIA Portal gọn hơn, vì PLC và giao diện nằm chung một project.</p>
+    <h2 id="man-hinh">Giao diện đồ án nên có những màn hình nào</h2>
+<ul class="ticks">
+  <li><b>Màn hình chính:</b> sơ đồ hệ thống (bồn, băng tải, van, động cơ) đổi màu theo trạng thái, kèm nút Auto, Manual, Start, Stop, Reset.</li>
+  <li><b>Màn hình manual:</b> bật tắt từng cơ cấu để kiểm tra khi cần.</li>
+  <li><b>Màn hình cài đặt:</b> thông số như khối lượng, nhiệt độ, thời gian khuấy, số sản phẩm.</li>
+  <li><b>Màn hình cảnh báo:</b> danh sách lỗi, thời điểm xảy ra, nút xác nhận.</li>
+  <li><b>Đồ thị (trend):</b> nếu có tín hiệu analog như nhiệt độ, mức, áp suất.</li>
+</ul>
+<p>Ví dụ thực tế: video <a href="plc-hmi-do-an.html#da-lam">hệ thống trộn sữa, chiết rót, đóng nắp chai</a> trên trang PLC &amp; HMI có giao diện SCADA WinCC với các màn hình trộn, chiết rót, manual, cài đặt và cảnh báo.</p>
+    <h2 id="nguyen-tac">Nguyên tắc để giao diện dễ nhìn</h2>
+<ul class="ticks">
+  <li><b>Màu có nghĩa:</b> xanh lá là đang chạy, đỏ là lỗi hoặc dừng khẩn, vàng là cảnh báo. Nền xám trung tính để màu trạng thái nổi lên.</li>
+  <li><b>Chữ ngắn, rõ:</b> mỗi nút một động từ như Start, Stop, Reset.</li>
+  <li><b>Tách nút nguy hiểm:</b> dừng khẩn để riêng, to, khó bấm nhầm.</li>
+  <li><b>Đặt tên tag HMI trùng tag PLC:</b> khi lỗi dò lại nhanh hơn nhiều.</li>
+</ul>
+    <h2 id="mo-phong">Chạy mô phỏng WinCC cùng PLCSIM</h2>
+<ol class="post__steps">
+  <li><h3>Mở PLC ảo</h3><p>Trong cây project, chọn PLC, vào menu Online, Simulation, bấm Start. PLCSIM mở ra, tải chương trình xuống rồi chuyển PLC ảo sang RUN.</p></li>
+  <li><h3>Chạy giao diện</h3><p>Chọn thiết bị HMI trong cây project, vào menu Online, Simulation, bấm Start để chạy runtime trên máy tính.</p></li>
+  <li><h3>Bấm thử và đối chiếu</h3><p>Bấm các nút trên giao diện, đối chiếu với trạng thái ngõ vào, ngõ ra trong PLCSIM hoặc watch table.</p></li>
+</ol>
+<p class="note">Giao diện không đọc được dữ liệu PLC thì kiểm tra lại kết nối giữa HMI và PLC trong mục Connections của project.</p>
+    <aside class="post__cta on-dark">
+      <p class="post__cta-t">Cần làm giao diện HMI, SCADA cho đồ án?</p>
+      <p>Mình làm HMI Weintek hoặc SCADA WinCC đi cùng chương trình PLC S7-1200. Báo giá theo phạm vi công việc, bàn giao rõ ràng.</p>
+      <div class="post__cta-btns">
+        <a class="btn btn--amber" href="plc-hmi-do-an.html">Xem dịch vụ PLC &amp; HMI</a>
+        <a class="btn btn--ghost" href="https://zalo.me/0336341050" target="_blank" rel="noopener">Nhắn Zalo 0336 341 050</a>
+      </div>
+    </aside>
+  </div>
+  </div>
+</article>
+
+<section class="sec sec--panel" aria-labelledby="h-lq">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="h-lq">Bài viết liên quan</h2></div>
+    <div class="posts">
+      <a class="post-card" href="do-an-plc-s7-1200.html">
+        <span class="post-card__tag">PLC</span>
+        <h3>Làm đồ án PLC S7-1200 trên TIA Portal: đề tài, các bước, bàn giao</h3>
+        <p>Chọn CPU, lập bảng I/O, vẽ lưu đồ, viết chương trình và chạy thử PLCSIM, kèm các lỗi hay gặp.</p>
+      </a>
+      <a class="post-card" href="de-tai-do-an-tot-nghiep-co-dien-tu.html">
+        <span class="post-card__tag">Đồ án tốt nghiệp</span>
+        <h3>10 đề tài đồ án tốt nghiệp cơ điện tử, tự động hóa có PLC và cơ khí</h3>
+        <p>Đề tài vừa sức có đủ cơ khí, điện và PLC, kèm video các đồ án đã làm và cách chọn mô hình thật hay mô phỏng.</p>
+      </a>
+      <a class="post-card" href="do-an-cong-nghe-che-tao-may.html">
+        <span class="post-card__tag">Cơ khí</span>
+        <h3>Đồ án Công nghệ chế tạo máy: trình tự làm và bản vẽ cần nộp</h3>
+        <p>Phân tích chi tiết, chọn phôi, lập quy trình công nghệ, tính lượng dư, chế độ cắt và thiết kế đồ gá.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="Jr. Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="Jr. Automation">
+        </a>
+        <p class="footer__tag">Lập trình PLC Siemens, HMI/SCADA, thiết kế cơ khí và giải pháp tự động hóa. Nhóm dịch vụ riêng cho robot Vector và AI.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube Jr. Automation</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<!-- Thanh liên hệ nhanh trên điện thoại -->
+<div class="mbar on-dark">
+  <a class="btn btn--ghost" href="tel:+84336341050">Gọi ngay</a>
+  <a class="btn btn--amber" href="https://zalo.me/0336341050" target="_blank" rel="noopener">Nhắn Zalo</a>
+</div>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261211a" defer></script>
+</body>
+</html>
