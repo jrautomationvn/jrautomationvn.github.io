@@ -118,7 +118,7 @@
     { id: "services", q: "Shop làm những gì?",
       k: ["dich vu", "nhan lam", "cung cap", "co nhung gi", "ban nhung gi", "ho tro gi", "kinh doanh gi", "chuyen ve", "chuyen gi", "shop lam gi", "ben ban lam gi", "nhung viec gi", "nhan viec gi", "nhan nhung", "lam nhung gi", "lam ve gi", "lam mang gi", "ben em lam gi", "shop lam"],
       ex: ["bên bạn làm dịch vụ gì", "shop bán gì vậy", "có những dịch vụ nào", "nhận làm những gì", "bên em hỗ trợ được gì", "shop chuyên về mảng gì", "bên bạn nhận những việc gì"],
-      a: "Dạ, bên em có ba nhóm dịch vụ:<ul><li><b>Lập trình PLC & HMI/SCADA</b>: PLC Siemens S7-1200 (TIA Portal), HMI Weintek hoặc SCADA WinCC, mô phỏng PLCSIM, cho đồ án và dự án tự động hóa.</li><li><b>Thiết kế cơ khí & chế tạo máy</b>: SolidWorks, đồ án Chi tiết máy, Công nghệ chế tạo máy, làm mô hình thật.</li><li><b>Robot Vector & AI</b> (nhóm riêng): cửa hàng Vector, sửa chữa và cài server riêng, lập trình AI cho robot Vector và robot tự chế dùng ESP32-S3.</li></ul>Bên em nhận theo từng hạng mục hoặc trọn gói, báo giá theo phạm vi công việc, bàn giao rõ ràng. Anh/chị quan tâm mục nào ạ?",
+      a: "Dạ, bên em có các nhóm dịch vụ sau:<ul><li><b>Lập trình PLC & HMI/SCADA</b>: PLC Siemens S7-1200 (TIA Portal), HMI Weintek hoặc SCADA WinCC, mô phỏng PLCSIM, cho đồ án và dự án tự động hóa.</li><li><b>Thiết kế cơ khí & chế tạo máy</b>: SolidWorks, đồ án Chi tiết máy, Công nghệ chế tạo máy, làm mô hình thật.</li><li><b>Robot Vector & AI</b> (nhóm riêng): cửa hàng Vector, sửa chữa và cài server riêng, lập trình AI cho robot Vector và robot tự chế dùng ESP32-S3.</li><li><b>Khóa học PLC S7-1200 online</b>: khóa Cơ bản 49.999đ đang mở bán, khóa Nâng cao chờ khai giảng.</li></ul>Bên em nhận theo từng hạng mục hoặc trọn gói, báo giá theo phạm vi công việc, bàn giao rõ ràng. Anh/chị quan tâm mục nào ạ?",
       chips: ["plc", "cokhi", "buy", "repair", "ai"] },
     { id: "trust", q: "Mua có an toàn không?",
       k: ["uy tin", "lua dao", "dam bao khong", "tin duoc khong", "an toan khong", "chinh hang", "that khong", "hang dom", "hang gia", "so mat tien", "co that khong"],
@@ -372,11 +372,47 @@
       ex: ["nhận làm đồ án không", "làm đồ án tốt nghiệp về robot được không", "em là sinh viên muốn làm đề tài robot AI", "có hướng dẫn làm đồ án không", "mình cần người làm đồ án môn học", "nhận làm luận văn tốt nghiệp không", "đồ án tự động hóa có nhận không", "sinh viên cần hỗ trợ đề tài", "thầy giao đề tài mà em chưa biết làm", "sắp nộp đồ án rồi cần gấp", "anh nhận làm bài tập lớn không", "em học cơ điện tử cần làm đồ án", "nhận làm đồ án gì vậy", "mình là sinh viên năm cuối cần làm đồ án tốt nghiệp", "nhận làm đồ án cơ điện tử không", "đồ án tốt nghiệp ngành tự động hóa", "làm trọn gói cả cơ khí lẫn lập trình plc", "bạn mình giới thiệu bên anh làm đồ án", "có nhận đồ án môn không", "anh ơi em cần người làm đồ án gấp", "nhận làm đồ án cho sinh viên không"],
       a: "Dạ, bên em nhận làm <b>đồ án môn học, đồ án tốt nghiệp</b> cho sinh viên:<ul><li><b>PLC & HMI</b>: lập trình PLC Siemens S7-1200 (TIA Portal), HMI Weintek hoặc SCADA WinCC, chạy thử PLCSIM.</li><li><b>Cơ khí & chế tạo máy</b>: thiết kế trên SolidWorks, đồ án Chi tiết máy, Công nghệ chế tạo máy, bản vẽ, mô phỏng, làm mô hình thật.</li><li><b>Quyển báo cáo Word</b> theo mẫu của trường.</li></ul>Báo giá theo phạm vi công việc, bàn giao rõ ràng, " + W30 + ". Anh/chị nhắn " + Z + " để trao đổi rõ hơn ạ. Đồ án robot, AI (ESP32, Xiaozhi...) anh/chị cũng gửi mô tả để em xem hỗ trợ được tới đâu.",
       act: ["zalo", "plc", "cokhi"], chips: ["plc", "cokhi", "thuyetminh", "price"] },
-    { id: "course", q: "Có dạy lập trình không?",
-      k: ["day hoc", "khoa hoc", "hoc lap trinh", "day lap trinh", "day kem", "kem hoc", "lop hoc", "co lop", "hoc plc", "day plc", "dao tao", "muon hoc lap trinh", "hoc lap trinh plc", "hoc solidworks", "day solidworks", "hoc ve 3d"],
-      ex: ["có dạy lập trình robot không", "có lớp dạy lập trình robot không", "có khóa học không", "mình muốn học PLC", "anh có dạy kèm không", "có đào tạo lập trình không"],
-      a: owner("Dạ, việc dạy hoặc kèm học lập trình (robot, AI, PLC, SolidWorks) em xác nhận theo từng nhu cầu. Kiến thức miễn phí anh/chị xem thêm ở trang Kiến thức và kênh YouTube Jr. Automation."),
-      act: ["zalo", "learn", "yt"], chips: ["plc", "ai"] },
+    /* ---------- Khóa học PLC S7-1200 online ---------- */
+    { id: "course", q: "Khóa học PLC online", topic: "course", w: 1.4,
+      k: ["khoa hoc", "khoa plc", "khoa online", "hoc online", "hoc plc", "day plc", "lop hoc plc", "dao tao", "hoc lap trinh plc", "muon hoc plc", "hoc tia portal", "video hoc", "hoc phi", "ban khoa hoc", "co khoa hoc", "gia khoa hoc", "khoa hoc bao nhieu", "khoa hoc gia", "tu hoc plc", "hoc s7 1200", "khoa s7 1200"],
+      ex: ["bên anh chị có bán khoá học ko", "có khóa học không", "mình muốn học PLC", "khóa học PLC giá bao nhiêu", "có lớp học PLC không", "có đào tạo PLC không", "học PLC online ở đâu", "có video dạy PLC không", "học phí bao nhiêu", "có bán khóa học s7-1200 không"],
+      a: "Dạ có ạ. Bên em đang có <b>khóa học PLC Siemens S7-1200 online</b>, học qua video quay màn hình từng bước trên TIA Portal V17, mỗi bài có file project chạy thử bằng PLCSIM, không cần PLC thật:<ul><li><b>Cơ bản</b>, đang mở bán: <b>49.999đ</b> (giá gốc 199.999đ), 32 bài, 9 chương, cho người mới bắt đầu.</li><li><b>Nâng cao</b>, chờ khai giảng: <b>99.999đ</b> (giá gốc 399.999đ), SCL, khung chương trình chuẩn và 6 dự án thực tế. Khóa đang hoàn thiện video nên chưa nhận thanh toán.</li></ul>Mua xong, hệ thống tự mở quyền xem trên Google Drive cho đúng Gmail của anh/chị, thường chỉ vài phút ạ.",
+      act: ["courseBuy", "courseRoad", "zalo"], chips: ["courseBasic", "courseAdv", "coursePay"] },
+    { id: "courseBasic", q: "Khóa Cơ bản học gì?", topic: "course", w: 1.6,
+      k: ["khoa co ban", "plc co ban", "ban co ban", "goi co ban", "co ban hoc gi", "co ban gom", "co ban co gi", "nguoi moi bat dau", "moi bat dau hoc", "chua biet gi ve plc", "chua hoc plc bao gio", "32 bai", "49 999", "49k", "hoc xong lam duoc gi", "hoc xong", "hoc plc co kho", "plc co kho khong", "hoc co kho khong", "co kho hoc khong"],
+      ex: ["khóa cơ bản học những gì", "khóa cơ bản có bao nhiêu bài", "người mới bắt đầu học khóa nào", "chưa biết gì về PLC học được không", "khóa 49k gồm gì", "lộ trình khóa cơ bản"],
+      a: "Dạ, <b>khóa PLC S7-1200 Cơ bản</b> giá <b>49.999đ</b> (giá gốc 199.999đ), đang mở bán. Khóa có 32 bài, 9 chương, mỗi bài 8 đến 15 phút:<ul><li>Nhập môn, làm quen TIA Portal, cấu hình phần cứng, đấu nối I/O, bảng tag.</li><li>Lệnh bit, timer, counter, xử lý số, analog.</li><li>FC, FB, DB, UDT và HMI KTP700 cơ bản.</li><li>Chẩn đoán lỗi, bài tổng hợp đèn giao thông ngã tư và băng tải phân loại.</li></ul>Mỗi bài có file project và bài tập về nhà. Học xong, anh/chị tự viết được chương trình cho băng tải, đèn giao thông, máy phân loại và đọc được chương trình máy thật ở nhà máy. Chưa học PLC bao giờ thì bắt đầu từ khóa này ạ.",
+      act: ["courseBuy", "courseRoad", "zalo"], chips: ["coursePay", "courseReq", "courseAdv"] },
+    { id: "courseAdv", q: "Khóa Nâng cao khi nào mở?", topic: "course", w: 1.6,
+      k: ["khoa nang cao", "plc nang cao", "ban nang cao", "goi nang cao", "nang cao", "khai giang", "cho khai giang", "khi nao khai giang", "bao gio khai giang", "khi nao mo ban", "bao gio mo ban", "khi nao co khoa", "6 du an", "99 999", "99k"],
+      ex: ["khóa nâng cao khi nào khai giảng", "khóa nâng cao học gì", "bao giờ mở bán khóa nâng cao", "mua khóa nâng cao được chưa", "khóa nâng cao giá bao nhiêu", "khóa nâng cao có dự án thực tế không"],
+      a: "Dạ, <b>khóa PLC S7-1200 Nâng cao</b> đang <b>chờ khai giảng</b>: khóa đang hoàn thiện video nên chưa nhận thanh toán. Giá khi mở bán là <b>99.999đ</b> (giá gốc 399.999đ), khoảng 26 video, 3 phần:<ul><li>Kỹ năng nâng cao: SCL, state machine, khung chương trình Auto, Manual, Home, Reset, E-stop, FB chuẩn cho xi lanh và động cơ, quản lý alarm, recipe, PID.</li><li>6 dự án thực tế: băng tải phân loại, trộn chiết rót đóng nắp chai, trạm bơm, thang máy 4 tầng, pick &amp; place, dây chuyền mini.</li><li>Kỹ năng đi làm: debug máy lỗi, đặt tên tag, tài liệu bàn giao, đọc bản vẽ tủ điện.</li></ul>Anh/chị nhắn " + Z + " để được báo ngay khi mở bán ạ.",
+      act: ["zalo", "courseRoad"], chips: ["courseBasic", "course"] },
+    { id: "coursePay", q: "Mua khóa học thế nào?", topic: "course", w: 1.5,
+      k: ["mua khoa", "mua khoa hoc", "dang ky khoa", "dang ky hoc", "cach mua khoa", "mua the nao", "mua nhu the nao", "payos", "quet ma qr", "nhan khoa hoc", "nhan duoc khoa", "thanh toan khoa", "thanh toan khoa hoc", "chua nhan duoc khoa", "chua thay mail", "chua nhan mail", "chua co mail", "chua thay email", "chua nhan email", "tien ve roi", "chua nhan duoc mail", "tao tai khoan", "can tai khoan", "mo khoa", "bao lau mo khoa", "vao hoc", "vao hoc the nao", "xem video o dau", "hoc tren drive", "google drive", "gmail"],
+      ex: ["mua khóa học thế nào", "đăng ký khóa học ra sao", "thanh toán khóa học bằng gì", "chuyển khoản xong bao lâu nhận khóa", "thanh toán rồi chưa nhận được khóa học", "có cần tạo tài khoản không", "học ở đâu, xem video ở đâu", "sao phải nhập gmail"],
+      a: "Dạ, mua khóa học không cần tạo tài khoản:<ul><li><b>Bước 1:</b> vào trang khóa học, chọn khóa, nhập họ tên, Gmail và số điện thoại.</li><li><b>Bước 2:</b> bấm thanh toán, trang payOS hiện mã QR đúng số tiền, quét bằng app ngân hàng nào cũng được. Mã có hiệu lực 15 phút.</li><li><b>Bước 3:</b> tiền về là hệ thống tự mở quyền xem thư mục khóa học trên Google Drive cho đúng Gmail đó và gửi mail hướng dẫn, thường chỉ vài phút.</li></ul>Sau 30 phút chưa thấy mail, anh/chị xem mục Spam hoặc Quảng cáo trong Gmail, rồi nhắn " + Z + " kèm mã đơn để em kiểm tra ạ.",
+      act: ["courseBuy", "zalo"], chips: ["courseIssue", "courseReq"] },
+    { id: "courseIssue", q: "Chuyển sai tiền, sai Gmail?", topic: "course", w: 1.7,
+      k: ["chuyen thieu", "chuyen thua", "chuyen trung", "chuyen nham", "chuyen sai", "thanh toan 2 lan", "thanh toan hai lan", "tra 2 lan", "tra hai lan", "sai gmail", "nhap sai gmail", "nham gmail", "sai email", "nhap sai email", "go so tai khoan", "tu go so tai khoan", "hoan tien khoa hoc", "chuyen khoan sai"],
+      ex: ["em chuyển thiếu tiền thì sao", "lỡ chuyển thừa tiền", "em thanh toán 2 lần", "nhập sai gmail rồi phải làm sao", "em tự gõ số tài khoản chuyển khoản", "hoàn tiền khóa học thế nào"],
+      a: "Dạ, anh/chị nên quét đúng mã QR trên trang thanh toán, mã có sẵn số tiền và nội dung nên không bị sai. Nếu lỡ sai:<ul><li><b>Chuyển thiếu:</b> khóa học chưa mở, bên em liên hệ để anh/chị chuyển bù hoặc hoàn lại tiền trong 24 giờ.</li><li><b>Chuyển thừa hoặc thanh toán 2 lần:</b> khóa học vẫn mở, phần thừa được hoàn lại trong 24 giờ.</li><li><b>Tự gõ số tài khoản thay vì quét mã:</b> hệ thống không nhận ra đơn, anh/chị nhắn Zalo kèm ảnh giao dịch để em kiểm tra và mở khóa.</li><li><b>Nhập sai Gmail:</b> nhắn Zalo kèm mã đơn và Gmail đúng để mở quyền lại.</li></ul>Mọi khoản hoàn tiền xử lý qua " + Z + " trong vòng 24 giờ ạ.",
+      act: ["zalo"], chips: ["coursePay", "course"] },
+    { id: "courseReq", q: "Cần cài gì để học?", topic: "course", w: 1.5,
+      k: ["can cai gi", "cai phan mem gi", "can phan mem gi", "cai gi de hoc", "hoc tren dien thoai", "xem tren dien thoai", "dien thoai hoc duoc", "tia portal v17", "v17", "v16", "v15", "ban tia nao", "phien ban tia", "tia ban may", "macbook", "may mac", "cau hinh may", "khong co plc that hoc", "hoc khong can plc", "co can mua plc"],
+      ex: ["học khóa này cần cài phần mềm gì", "không có PLC thật học được không", "học trên điện thoại được không", "máy em cài TIA V16 mở được không", "có cần mua PLC không", "dùng macbook học được không"],
+      a: "Dạ, anh/chị cần máy tính Windows cài <b>TIA Portal V17</b> (hoặc bản mới hơn) và <b>PLCSIM</b>. File project quay trên V17 nên bản thấp hơn V17 sẽ không mở được.<br><br>Không có PLC thật vẫn học được: mọi bài đều chạy thử bằng PLCSIM trên máy tính, phần cần thiết bị thật như đấu nối thì có sơ đồ giải thích. Video xem được trên điện thoại qua app Google Drive, còn phần thực hành thì cần máy tính ạ.",
+      act: ["courseRoad", "courseBuy"], chips: ["courseBasic", "coursePay"] },
+    { id: "courseOther", q: "Chứng chỉ, thời hạn xem?", topic: "course", w: 1.6,
+      k: ["chung chi", "chung nhan", "cap bang", "xem duoc bao lau", "xem bao lau", "thoi han xem", "het han", "xem tron doi", "vinh vien", "hoi bai", "ho tro hoc", "nhom zalo", "nhom hoc", "ho tro sau khoa"],
+      ex: ["khóa học có cấp chứng chỉ không", "khóa học xem được bao lâu", "mua rồi xem trọn đời không", "học có được hỏi bài không"],
+      a: owner("Dạ, phần này (chứng chỉ, thời hạn xem, hỗ trợ hỏi bài) trang khóa học chưa ghi rõ."),
+      act: ["zalo", "courseSite"], chips: ["course", "coursePay"] },
+    { id: "tutor", q: "Có dạy kèm không?", topic: "course", w: 1.3,
+      k: ["day kem", "kem hoc", "kem rieng", "day rieng", "1 kem 1", "mot kem mot", "hoc solidworks", "day solidworks", "hoc ve 3d", "day lap trinh robot", "hoc lap trinh robot", "day robot", "hoc ai", "day ai", "day hoc", "hoc lap trinh", "day lap trinh", "co day khong"],
+      ex: ["có dạy kèm không", "anh có dạy kèm 1 kèm 1 không", "có dạy lập trình robot không", "có lớp dạy lập trình robot không", "có dạy SolidWorks không", "có dạy lập trình không"],
+      a: owner("Dạ, hiện bên em có khóa học PLC S7-1200 online (khóa Cơ bản đang mở bán, khóa Nâng cao chờ khai giảng). Dạy kèm riêng về PLC, SolidWorks, lập trình robot hay AI em xác nhận theo từng nhu cầu."),
+      act: ["zalo", "courseSite"], chips: ["course", "courseBasic"] },
 
     /* ---------- Lập trình PLC & HMI cho đồ án ---------- */
     { id: "plc", q: "PLC & HMI cho đồ án", topic: "plc", w: 1.2,
@@ -540,7 +576,7 @@
 
   var BY_ID = {};
   KB.forEach(function (it) { BY_ID[it.id] = it; });
-  var MAIN_CHIPS = ["plc", "cokhi", "buy", "repair", "ai", "price", "contact"];
+  var MAIN_CHIPS = ["plc", "cokhi", "course", "buy", "repair", "ai", "price", "contact"];
 
   /* ================= XỬ LÝ TIẾNG VIỆT ================= */
   /* Viết tắt, từ đồng nghĩa, lỗi gõ hay gặp → chuẩn hoá */
@@ -714,8 +750,15 @@
     if (hit.plc && hit.mohinh && !/(^| )(mo hinh that|gia cong|in 3d|cnc|cat laser|lap rap)( |$)/.test(n)) lift("plc");
     /* "bảo hành mấy ngày", "bảo hành bao lâu" → bảo hành, không phải thời gian làm */
     if (hit.warranty && hit.time) lift("warranty");
-    if (hit.course && !hit.price) lift("course");
-    if (hit.discount && !hit.payment && !stuSig && !stuTop) lift("discount");
+    /* Khóa học PLC online: có ngữ cảnh khóa học thì trả lời khóa học, kể cả khi hỏi giá, mua, thanh toán */
+    var courseCtx = /(^| )(khoa hoc|khoa co ban|khoa nang cao|khoa plc|khoa online|mua khoa|hoc phi|khai giang|payos|ma don|mo khoa|hoc online|vao hoc)( |$)/.test(n) ||
+      (/(^| )khoa( |$)/.test(n) && /(^| )(hoc|mua|gia|tien|bao nhieu|plc|co ban|nang cao)( |$)/.test(n));
+    if (courseCtx || hit.course || hit.courseBasic || hit.courseAdv) {
+      var cid = hit.courseOther ? "courseOther" : hit.courseIssue ? "courseIssue" : hit.courseAdv ? "courseAdv" : hit.courseBasic ? "courseBasic" :
+        hit.courseReq ? "courseReq" : hit.coursePay ? "coursePay" : (hit.tutor && !hit.course && !courseCtx) ? "tutor" : "course";
+      if (courseCtx || hit[cid] || hit.course) lift(cid);
+    } else if ((hit.courseIssue || hit.courseReq) && /(^| )(hoc|khoa)( |$)/.test(n)) lift(hit.courseIssue ? "courseIssue" : "courseReq");
+    if (hit.discount && !hit.payment && !stuSig && !stuTop && !courseCtx) lift("discount");
     /* Hỏi phí của Xiaozhi → chủ đề riêng */
     if (hit.xiaozhi && (hit.aicost || hit.price)) { var xf = ranked.filter(function (r) { return r.id === "xiaozhifree"; })[0]; ranked.splice(ranked.indexOf(xf), 1); xf.s = Math.max(xf.s, CFG.high); ranked.unshift(xf); }
     /* "Xin chào, cho hỏi giá..." → trả lời phần câu hỏi */
@@ -723,7 +766,7 @@
     /* Hỏi giá kèm tên dịch vụ ("sửa vector giá bao nhiêu") → ưu tiên trả lời giá */
     var pricey = /(^| )(gia|tien|chi phi|bao gia)( |$)/.test(n);
     var generic = { services: 1, about: 1, greet: 1, compliment: 1 };
-    if (hit.price && ranked[0] && ranked[0].id !== "price" && ranked[0].id !== "stock" &&
+    if (hit.price && ranked[0] && ranked[0].id !== "price" && ranked[0].id !== "stock" && BY_ID[ranked[0].id].topic !== "course" &&
         (BY_ID[ranked[0].id].topic || (pricey && generic[ranked[0].id]))) {
       var p = ranked.filter(function (r) { return r.id === "price"; })[0];
       if (p && p.s >= CFG.mid) { ranked.splice(ranked.indexOf(p), 1); ranked.unshift(p); }
@@ -773,7 +816,7 @@
   var script = document.currentScript;
   var BASE = script ? script.src.replace(/assets\/js\/chatbot\.js.*$/, "") : "";
   /* Đổi BOT_VERSION mỗi lần sửa câu trả lời → khung chat tự xoá tin nhắn cũ của bản trước */
-  var BOT_VERSION = "20261211a";
+  var BOT_VERSION = "20261215a";
   var STORE_KEY = "jrbot." + BOT_VERSION;
   try { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf("jrbot.") === 0 && k !== STORE_KEY) sessionStorage.removeItem(k); }); } catch (e) {}
 
@@ -804,7 +847,10 @@
     cokhi: { t: "Xem cơ khí & chế tạo máy", h: "co-khi-do-an.html", in: 1 },
     cokhiWork: { t: "Xem đồ án đã làm (video)", h: "co-khi-do-an.html#da-lam", in: 1 },
     plcWork: { t: "Xem đồ án PLC đã làm (video)", h: "plc-hmi-do-an.html#da-lam", in: 1 },
-    cokhiForm: { t: "Gửi đề bài đồ án cơ khí", h: "co-khi-do-an.html#gui-yeu-cau", in: 1 }
+    cokhiForm: { t: "Gửi đề bài đồ án cơ khí", h: "co-khi-do-an.html#gui-yeu-cau", in: 1 },
+    courseSite: { t: "Xem trang Khóa học", h: "khoa-hoc.html", in: 1 },
+    courseBuy: { t: "Mua khóa Cơ bản 49.999đ", h: "khoa-hoc-plc-s7-1200.html?khoa=co-ban#mua", in: 1, main: 1 },
+    courseRoad: { t: "Xem lộ trình bài học", h: "khoa-hoc-plc-s7-1200.html#lo-trinh", in: 1 }
   };
 
   var state = { log: [], last: "", greeted: false, teased: false };
@@ -830,7 +876,7 @@
   var root = el("div", "jrbot");
   root.innerHTML =
     '<div class="jrbot__teaser" hidden>' +
-      '<button type="button" class="jrbot__teaser-text">Dạ em chào anh/chị! Anh/chị cần làm đồ án PLC, HMI, thiết kế cơ khí hay tư vấn robot Vector, phần mềm AI ạ?</button>' +
+      '<button type="button" class="jrbot__teaser-text">Dạ em chào anh/chị! Anh/chị cần làm đồ án PLC, HMI, thiết kế cơ khí, học khóa PLC online hay tư vấn robot Vector ạ?</button>' +
       '<button type="button" class="jrbot__teaser-x" aria-label="Ẩn lời chào">' + ICON_X + '</button>' +
     '</div>' +
     '<button type="button" class="jrbot__launcher" aria-expanded="false" aria-controls="jrbot-panel">' + FACE +
@@ -979,7 +1025,7 @@
     state.greeted = true;
     botSay({
       who: "bot",
-      html: "Dạ em chào anh/chị! Em là trợ lý tự động của <b>Jr. Automation</b>.<br><br>Bên em nhận lập trình PLC Siemens, thiết kế HMI/SCADA và thiết kế cơ khí cho đồ án và dự án tự động hóa, theo từng hạng mục hoặc trọn gói. Ngoài ra có nhóm dịch vụ riêng cho robot Vector và AI. Anh/chị cần em hỗ trợ việc gì ạ? Anh/chị chọn gợi ý bên dưới hoặc gõ câu hỏi nhé.",
+      html: "Dạ em chào anh/chị! Em là trợ lý tự động của <b>Jr. Automation</b>.<br><br>Bên em nhận lập trình PLC Siemens, thiết kế HMI/SCADA và thiết kế cơ khí cho đồ án và dự án tự động hóa, theo từng hạng mục hoặc trọn gói, và có <b>khóa học PLC S7-1200 online</b>. Ngoài ra có nhóm dịch vụ riêng cho robot Vector và AI. Anh/chị cần em hỗ trợ việc gì ạ? Anh/chị chọn gợi ý bên dưới hoặc gõ câu hỏi nhé.",
       id: "hello"
     }, MAIN_CHIPS);
   }
