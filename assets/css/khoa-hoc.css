@@ -51,3 +51,56 @@
 }
 .choices--stack{flex-direction:column}
 .choices--stack .choice span{width:100%;gap:12px}
+
+/* Trang khóa PLC: phần giới thiệu lập trình PLC */
+.crumb{font:600 .9rem/1.4 var(--body);color:var(--ice);margin-bottom:10px}
+.crumb a{color:var(--amber);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.plc-intro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(28px,4vw,48px)}
+.plc-intro:first-of-type{margin-top:0}
+.plc-intro--rev .plc-intro__text{order:2}
+.plc-intro__text h3{font:800 clamp(1.45rem,2.2vw,1.8rem)/1.18 var(--head);font-stretch:80%;color:var(--blue);margin-bottom:10px}
+.plc-intro__text p{color:var(--ink-2);margin-bottom:14px}
+.plc-intro__text b{color:var(--ink)}
+.plc-steps{margin:0;padding-left:1.3em;display:grid;gap:8px;color:var(--ink-2)}
+.plc-card{margin:0;background:var(--blue-deep);border:2px solid var(--bp-line);border-radius:var(--r);padding:18px}
+.plc-svg{display:block;width:100%;height:auto}
+.plc-svg .b{fill:#102F5C;stroke:var(--bp-line);stroke-width:2.5}
+.plc-svg .b--hot{stroke:var(--amber)}
+.plc-svg .t{font:700 14px var(--body);fill:#fff}
+.plc-svg .t--big{font:800 26px var(--head)}
+.plc-svg .s{font:600 12.5px var(--body);fill:#CFE0F7}
+.plc-svg .m{font:600 11.5px var(--mono);fill:#8FB2E3}
+.plc-svg .w{stroke:var(--bp-line);stroke-width:3;fill:none;stroke-dasharray:8 8;animation:flowdash 1.1s linear infinite}
+.plc-svg .arr{stroke:var(--amber);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.plc-svg--lad .rail{stroke:#fff;stroke-width:4}
+.plc-svg--lad .ln{stroke:#CFE0F7;stroke-width:2.5;fill:none}
+.plc-svg--lad .ct{stroke:var(--amber);stroke-width:4}
+.plc-svg--lad .coil{stroke:var(--amber);stroke-width:3.5;fill:none}
+.plc-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(32px,4vw,52px)}
+.plc-tools>div{padding:20px 22px;background:var(--panel);border:2px solid var(--ink);border-radius:var(--r)}
+.plc-tools__k{display:block;font:800 1.15rem/1.25 var(--head);font-stretch:84%;color:var(--blue);margin-bottom:6px}
+.plc-tools p{color:var(--ink-2);font-size:.96rem}
+@media (prefers-reduced-motion:reduce){.plc-svg .w{animation:none}}
+@media (max-width:900px){
+  .plc-intro,.plc-tools{grid-template-columns:1fr}
+  .plc-intro--rev .plc-intro__text{order:0}
+}
+
+/* Trang danh mục khóa học */
+.cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.cat{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,2.6vw,30px);background:var(--panel);border:2px solid var(--ink);border-radius:var(--r);text-decoration:none;color:inherit}
+a.cat:hover{border-color:var(--blue-mid);box-shadow:0 6px 0 var(--blue-mid)}
+.cat--open{background:var(--blue);border-color:var(--blue-deep);color:#fff}
+a.cat--open:hover{border-color:var(--amber);box-shadow:0 6px 0 var(--amber)}
+.cat__tag{display:inline-block;width:fit-content;padding:4px 10px;border-radius:4px;font:700 .78rem/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;background:var(--rule);color:var(--ink)}
+.cat--open .cat__tag{background:var(--amber);color:var(--ink)}
+.cat h3{font:800 clamp(1.5rem,2.2vw,1.85rem)/1.15 var(--head);font-stretch:80%}
+.cat p{color:var(--ink-2)}
+.cat--open p{color:var(--ice)}
+.cat--open .ticks li::before{background:var(--amber)}
+.cat__foot{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:6px}
+.cat__price{font:800 1.7rem/1 var(--head);font-stretch:80%;color:var(--amber)}
+.cat__go{font:700 .98rem/1.2 var(--body)}
+.cat--soon{opacity:.8}
+@media (max-width:900px){.cat-grid{grid-template-columns:1fr}}

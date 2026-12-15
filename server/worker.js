@@ -17,7 +17,7 @@
 // Giá chốt ở máy chủ, khách không sửa được từ trình duyệt
 const COURSES = {
   "co-ban":   { name: "Khóa PLC S7-1200 Cơ bản",  amount: 49999,  desc: "KHCOBAN" },
-  "nang-cao": { name: "Khóa PLC S7-1200 Nâng cao", amount: 199999, desc: "KHNANGCAO" },
+  "nang-cao": { name: "Khóa PLC S7-1200 Nâng cao", amount: 99999,  desc: "KHNANGCAO" },
 };
 const PAYOS_API = "https://api-merchant.payos.vn";
 const LINK_MINUTES = 15;            // mã QR hết hạn sau 15 phút
