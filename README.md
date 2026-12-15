@@ -16,10 +16,15 @@ plc-hmi-do-an.html    Lập trình PLC & HMI cho đồ án sinh viên: phần nh
 co-khi-do-an.html     Thiết kế cơ khí & chế tạo máy cho đồ án: Chi tiết máy, CN chế tạo máy, SolidWorks, mô hình thật, báo cáo Word, bảo hành 1 tháng
 kien-thuc.html        Kiến thức (robot Vector và AI; PLC và HMI) và kênh YouTube
 lien-he.html          liên hệ và form chung (chọn sẵn dịch vụ bằng ?dv=vector|server|ai|plc|cokhi|khac)
+khoa-hoc.html         Khóa học PLC S7-1200 online: hai khóa, lộ trình bài học, form mua thanh toán QR payOS
+khoa-hoc-ket-qua.html trang kết quả sau khi thanh toán (tự kiểm tra đơn, báo đã mở khóa học)
 cam-on.html           trang hiện sau khi gửi form
 404.html              trang báo lỗi
 assets/css/style.css  giao diện
 assets/js/main.js     menu điện thoại, chọn sẵn gói trong form
+assets/js/khoa-hoc.js form mua khóa học và trang kết quả (điền API_BASE = địa chỉ Cloudflare Worker)
+assets/css/khoa-hoc.css giao diện riêng cho trang khóa học
+server/               backend bán khóa học: worker.js (Cloudflare Worker), apps-script.gs (Google Apps Script), HUONG-DAN-CAI-DAT.md
 assets/fonts/         font Archivo, Be Vietnam Pro (tự host)
 assets/img/           logo, favicon, ảnh xem trước khi chia sẻ link
 assets/img/vector/    ảnh robot Vector và áp phích Vector AI
