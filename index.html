@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JR Automation | Lập trình PLC, thiết kế HMI và cơ khí tại TP.HCM</title>
-<meta name="description" content="JR Automation tại TP.HCM hỗ trợ lập trình PLC Siemens, thiết kế HMI/SCADA và cơ khí cho đồ án tự động hóa. Liên hệ Tuan Cong Jr để tư vấn và báo giá.">
+<title>JR Automation | Học PLC, HMI, servo, biến tần và cảm biến</title>
+<meta name="description" content="Thực hành PLC Siemens, Mitsubishi, Omron và Rockwell cùng Tuan Cong Jr. Mô phỏng 4–20 mA, kiểm tra HMI, chẩn đoán lỗi băng tải và chuẩn bị bảo vệ đồ án.">
 <meta name="author" content="Tuan Cong Jr">
 <meta name="theme-color" content="#0B2A55">
 <link rel="canonical" href="https://jrautomationvn.github.io/">
@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="JR Automation">
-<meta property="og:title" content="JR Automation | Lập trình PLC, thiết kế HMI và cơ khí tại TP.HCM">
-<meta property="og:description" content="JR Automation tại TP.HCM hỗ trợ lập trình PLC Siemens, thiết kế HMI/SCADA và cơ khí cho đồ án tự động hóa. Liên hệ Tuan Cong Jr để tư vấn và báo giá.">
+<meta property="og:title" content="JR Automation | Học PLC, HMI, servo, biến tần và cảm biến">
+<meta property="og:description" content="Thực hành PLC Siemens, Mitsubishi, Omron và Rockwell cùng Tuan Cong Jr. Mô phỏng 4–20 mA, kiểm tra HMI, chẩn đoán lỗi băng tải và chuẩn bị bảo vệ đồ án.">
 <meta property="og:url" content="https://jrautomationvn.github.io/">
 <meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
 <meta property="og:image:width" content="1200">
@@ -68,6 +68,8 @@
   "inLanguage": "vi"
 }
 </script>
+<link rel="stylesheet" href="hoc.css?v=1">
+<script defer src="hoc.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
@@ -83,62 +85,34 @@
     </button>
     <nav class="nav" id="menu" aria-label="Menu chính">
       <ul class="nav__list">
-        <li><a href="./" aria-current="page">Trang chủ</a></li>
-        <li><a href="plc-hmi-do-an.html">PLC &amp; HMI</a></li>
-        <li><a href="co-khi-do-an.html">Cơ khí</a></li>
-        <li><a href="khoa-hoc.html">Khóa học</a></li>
-        <li><a href="vector-store.html">Robot Vector &amp; AI</a></li>
-        <li><a href="kien-thuc.html">Kiến thức</a></li>
-        <li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li>
-      </ul>
+<li><a href="#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
     </nav>
   </div>
 </header>
 
 <main id="noi-dung">
 
-<!-- ================= HERO ================= -->
-<section class="hero on-dark" id="top" aria-labelledby="h1">
-  <div class="wrap hero__grid">
-    <div class="hero__text">
-      <h1 id="h1" class="h1--long">JR Automation – Lập trình PLC, thiết kế <span class="nw">HMI/SCADA</span> và <span class="nw">cơ khí</span></h1>
-      <p class="hero__lead">JR Automation VN hỗ trợ đồ án và dự án tự động hóa tại TP.HCM. Bạn có thể chọn từng hạng mục hoặc triển khai trọn gói, từ mô phỏng PLC Siemens trên TIA Portal đến chạy thử mô hình thực tế.</p>
-      <div class="hero__cta">
-        <a class="btn btn--amber" href="https://zalo.me/0336341050" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Nhắn Zalo 0336 341 050</a>
-        <a class="btn btn--ghost" href="#dich-vu">Chọn dịch vụ</a>
-      </div>
-      <p class="hero__who"><strong>Tuan Cong Jr</strong>PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh.</p>
-    </div>
-
-    <div class="stage stage--photo">
-      <div class="photo-frame">
-        <img src="assets/img/hero-scada.jpg" width="1100" height="894" alt="Màn hình SCADA hệ thống trộn sữa, chiết rót, đóng nắp chai chạy mô phỏng trên WinCC Runtime, đang chuyển sữa sang bồn trung gian">
-        <ul class="photo-tags" aria-label="Công cụ trong đồ án này">
-          <li>PLC S7-1200</li><li>TIA Portal</li><li>SCADA WinCC</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="pledge" aria-label="Cam kết của Jr. Automation">
-  <div class="wrap">
-    <ul class="pledge__list">
-      <li class="pledge__item"><span class="pledge__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.3 2.3 4.2-4.6"/></svg></span><span><span class="pledge__k">Bảo hành 6 tháng</span><span class="pledge__v">Robot và sửa chữa</span></span></li>
-      <li class="pledge__item"><span class="pledge__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg></span><span><span class="pledge__k">Đổi trả trong 24 giờ</span><span class="pledge__v">Nếu có hư hỏng khi nhận</span></span></li>
-      <li class="pledge__item"><span class="pledge__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><span><span class="pledge__k">Ship toàn quốc</span><span class="pledge__v">Phí báo rõ khi chốt đơn</span></span></li>
-      <li class="pledge__item"><span class="pledge__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span><span class="pledge__k">Phản hồi nhanh <span class="nw">19h–23h</span></span><span class="pledge__v">Nhận tin nhắn cả ngày</span></span></li>
-    </ul>
-    <p class="pledge__more"><a href="chinh-sach.html">Xem chính sách bảo hành, đổi trả</a></p>
-  </div>
-</section>
-
+<div class="jr">
+<section class="banner on-dark" id="top" aria-labelledby="h1"><div class="wrap hero-in"><div><span class="ey">JR Automation · Thực hành cùng Tuan Cong Jr</span><h1 id="h1">Học PLC từ những lỗi trên mô hình thật</h1><p class="lead">Bấm Start mà băng tải vẫn đứng? HMI báo sai mức nước? Chọn tình huống bạn gặp, thử trên mô phỏng rồi đối chiếu với lời giải.</p><div class="action"><a class="btn btn--amber" href="#thu-vien">Chọn bài thực hành ↓</a><a href="plc-thuc-hanh.html">Học PLC theo hãng →</a></div></div><div class="lab"><span class="ey">Mô phỏng · Bồn nước 5 m</span><div class="meter"><div class="tank" aria-hidden="true"><span id="jr-fill" style="height:50%"></span></div><div><p>Mức nước</p><output id="jr-level" for="jr-ma">50 %</output><strong id="jr-meters">2,5 m</strong> / 5 m</div></div><label for="jr-ma">Kéo để đổi dòng điện <b id="jr-reading">12 mA</b></label><input id="jr-ma" type="range" min="4" max="20" step="0.1" value="12"><div class="bar"><span>4 mA</span><span>20 mA</span></div><a href="cam-bien-hmi.html#cam-bien">Vì sao 12 mA lại là 50%? →</a></div></div></section>
+<section class="library wrap" id="thu-vien" aria-labelledby="jr-heading"><div class="bar"><div><span class="ey">Thư viện kỹ thuật · <span id="jr-count">11 bài</span></span><h2 id="jr-heading">Bạn đang gặp vấn đề gì?</h2></div><input id="jr-query" type="search" placeholder="Tìm lỗi, tên hãng, thiết bị…" aria-label="Tìm bài thực hành"></div><div role="group" aria-label="Lọc theo chủ đề" class="pills"><button type="button" data-filter="" aria-pressed="true">Tất cả</button><button type="button" data-filter="siemens" aria-pressed="false">Siemens</button><button type="button" data-filter="mitsubishi" aria-pressed="false">Mitsubishi</button><button type="button" data-filter="omron" aria-pressed="false">Omron</button><button type="button" data-filter="rockwell" aria-pressed="false">Rockwell</button><button type="button" data-filter="hmi" aria-pressed="false">HMI</button><button type="button" data-filter="servo" aria-pressed="false">Servo</button><button type="button" data-filter="bien-tan" aria-pressed="false">Biến tần</button><button type="button" data-filter="cam-bien" aria-pressed="false">Cảm biến</button><button type="button" data-filter="do-an" aria-pressed="false">Đồ án</button><button type="button" data-filter="plc" aria-pressed="false">PLC</button></div><div class="grid"><a class="card" data-topic="do-an co khi bang tai plc robot loi" href="truyen-dong-do-an.html#bang-tai"><span class="ey">Băng tải · Chẩn đoán</span> <h3>Băng tải chạy không tải, đặt hộp lên lại đứng</h3> <p>Từ video chạy thử hoặc dữ liệu mô phỏng, tách ba trường hợp trước khi quyết định thay động cơ.</p> <span class="gear">Cảm biến quang phát hiện hộp</span></a>
+<a class="card" data-topic="plc do-an ai chatgpt start stop loi lap trinh" href="plc-thuc-hanh.html#kiem-thu"><span class="ey">PLC · Kiểm thử</span> <h3>Code PLC do AI viết có bỏ sót tình huống nào?</h3> <p>Dùng năm ca kiểm thử cho mô hình đèn RUN trước khi tin một đoạn chương trình tự giữ.</p> <span class="gear">Bộ nút nhấn Start/Stop thực hành</span></a>
+<a class="card" data-topic="cam-bien 4 20ma 4-20ma analog muc bon ti le" href="cam-bien-hmi.html#cam-bien"><span class="ey">Cảm biến · Analog</span> <h3>Cảm biến 4–20 mA báo 12 mA thì bồn cao bao nhiêu?</h3> <p>Giả sử cảm biến đo mức tuyến tính từ 0 đến 5 m, tương ứng 4 đến 20 mA. Ở 12 mA, mức chất lỏng là 2,5 m.</p> <span class="gear">Bộ mô phỏng dòng 4–20 mA</span></a>
+<a class="card" data-topic="plc siemens s7 1200 tia portal ton plcsim" href="plc-thuc-hanh.html#siemens"><span class="ey">Siemens · S7-1200</span> <h3>Lọc tín hiệu cảm biến bằng TON trong TIA Portal</h3> <p>Hộp đi qua trong 300 ms nhưng đôi lúc có xung nhiễu 30 ms. Thử đặt thời gian xác nhận 100 ms trên mô phỏng.</p> <span class="gear">Cảm biến quang 24 V DC</span></a>
+<a class="card" data-topic="plc mitsubishi mitsu fx5u gx works3" href="plc-thuc-hanh.html#mitsubishi"><span class="ey">Mitsubishi · FX5U</span> <h3>Một hộp, một lần đếm trong GX Works3</h3> <p>So sánh số đếm khi giữ tín hiệu cảm biến ở mức 1 trong nhiều vòng quét trên PLC Mitsubishi FX5U.</p> <span class="gear">Bộ nút nhấn nhả 22 mm</span></a>
+<a class="card" data-topic="plc omron nx1p2 sysmac studio io map" href="plc-thuc-hanh.html#omron"><span class="ey">Omron · NX1P2</span> <h3>Tín hiệu vào có đổi, vì sao biến Omron vẫn đứng yên?</h3> <p>Kiểm tra ba điểm trên Sysmac Studio trước khi kết luận cảm biến hoặc PLC bị hỏng.</p> <span class="gear">Nhãn đánh số dây và cầu đấu</span></a>
+<a class="card" data-topic="plc rockwell allen bradley studio 5000 compactlogix" href="plc-thuc-hanh.html#rockwell"><span class="ey">Rockwell · CompactLogix</span> <h3>Chọn phạm vi tag trong Studio 5000</h3> <p>Hai băng tải cùng dùng tên BoxCount. Khi nào chúng cần hai bộ đếm riêng, khi nào cần chia sẻ dữ liệu?</p> <span class="gear">Cáp Ethernet RJ45</span></a>
+<a class="card" data-topic="hmi scada wincc siemens cam-bien analog tag" href="cam-bien-hmi.html#hmi"><span class="ey">HMI · WinCC</span> <h3>PLC báo 2,5 m nhưng HMI hiện 2500</h3> <p>Theo dõi cùng một giá trị qua ba khâu để tìm chỗ sai đơn vị hoặc sai kiểu dữ liệu.</p> <span class="gear">Màn hình HMI có cổng Ethernet</span></a>
+<a class="card" data-topic="bien-tan rockwell drive vfd powerflex motor tan so" href="truyen-dong-do-an.html#bien-tan"><span class="ey">Biến tần · PowerFlex</span> <h3>Có lệnh RUN nhưng biến tần vẫn báo 0 Hz</h3> <p>Phân biệt nguồn lệnh chạy với nguồn đặt tốc độ qua một ví dụ PowerFlex 525.</p> <span class="gear">Biến tần cho mô hình động cơ</span></a>
+<a class="card" data-topic="servo truyen-dong robot encoder sai so motion" href="truyen-dong-do-an.html#servo"><span class="ey">Servo · Điều khiển vị trí</span> <h3>Servo chạy đủ lệnh nhưng cơ cấu đi thiếu hành trình</h3> <p>So sánh vị trí đặt, vị trí phản hồi và quãng đường đo độc lập để khoanh vùng sai số.</p> <span class="gear">Khớp nối trục servo</span></a>
+<a class="card" data-topic="do-an bao ve plc robot hoi dong tot nghiep" href="truyen-dong-do-an.html#bao-ve"><span class="ey">Đồ án · Phản biện</span> <h3>Bảo vệ đồ án khi mô hình không chạy</h3> <p>Chuẩn bị một bảng kiểm thử và phương án trình bày phần đã xác minh, kể cả khi mô hình gặp trục trặc.</p> <span class="gear">USB sao lưu dự án</span></a></div><div hidden id="jr-empty"><p>Chưa có bài phù hợp. Thử tìm “cảm biến” hoặc chọn lại chủ đề.</p><button id="jr-reset" type="button">Xóa bộ lọc</button></div></section>
+<section class="strip"><div class="wrap"><h2>Học tiếp theo dự án</h2><div class="pills"><a href="do-an-plc-s7-1200.html">Đồ án S7-1200 →</a><a href="do-an-hmi-scada-wincc.html">WinCC và HMI →</a><a href="de-tai-do-an-tot-nghiep-co-dien-tu.html">10 đề tài tốt nghiệp →</a><a href="khoa-hoc.html">Khóa học PLC →</a><a href="kien-thuc.html">Bài chuyên sâu và video →</a></div></div></section>
+</div>
 
 <!-- ================= CHỌN DỊCH VỤ ================= -->
 <section class="sec" id="dich-vu" aria-labelledby="h-dv">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="h-dv">Dịch vụ tự động hóa và cơ khí</h2>
+      <h2 id="h-dv">Dịch vụ tự động hóa và cơ khí tại TP.HCM</h2>
       <p>Chọn một mục để xem chi tiết và gửi yêu cầu. Việc chưa có trong danh sách, cứ nhắn để mình xem có làm được không.</p>
     </div>
 
@@ -185,6 +159,19 @@
     </div>
   </div>
 </section>
+
+<section class="pledge" aria-label="Cam kết của Jr. Automation">
+  <div class="wrap">
+    <ul class="pledge__list">
+      <li class="pledge__item"><span class="pledge__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.3 2.3 4.2-4.6"/></svg></span><span><span class="pledge__k">Bảo hành 6 tháng</span><span class="pledge__v">Robot và sửa chữa</span></span></li>
+      <li class="pledge__item"><span class="pledge__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg></span><span><span class="pledge__k">Đổi trả trong 24 giờ</span><span class="pledge__v">Nếu có hư hỏng khi nhận</span></span></li>
+      <li class="pledge__item"><span class="pledge__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><span><span class="pledge__k">Ship toàn quốc</span><span class="pledge__v">Phí báo rõ khi chốt đơn</span></span></li>
+      <li class="pledge__item"><span class="pledge__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span><span class="pledge__k">Phản hồi nhanh <span class="nw">19h–23h</span></span><span class="pledge__v">Nhận tin nhắn cả ngày</span></span></li>
+    </ul>
+    <p class="pledge__more"><a href="chinh-sach.html">Xem chính sách bảo hành, đổi trả</a></p>
+  </div>
+</section>
+
 
 <!-- ================= ĐỒ ÁN SINH VIÊN ================= -->
 <section class="sec sec--panel" id="do-an" aria-labelledby="h-da">
@@ -247,7 +234,7 @@
           <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
           <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
         </a>
-        <p class="footer__tag">Lập trình PLC Siemens, HMI/SCADA, thiết kế cơ khí và giải pháp tự động hóa. Nhóm dịch vụ riêng cho robot Vector và AI.</p>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
       </div>
       <div>
         <h2>Dịch vụ</h2>
@@ -281,12 +268,6 @@
     <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
   </div>
 </footer>
-
-<!-- Thanh liên hệ nhanh trên điện thoại -->
-<div class="mbar on-dark">
-  <a class="btn btn--ghost" href="tel:+84336341050">Gọi ngay</a>
-  <a class="btn btn--amber" href="https://zalo.me/0336341050" target="_blank" rel="noopener">Nhắn Zalo</a>
-</div>
 
 <script src="assets/js/main.js?v=20261209c" defer></script>
 <script src="assets/js/chatbot.js?v=20261215a" defer></script>
