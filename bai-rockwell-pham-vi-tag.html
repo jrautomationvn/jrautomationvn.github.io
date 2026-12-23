@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chọn phạm vi tag trong Studio 5000 | JR Automation</title>
+<meta name="description" content="Hai băng tải cùng dùng tên BoxCount. Khi nào chúng cần hai bộ đếm riêng, khi nào cần chia sẻ dữ liệu?">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-rockwell-pham-vi-tag.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="Chọn phạm vi tag trong Studio 5000 | JR Automation">
+<meta property="og:description" content="Hai băng tải cùng dùng tên BoxCount. Khi nào chúng cần hai bộ đếm riêng, khi nào cần chia sẻ dữ liệu?">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-rockwell-pham-vi-tag.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="plc-thuc-hanh.html#rockwell">Rockwell CompactLogix</a></p><h1>Chọn phạm vi tag trong Studio 5000</h1><p class="lead">Hai băng tải cùng dùng tên BoxCount. Khi nào chúng cần hai bộ đếm riêng, khi nào cần chia sẻ dữ liệu?</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">Rockwell CompactLogix, bài 1 trên 3</p><ol><li><a href="bai-rockwell-pham-vi-tag.html" aria-current="page">Chọn phạm vi tag trong Studio 5000</a></li><li><a href="bai-rockwell-timer-ton-tof-rto.html">TON, TOF, RTO trong Studio 5000: đọc đúng .EN, .TT, .DN, .ACC</a></li><li><a href="bai-rockwell-task-program-routine.html">Task, Program, Routine trong Studio 5000: sắp xếp một dự án cho gọn</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>Phạm vi tag là gì?</h2>
+<p>Trong Studio 5000, dữ liệu được lưu trong các tag có tên thay vì địa chỉ số. Mỗi tag nằm trong một phạm vi, và phạm vi quyết định ai nhìn thấy nó.</p>
+<ul><li><b>Phạm vi Controller:</b> mọi chương trình trong bộ điều khiển đều đọc và ghi được.</li><li><b>Phạm vi Program:</b> chỉ các routine trong đúng chương trình đó dùng trực tiếp được.</li></ul>
+<p>Hãy hình dung Controller là bảng thông báo ngoài sảnh, còn Program là sổ tay riêng của từng phòng. Hai phòng cùng có trang ghi "BoxCount" cũng không sao, vì đó là hai cuốn sổ khác nhau.</p>
+<h2>Vì sao chuyện này quan trọng với dây chuyền?</h2>
+<p>Nhà máy thường có nhiều băng tải giống nhau. Nếu tách mỗi băng thành một chương trình và để biến riêng ở phạm vi Program, bạn chép chương trình LineA thành LineB là chạy được, không phải đổi tên hàng loạt tag. Nếu dồn hết vào Controller, bạn phải tự đặt LineA_BoxCount, LineB_BoxCount và chỉ cần sót một chỗ là hai băng dùng chung bộ đếm.</p>
+<h2>Cách kiểm tra</h2><ol><li>Vẽ hai chương trình giả định LineA và LineB. Mỗi chương trình có tag BoxCount ở phạm vi chương trình (Program). Tên giống nhau ở hai phạm vi không làm chúng dùng chung dữ liệu.</li>
+<li>Nếu nhiều chương trình cần cùng đọc tốc độ đặt của cả dây chuyền, có thể dùng một tag ở phạm vi bộ điều khiển (Controller). Xác định rõ một nơi chịu trách nhiệm ghi giá trị đó.</li>
+<li>Thử trên bảng trạng thái. Ban đầu A = 4 và B = 2. Một hộp đi qua A, giá trị phải là 5 và 2. Nếu HMI hiển thị cả hai bằng 5, kiểm tra đường dẫn tag của từng ô và nơi ghi trong logic.</li></ol>
+<div class="kit" data-sp="lan,sensor" data-cho="giua"><h3>Cáp Ethernet RJ45</h3><p>Bài tập phạm vi tag làm được trên giấy. Nếu cần kết nối trong bộ thực hành, đối chiếu cổng, chiều dài và môi trường lắp trước khi chọn cáp.</p></div>
+<h2>Khi hai phạm vi trùng tên, chương trình dùng tag nào?</h2>
+<p>Nếu có một tag BoxCount ở Controller và một tag BoxCount ở Program, logic trong chương trình đó sẽ dùng tag ở phạm vi Program. Tag ở Controller vẫn tồn tại nhưng không ai cập nhật. Người mở danh sách Controller Tags ra xem sẽ thấy số đứng yên và tưởng máy hỏng.</p>
+<p>Cách phòng tránh đơn giản là không đặt trùng tên giữa hai phạm vi. Tag dùng chung nên có tiền tố, ví dụ <b>Line_SpeedSP</b>.</p>
+<h2>Nên đặt tag ở đâu?</h2><div class="tbw"><table><thead><tr><th scope="col">Dữ liệu</th><th scope="col">Phạm vi nên dùng</th><th scope="col">Lý do</th></tr></thead><tbody><tr><td>Bộ đếm, bộ định thời, bước máy của một băng</td><td>Program</td><td>Chỉ băng đó dùng, dễ nhân bản</td></tr><tr><td>Tốc độ đặt chung cả dây chuyền</td><td>Controller</td><td>Nhiều chương trình cùng đọc</td></tr><tr><td>Dữ liệu của mô-đun I/O</td><td>Controller</td><td>Studio 5000 tự tạo ở phạm vi này</td></tr><tr><td>Tag trao đổi giữa hai bộ điều khiển</td><td>Controller</td><td>Produced/Consumed tag yêu cầu phạm vi này</td></tr><tr><td>Biến tạm trong tính toán</td><td>Program</td><td>Tránh lẫn với dữ liệu chung</td></tr></tbody></table></div><h2>HMI đọc tag trong chương trình bằng đường dẫn nào?</h2>
+<p>Phần mềm bên ngoài vẫn đọc được tag phạm vi Program nếu dùng đúng đường dẫn, dạng <b>Program:LineA.BoxCount</b>. Lỗi hay gặp là chép màn hình của băng A sang băng B mà quên đổi đường dẫn. Khi đó hai ô hiển thị luôn bằng nhau, dù bộ đếm trong PLC vẫn đúng.</p>
+<p>Cách phân biệt rất nhanh: mở Studio 5000 xem hai giá trị thật. PLC đúng mà HMI sai thì sửa đường dẫn. PLC cũng sai thì mới dò logic.</p>
+<h2>Một nơi ghi, nhiều nơi đọc</h2>
+<p>Tag ở phạm vi Controller tiện vì ai cũng ghi được, và cũng nguy hiểm vì lý do đó. Với mỗi tag chung, hãy ghi vào phần mô tả: chương trình nào được ghi, đơn vị là gì, khoảng giá trị cho phép. Dùng Cross Reference kiểm tra lại xem có nơi nào khác đang ghi không.</p>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Có nên đặt mọi tag ở phạm vi Controller cho dễ tìm?</summary><p>Nên giới hạn theo nơi sử dụng. Dữ liệu dùng chung có thể đặt ở Controller, còn các trạng thái trung gian riêng của mỗi chương trình nên tách biệt để dễ kiểm thử.</p></details><details><summary>Đang chạy có đổi phạm vi của tag được không?</summary><p>Đừng xem đó là thao tác nhỏ. Đổi phạm vi đồng nghĩa với việc mọi nơi tham chiếu, kể cả HMI, có thể mất liên kết. Hãy làm trên bản sao dự án, rà lại tham chiếu chéo rồi mới lên kế hoạch tải xuống lúc máy dừng.</p></details><details><summary>Không có CompactLogix thì học bài này thế nào?</summary><p>Vẽ bảng trạng thái ra giấy là đủ để hiểu phạm vi tag. Khái niệm này cũng giống biến toàn cục và biến cục bộ trong lập trình C, hoặc DB chung và biến Static của FB bên Siemens.</p></details><h2>Bài tập tự làm</h2>
+<ol><li>Liệt kê 10 dữ liệu trong đồ án của bạn, chọn phạm vi cho từng cái và ghi lý do.</li><li>Lập bảng ba cột: tag, nơi ghi, nơi đọc. Tag nào có hai nơi ghi thì sửa lại thiết kế.</li><li>Viết đường dẫn HMI đầy đủ cho bộ đếm của LineA và LineB.</li></ol>
+<p><b>Nhớ ba ý:</b> dữ liệu riêng để ở Program, dữ liệu chung để ở Controller, và mỗi tag chung chỉ có một nơi ghi.</p>
+<div class="kit" data-sp="hmi,psu,usb" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+
+<section class="nguon"><h2>Video và nguồn tham khảo</h2><ul><li><a href="https://www.tiktok.com/@jr.automation/video/7721997608171883796" target="_blank" rel="noopener">Video tình huống này trên TikTok</a></li><li><a href="https://literature.rockwellautomation.com/idc/groups/literature/documents/rm/1756-rm094_-en-p.pdf" target="_blank" rel="noopener">Rockwell Automation, tài liệu 1756-RM094</a></li></ul></section></article><nav class="tiep" aria-label="Bài tiếp theo"><h2>Bài tiếp theo về Rockwell CompactLogix</h2><a class="tiep__bai" href="bai-rockwell-timer-ton-tof-rto.html"><b>TON, TOF, RTO trong Studio 5000: đọc đúng .EN, .TT, .DN, .ACC</b><span>Mỗi timer của Rockwell là một tag có năm thành phần. Dùng nhầm .TT với .DN thì động cơ chạy lúc đáng lẽ phải dừng.</span><span class="tiep__nut">Đọc bài 2</span></a><p>Bài còn lại trong chủ đề này: <a href="bai-rockwell-task-program-routine.html">Task, Program, Routine trong Studio 5000: sắp xếp một dự án cho gọn</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

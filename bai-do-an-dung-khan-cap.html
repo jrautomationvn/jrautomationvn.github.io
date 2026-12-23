@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hội đồng hỏi về nút dừng khẩn cấp: trả lời thế nào? | JR Automation</title>
+<meta name="description" content="&quot;Em nhấn nút này thì chuyện gì xảy ra?&quot; là câu gần như chắc chắn gặp khi có mô hình. Bài này gom những ý chính của ISO 13850 để bạn trả lời gọn và đúng.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-do-an-dung-khan-cap.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="Hội đồng hỏi về nút dừng khẩn cấp: trả lời thế nào? | JR Automation">
+<meta property="og:description" content="&quot;Em nhấn nút này thì chuyện gì xảy ra?&quot; là câu gần như chắc chắn gặp khi có mô hình. Bài này gom những ý chính của ISO 13850 để bạn trả lời gọn và đúng.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-do-an-dung-khan-cap.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="truyen-dong-do-an.html#bao-ve">Bảo vệ đồ án</a></p><h1>Hội đồng hỏi về nút dừng khẩn cấp: trả lời thế nào?</h1><p class="lead">"Em nhấn nút này thì chuyện gì xảy ra?" là câu gần như chắc chắn gặp khi có mô hình. Bài này gom những ý chính của ISO 13850 để bạn trả lời gọn và đúng.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">Bảo vệ đồ án, bài 2 trên 3</p><ol><li><a href="bai-do-an-mo-hinh-khong-chay.html">Bảo vệ đồ án khi mô hình không chạy</a></li><li><a href="bai-do-an-dung-khan-cap.html" aria-current="page">Hội đồng hỏi về nút dừng khẩn cấp: trả lời thế nào?</a></li><li><a href="bai-do-an-trich-dan-tai-lieu.html">Tìm và trích dẫn tài liệu của hãng trong báo cáo đồ án</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>ISO 13850 nói gì?</h2>
+<p>ISO 13850 là tiêu chuẩn về chức năng dừng khẩn cấp của máy, bản hiện hành tham khảo trong bài là 2015. Vài ý chính, diễn đạt lại:</p>
+<ul><li>Một thao tác duy nhất của con người là kích hoạt được.</li><li>Luôn sẵn sàng và ưu tiên hơn mọi chức năng khác, trong mọi chế độ vận hành.</li><li>Lệnh dừng giữ nguyên cho tới khi có người chủ động đặt lại.</li><li>Đặt lại không được làm máy tự chạy. Nó chỉ cho phép khởi động lại.</li></ul>
+<p>Về phần điện, tiêu chuẩn này dẫn sang IEC 60204-1.</p>
+<h2>Hai kiểu dừng khẩn cấp</h2>
+<div class="tbw"><table><thead><tr><th scope="col">Loại</th><th scope="col">Cách dừng</th><th scope="col">Hợp với</th></tr></thead><tbody><tr><td>Loại 0</td><td>Cắt ngay nguồn cho cơ cấu, máy trôi tới khi dừng</td><td>Băng tải nhỏ, động cơ có hộp số tự hãm</td></tr><tr><td>Loại 1</td><td>Hãm có điều khiển tới khi dừng rồi mới cắt nguồn</td><td>Trục servo, tải quán tính lớn</td></tr></tbody></table></div>
+<p>Câu hỏi hay gặp: "Vì sao em chọn loại 0?" Trả lời bằng số đo: "Dạ khi cắt nguồn, băng của em dừng sau 0,2 giây và trôi 4 cm, em đã đo 10 lần. Không có tải quán tính lớn nên không cần hãm." Bạn thay bằng số đo thật của mình.</p>
+<h2>Nút dừng khẩn khác nút Stop ở đâu?</h2>
+<div class="tbw"><table><thead><tr><th scope="col">Mục</th><th scope="col">Nút Stop</th><th scope="col">Nút dừng khẩn</th></tr></thead><tbody><tr><td>Dùng khi</td><td>Kết thúc công việc bình thường</td><td>Có nguy hiểm</td></tr><tr><td>Hình dạng</td><td>Nút phẳng</td><td>Đầu nấm đỏ trên nền vàng</td></tr><tr><td>Sau khi nhấn</td><td>Tự bật lên</td><td>Khóa giữ, phải xoay hoặc kéo để nhả</td></tr><tr><td>Đường điện</td><td>Vào ngõ vào PLC</td><td>Cắt mạch động lực qua mạch an toàn</td></tr></tbody></table></div>
+<p>Tài liệu hướng dẫn của Ủy ban châu Âu về nút dừng khẩn nói tiếp điểm nên có cơ cấu mở trực tiếp (direct opening action) theo IEC 60947-5-1. Nghĩa là lực nhấn tách tiếp điểm ra, kể cả khi nó bị dính.</p>
+<div class="kit" data-sp="btn,box" data-cho="giua"><h3>Hộp nút và nút nhấn cho bảng điều khiển</h3><p>Combo này là nút nhấn nhả thường, dùng cho Start, Stop, Reset. Nút dừng khẩn phải là loại đầu nấm đỏ có khóa giữ, mua riêng.</p></div>
+<h2>Vì sao không chỉ nối vào PLC?</h2>
+<p>Nếu nút dừng khẩn chỉ là một ngõ vào của PLC thường, có ba chỗ có thể hỏng mà máy vẫn chạy: chương trình treo hoặc sai, ngõ ra transistor bị chập, và tiếp điểm rơ le bị dính. Bấm nút lúc đó không có tác dụng.</p>
+<p>Cách làm đúng là để nút cắt trực tiếp nguồn của cơ cấu qua rơ le an toàn hoặc contactor, đồng thời báo thêm một tín hiệu cho PLC để hiển thị và xóa lệnh chạy.</p>
+<pre><code> Nút dừng khẩn (NC) ──&gt; Rơ le an toàn ──&gt; cắt nguồn động cơ, van
+          │
+          └── tiếp điểm phụ ──&gt; ngõ vào PLC ──&gt; HMI, xóa lệnh Run</code></pre>
+<p>Chương trình PLC làm phần của nó:</p>
+<pre><code>IF NOT #DungKhanOK THEN
+    #Run  := FALSE;
+    #Buoc := 0;
+END_IF;
+// Nhả nút xong: Run vẫn FALSE, phải nhấn Start mới</code></pre>
+<p>Với mô hình 24 V công suất nhỏ, nhiều nhóm dùng nút dừng khẩn cắt thẳng đường 24 V cấp cho ngõ ra. Cách này tốt hơn hẳn chỉ đi qua PLC. Khi trình bày, hãy nói rõ đây là giải pháp cho mô hình, còn máy thật cần đánh giá rủi ro và thiết bị an toàn được chứng nhận.</p>
+<h2>Khí nén và trọng lực</h2>
+<p>Cắt điện chưa chắc đã an toàn. Xi lanh vẫn còn khí, trục đứng vẫn có thể rơi. Hãy tự hỏi với từng cơ cấu:</p>
+<div class="tbw"><table><thead><tr><th scope="col">Cơ cấu</th><th scope="col">Mất điện thì sao?</th><th scope="col">Cần gì</th></tr></thead><tbody><tr><td>Băng tải</td><td>Trôi rồi dừng</td><td>Đo quãng trôi</td></tr><tr><td>Xi lanh, van 5/2 một cuộn</td><td>Tự về vị trí ban đầu</td><td>Đường về phải trống</td></tr><tr><td>Xi lanh, van 5/2 hai cuộn</td><td>Giữ nguyên hướng đang đi</td><td>Có thể cần van xả khí</td></tr><tr><td>Kẹp chân không</td><td>Rơi vật</td><td>Van giữ hoặc bình tích áp</td></tr><tr><td>Trục Z</td><td>Rơi</td><td>Phanh từ</td></tr></tbody></table></div>
+<p>Bảng này đưa vào báo cáo là ăn điểm, vì nó cho thấy bạn đã nghĩ tới từng cơ cấu chứ không chỉ lắp một cái nút.</p>
+<h2>Tập trả lời năm câu hỏi</h2>
+<ol><li><b>Nhấn nút thì cái gì mất điện trước?</b> Chỉ đúng contactor hoặc rơ le trên mô hình.</li><li><b>PLC có mất điện không?</b> Thường là không, để HMI còn báo nguyên nhân.</li><li><b>Nhả nút ra máy có chạy lại không?</b> Không. Làm thử ngay cho thầy cô xem.</li><li><b>Đứt dây nút thì sao?</b> Máy dừng, vì tiếp điểm là thường đóng.</li><li><b>Đây có phải mạch an toàn hoàn chỉnh chưa?</b> Trả lời thật: đây là mô hình học tập, máy thật cần thêm gì.</li></ol>
+<p>Câu 5 mà trả lời thẳng thắn thì được đánh giá cao hơn là khẳng định "dạ an toàn tuyệt đối".</p>
+<h2>Thử trước ngày bảo vệ</h2>
+<ol><li>Nhấn nút ở từng bước của trình tự, ghi lại cơ cấu nào dừng, cơ cấu nào còn chuyển động.</li><li>Nhấn khi đang giữ nút Start. Máy phải dừng.</li><li>Nhả nút trong khi vẫn giữ Start. Máy không được chạy.</li><li>Rút một dây của nút khi đã tắt nguồn, cấp điện lại. Máy phải ở trạng thái dừng khẩn.</li><li>Quay video ca 1 để dự phòng.</li></ol>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Mô hình nhỏ có bắt buộc phải có nút dừng khẩn?</summary><p>Hỏi yêu cầu của khoa. Dù không bắt buộc, có nút và giải thích được thì vẫn là điểm cộng.</p></details>
+<details><summary>Nút dừng khẩn có thay được tấm che không?</summary><p>Không. Nút chỉ giảm hậu quả sau khi đã có chuyện, tấm che mới ngăn tay chạm vào.</p></details>
+<details><summary>Nút trên màn hình HMI có được tính không?</summary><p>Không. Màn hình có thể treo, mất kết nối hoặc đang ở trang khác. Nút dừng khẩn phải là nút vật lý.</p></details>
+<h2>Bài tập tự làm</h2>
+<ol><li>Vẽ sơ đồ mạch dừng khẩn của bạn, tô đỏ đường nguồn bị cắt.</li><li>Lập bảng "mất điện thì sao" cho mọi cơ cấu trong mô hình.</li><li>Đo thời gian và quãng trôi khi dừng khẩn 10 lần, ghi giá trị lớn nhất.</li></ol>
+<p><b>Nhớ ba ý:</b> một lần nhấn là dừng, nhả nút không tự chạy lại, và nút phải cắt nguồn thật chứ không chỉ báo cho PLC.</p>
+<div class="kit" data-sp="tag,tb,usb" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+<section class="nguon"><h2>Nguồn tham khảo</h2><ul><li><a href="https://standards.iteh.ai/catalog/standards/iso/80e4fa3f-9014-4ecc-94c0-b1d2a90f71d0/iso-13850-2015" target="_blank" rel="noopener">ISO 13850:2015, trang giới thiệu tiêu chuẩn</a></li><li><a href="https://ec.europa.eu/docsroom/documents/10661/attachments/1/translations/en/renditions/pdf" target="_blank" rel="noopener">Ủy ban châu Âu, hướng dẫn về thiết bị dừng khẩn cấp</a></li><li><a href="https://eaton.com/gb/en-gb/markets/machine-building/service-and-support-machine-building-moem-service-eaton/blogs/emergency-stop-and-emergency-switching-off---blogs---eaton.html" target="_blank" rel="noopener">Eaton, Emergency stop and emergency switching off</a></li><li><a href="https://www.ia.omron.com/support/guide/4/introduction.html" target="_blank" rel="noopener">Omron, Safety components technical guide</a></li></ul></section></article><nav class="tiep" aria-label="Bài tiếp theo"><h2>Bài tiếp theo về Bảo vệ đồ án</h2><a class="tiep__bai" href="bai-do-an-trich-dan-tai-lieu.html"><b>Tìm và trích dẫn tài liệu của hãng trong báo cáo đồ án</b><span>Ghi "nguồn: Internet" là mất điểm. Tài liệu của Siemens, Omron, Rockwell đều có số hiệu và ngày phát hành, chỉ cần biết tìm ở đâu và ghi thế nào.</span><span class="tiep__nut">Đọc bài 3</span></a><p>Bài còn lại trong chủ đề này: <a href="bai-do-an-mo-hinh-khong-chay.html">Bảo vệ đồ án khi mô hình không chạy</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

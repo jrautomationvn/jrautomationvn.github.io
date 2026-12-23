@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Về gốc (homing) với S7-1200: chọn Mode nào cho MC_Home? | JR Automation</title>
+<meta name="description" content="Bật nguồn xong, PLC không biết bàn trượt đang ở đâu. Về gốc là bước nối con số trong chương trình với vị trí thật của máy.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-servo-ve-goc.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="Về gốc (homing) với S7-1200: chọn Mode nào cho MC_Home? | JR Automation">
+<meta property="og:description" content="Bật nguồn xong, PLC không biết bàn trượt đang ở đâu. Về gốc là bước nối con số trong chương trình với vị trí thật của máy.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-servo-ve-goc.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="truyen-dong-do-an.html#servo">Servo và định vị</a></p><h1>Về gốc (homing) với S7-1200: chọn Mode nào cho MC_Home?</h1><p class="lead">Bật nguồn xong, PLC không biết bàn trượt đang ở đâu. Về gốc là bước nối con số trong chương trình với vị trí thật của máy.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">Servo và định vị, bài 2 trên 3</p><ol><li><a href="bai-servo-sai-hanh-trinh.html">Servo chạy đủ lệnh nhưng cơ cấu đi thiếu hành trình</a></li><li><a href="bai-servo-ve-goc.html" aria-current="page">Về gốc (homing) với S7-1200: chọn Mode nào cho MC_Home?</a></li><li><a href="bai-servo-gioi-han-hanh-trinh.html">Giới hạn cứng, giới hạn mềm: để bàn trượt không đâm vào đầu trục</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>Vì sao phải về gốc?</h2>
+<p>Động cơ bước và nhiều servo dùng encoder tương đối. Chúng biết đã đi bao nhiêu, không biết đang ở đâu. Tắt nguồn, đẩy bàn trượt đi 30 mm rồi bật lại thì PLC vẫn không hay.</p>
+<p>Lệnh đi tuyệt đối "tới 100 mm" chỉ có nghĩa khi đã biết điểm 0. Trên S7-1200, lệnh MC_MoveAbsolute báo lỗi nếu trục chưa về gốc.</p>
+<h2>Bốn kiểu về gốc</h2>
+<p>Theo tài liệu Motion Control của Siemens, đầu vào Mode của MC_Home chọn kiểu:</p>
+<div class="tbw"><table><thead><tr><th scope="col">Mode</th><th scope="col">Tên</th><th scope="col">Máy có tự chạy?</th><th scope="col">Dùng khi</th></tr></thead><tbody><tr><td>0</td><td>Trực tiếp, tuyệt đối</td><td>Không</td><td>Đặt vị trí hiện tại bằng số trong Position</td></tr><tr><td>1</td><td>Trực tiếp, tương đối</td><td>Không</td><td>Dịch vị trí hiện tại thêm một lượng Position</td></tr><tr><td>2</td><td>Thụ động</td><td>Không, bạn dùng lệnh chạy khác</td><td>Trục đang chạy, đi qua cảm biến gốc thì cập nhật</td></tr><tr><td>3</td><td>Chủ động</td><td>Có</td><td>Máy tự tìm cảm biến gốc, hay dùng nhất</td></tr></tbody></table></div>
+<p>Các phiên bản mới còn có thêm mode dành cho encoder tuyệt đối. Xem tài liệu đúng phiên bản công nghệ bạn chọn trong TIA Portal.</p>
+<h2>Về gốc chủ động diễn ra thế nào?</h2>
+<ol><li>Trục chạy nhanh về phía cảm biến gốc với tốc độ tiếp cận.</li><li>Gặp cảm biến thì giảm tốc, có thể chạy lố rồi quay lại.</li><li>Trục đi chậm qua mép cảm biến với tốc độ về gốc.</li><li>Đúng mép đã chọn, vị trí được gán bằng giá trị Position.</li></ol>
+<p>Tốc độ chậm ở bước 3 quyết định độ chính xác. Giả sử tín hiệu cảm biến được nhận trễ không đều trong khoảng 1 ms:</p>
+<div class="tbw"><table><thead><tr><th scope="col">Tốc độ qua mép</th><th scope="col">Sai lệch có thể có</th></tr></thead><tbody><tr><td>100 mm/s</td><td>0,1 mm</td></tr><tr><td>20 mm/s</td><td>0,02 mm</td></tr><tr><td>5 mm/s</td><td>0,005 mm</td></tr></tbody></table></div>
+<div class="kit" data-sp="sensor,cp" data-cho="giua"><h3>Cảm biến gốc và khớp nối trục</h3><p>Cảm biến gốc cần lặp lại chính xác, không cần tầm xa. Khớp nối trượt thì về gốc bao nhiêu lần cũng vẫn lệch.</p></div>
+<h2>Gọi lệnh trong SCL</h2>
+<pre><code>"MC_Power_DB"(Axis := "Truc_X", Enable := #ChoPhep,
+              StopMode := 0);
+
+"MC_Home_DB"(Axis     := "Truc_X",
+             Execute  := #CanhVeGoc,
+             Position := 0.0,
+             Mode     := 3);
+
+IF "MC_Home_DB".Done THEN
+    #DaVeGoc := TRUE;
+ELSIF "MC_Home_DB".Error THEN
+    #MaLoiGoc := "MC_Home_DB".ErrorID;
+END_IF;
+
+// Chỉ tin trạng thái của trục, không tin bit tự đặt
+#ChoPhepTuDong := "Truc_X".StatusBits.HomingDone;</code></pre>
+<p>Dòng cuối quan trọng hơn cả. Nhiều chương trình đặt DaVeGoc một lần rồi dùng mãi. Trong khi đó trạng thái đã về gốc của trục có thể mất mà bạn không để ý.</p>
+<h2>Khi nào phải về gốc lại?</h2>
+<p>Tài liệu của Siemens nêu các trường hợp trạng thái HomingDone bị xóa với trục phát xung (PTO), gồm:</p>
+<ul><li>Tắt trục bằng MC_Power.</li><li>CPU mất điện rồi có lại.</li><li>CPU chuyển STOP rồi RUN.</li><li>Bắt đầu một lần về gốc chủ động mới.</li></ul>
+<p>Dòng đầu hay gây bất ngờ. Chương trình tắt Enable mỗi khi dừng máy, và lần chạy sau lệnh tuyệt đối báo lỗi. Hãy giữ trục được cấp phép khi dừng ngắn, hoặc chấp nhận về gốc lại.</p>
+<h2>Đặt cảm biến gốc ở đâu?</h2>
+<ul><li>Đặt gần một đầu hành trình, để lúc nào cũng biết phải chạy về phía nào.</li><li>Cách công tắc giới hạn cứng một đoạn dài hơn quãng dừng.</li><li>Miếng chắn đủ dài để trục giảm tốc kịp mà chưa ra khỏi vùng cảm biến, hoặc cho phép đảo chiều tại công tắc giới hạn trong phần cấu hình trục.</li><li>Bắt chắc. Cảm biến lệch 1 mm thì mọi vị trí lệch 1 mm.</li></ul>
+<p>Tính quãng dừng: s = v² / (2a). Tốc độ tiếp cận 100 mm/s, gia tốc giảm 500 mm/s² thì s = 10 000 / 1000 = 10 mm. Miếng chắn nên dài hơn 10 mm.</p>
+<h2>Kiểm tra độ lặp lại</h2>
+<ol><li>Gắn đồng hồ so hoặc thước vào khung, đầu đo chạm bàn trượt.</li><li>Về gốc, ghi số đo. Đi ra 50 mm rồi về gốc lại, lặp 10 lần.</li><li>Lấy số lớn nhất trừ số nhỏ nhất. Đó là độ lặp lại.</li><li>Lặp với tốc độ qua mép thấp hơn một nửa. Nếu kết quả không tốt lên, vấn đề nằm ở cơ khí hoặc cảm biến, không phải ở tốc độ.</li><li>Khi thử, đứng ngoài tầm chuyển động và luôn có tay ở nút dừng.</li></ol>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Không có cảm biến gốc thì sao?</summary><p>Có thể đưa bàn trượt tới vạch đánh dấu bằng tay rồi dùng Mode 0 với Position = 0. Dùng được cho bản demo, không đủ tin cậy cho máy sản xuất.</p></details>
+<details><summary>Encoder tuyệt đối có cần về gốc không?</summary><p>Chỉ cần căn một lần khi lắp máy. Sau khi thay động cơ, thay khớp nối hoặc hết pin nhớ của encoder thì phải căn lại.</p></details>
+<details><summary>Về gốc chạy ngược chiều?</summary><p>Kiểm tra chiều tiếp cận trong cấu hình trục và chiều quay của động cơ. Thử ở tốc độ thật chậm trước.</p></details>
+<h2>Bài tập tự làm</h2>
+<ol><li>Tốc độ tiếp cận 150 mm/s, gia tốc 750 mm/s². Tính quãng dừng.</li><li>Viết điều kiện: nút Auto chỉ có tác dụng khi HomingDone đang bật, và HMI hiện chữ "Chưa về gốc" khi chưa.</li><li>Đo độ lặp lại 10 lần, vẽ biểu đồ và đưa vào báo cáo.</li></ol>
+<p><b>Nhớ ba ý:</b> Mode 3 là máy tự đi tìm gốc, đọc HomingDone của trục thay vì bit tự đặt, và qua mép càng chậm càng chính xác.</p>
+<div class="kit" data-sp="psu,tb,tag" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+<section class="nguon"><h2>Nguồn tham khảo</h2><ul><li><a href="https://docs.tia.siemens.cloud/r/en-us/v20/s7-1200-motion-control-s7-1200/s7-1200-motion-control-as-of-v6-s7-1200/mc_home-s7-1200/mc_home-home-axes-set-reference-point-as-of-v6-s7-1200" target="_blank" rel="noopener">Siemens, MC_Home (S7-1200 Motion Control từ V6, tài liệu V20)</a></li><li><a href="https://cache.industry.siemens.com/dl/files/400/109773400/att_1004373/v1/s71200_motion_control_function_manual_en-US_en-US.pdf" target="_blank" rel="noopener">Siemens, S7-1200 Motion Control V6.0 to V7.0, Function Manual</a></li></ul></section></article><nav class="tiep" aria-label="Bài tiếp theo"><h2>Bài tiếp theo về Servo và định vị</h2><a class="tiep__bai" href="bai-servo-gioi-han-hanh-trinh.html"><b>Giới hạn cứng, giới hạn mềm: để bàn trượt không đâm vào đầu trục</b><span>Một lệnh sai số 0 là bàn trượt lao hết hành trình. Hai lớp giới hạn đặt đúng khoảng cách sẽ dừng nó trước khi chạm vào cữ cơ khí.</span><span class="tiep__nut">Đọc bài 3</span></a><p>Bài còn lại trong chủ đề này: <a href="bai-servo-sai-hanh-trinh.html">Servo chạy đủ lệnh nhưng cơ cấu đi thiếu hành trình</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timer trên FX5U: cùng K30 mà lúc 3 giây, lúc 0,03 giây | JR Automation</title>
+<meta name="description" content="Trên FX5U, đơn vị thời gian không nằm ở số timer mà nằm ở lệnh gọi nó. Hiểu điểm này là hết cảnh băng tải dừng sớm gấp mười lần.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-mitsubishi-timer-fx5u.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="Timer trên FX5U: cùng K30 mà lúc 3 giây, lúc 0,03 giây | JR Automation">
+<meta property="og:description" content="Trên FX5U, đơn vị thời gian không nằm ở số timer mà nằm ở lệnh gọi nó. Hiểu điểm này là hết cảnh băng tải dừng sớm gấp mười lần.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-mitsubishi-timer-fx5u.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="plc-thuc-hanh.html#mitsubishi">Mitsubishi FX5U</a></p><h1>Timer trên FX5U: cùng K30 mà lúc 3 giây, lúc 0,03 giây</h1><p class="lead">Trên FX5U, đơn vị thời gian không nằm ở số timer mà nằm ở lệnh gọi nó. Hiểu điểm này là hết cảnh băng tải dừng sớm gấp mười lần.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">Mitsubishi FX5U, bài 2 trên 3</p><ol><li><a href="bai-mitsubishi-dem-canh-len.html">Một hộp, một lần đếm trong GX Works3</a></li><li><a href="bai-mitsubishi-timer-fx5u.html" aria-current="page">Timer trên FX5U: cùng K30 mà lúc 3 giây, lúc 0,03 giây</a></li><li><a href="bai-mitsubishi-dia-chi-x-y-m-d.html">Sau X7 là X10: đọc địa chỉ X, Y, M, L, D trên FX5U</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>Ba lệnh, ba đơn vị</h2>
+<p>Theo sổ tay FX5 của Mitsubishi, cùng một timer T0 có thể chạy ở ba độ phân giải tùy lệnh:</p>
+<div class="tbw"><table><thead><tr><th scope="col">Lệnh</th><th scope="col">Loại</th><th scope="col">Đơn vị</th><th scope="col">Muốn 3 giây ghi</th><th scope="col">Tối đa</th></tr></thead><tbody><tr><td>OUT T0</td><td>Low-speed</td><td>100 ms</td><td>K30</td><td>3276,7 s</td></tr><tr><td>OUTH T0</td><td>Timer</td><td>10 ms</td><td>K300</td><td>327,67 s</td></tr><tr><td>OUTHS T0</td><td>High-speed</td><td>1 ms</td><td>K3000</td><td>32,767 s</td></tr></tbody></table></div>
+<p>Cột tối đa đến từ việc giá trị hiện hành chỉ chạy từ 0 đến 32767. Lấy 32767 nhân với đơn vị là ra.</p>
+<p>Công thức cần nhớ: K = thời gian cần / đơn vị. Muốn 1,25 giây thì OUT T không ghi được vì 1,25 / 0,1 = 12,5 không phải số nguyên. Dùng OUTH với K125.</p>
+<h2>Người quen FX3 hay nhầm ở đâu?</h2>
+<p>Trên các dòng FX cũ, đơn vị đi theo số thứ tự của timer: có dải timer 100 ms, có dải 10 ms. Bạn chọn số timer là chọn luôn đơn vị. Sang FX5U thì đơn vị đi theo lệnh. Khi chép chương trình cũ sang, hãy dò lại từng timer thay vì tin vào số của nó.</p>
+<h2>Timer thường và timer cộng dồn</h2>
+<ul><li><b>T</b>: cuộn dây tắt thì giá trị hiện hành về 0. Hợp với việc trễ, lọc tín hiệu, giám sát quá thời gian.</li><li><b>ST</b>: cuộn dây tắt thì giữ nguyên giá trị, bật lại thì đếm tiếp. Hợp với việc cộng thời gian chạy. Muốn xóa phải dùng lệnh RST ST.</li></ul>
+<p>Ví dụ băng tải chạy 4 giây, dừng 10 giây, chạy tiếp 3 giây. Timer T báo 3 giây ở lần chạy cuối. Timer ST báo 7 giây.</p>
+<pre><code>LD   X0            // tín hiệu băng tải đang chạy
+OUT  ST0  K600     // 600 x 100 ms = 60 s
+LD   ST0           // đủ 60 s chạy tích lũy
+OUT  Y1            // bật đèn báo cần vệ sinh băng
+LD   X1            // nút xác nhận đã vệ sinh
+RST  ST0           // xóa để đếm lại</code></pre>
+<div class="kit" data-sp="btn,sensor" data-cho="giua"><h3>Nút nhấn và cảm biến để thử timer</h3><p>Nút nhấn thử timer thường, cảm biến thử timer cộng dồn khi hộp đi qua ngắt quãng. Mô phỏng trong GX Works3 thì chưa cần mua.</p></div>
+<h2>Mỗi timer chỉ nên có một chỗ gọi</h2>
+<p>Timer được cập nhật khi chương trình chạy tới lệnh OUT của nó. Tài liệu dòng iQ-R của Mitsubishi nói rõ hai hệ quả:</p>
+<ul><li>Gọi cùng một lệnh OUT T hai lần trong một vòng quét thì giá trị được cộng hai lần, timer chạy nhanh hơn thực tế.</li><li>Nếu lệnh OUT T bị nhảy qua bằng CJ hay JMP lúc đang đếm, giá trị không được cập nhật và tiếp điểm không đổi.</li></ul>
+<p>FX5U cùng họ lệnh nên bạn cũng nên giữ hai nguyên tắc này: một timer một chỗ gọi, và không đặt timer trong đoạn bị nhảy qua.</p>
+<h2>Sai số của timer</h2>
+<p>Timer chỉ được xét khi chương trình quét tới nó. Vòng quét 5 ms thì thời điểm báo đủ giờ có thể trễ thêm khoảng một vòng quét, cộng với sai số một đơn vị. Vì vậy OUTHS với vòng quét 5 ms không cho độ chính xác 1 ms. Muốn thời gian chính xác hơn, hãy xem ngắt định thời của CPU.</p>
+<h2>Thử trong GX Works3 Simulator</h2>
+<ol><li>Viết ba nhánh cùng điều kiện X0: OUT T0 K30, OUTH T1 K300 và OUTHS T2 K3000.</li><li>Bật X0, xem ba tiếp điểm T0, T1, T2. Cả ba phải đóng gần như cùng lúc, sau 3 giây.</li><li>Đổi OUTH T1 K300 thành OUTH T1 K30. Tiếp điểm T1 giờ đóng sau 0,3 giây. Đây chính là lỗi "chạy nhanh gấp mười lần".</li><li>Thêm ST0, bật tắt X0 ba lần, xem giá trị cộng dồn không về 0.</li></ol>
+<h2>Đưa thời gian đặt lên HMI</h2>
+<p>Thay K30 bằng thanh ghi, ví dụ OUT T0 D100. Người vận hành nhập trên HMI, HMI ghi xuống D100. Cần làm hai việc: ghi rõ đơn vị trên màn hình, và giới hạn giá trị nhập. Nếu HMI hiển thị giây mà timer dùng đơn vị 100 ms, đặt hệ số nhân 10 ở đúng một nơi, hoặc ở HMI hoặc ở PLC.</p>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Timer T và ST đặt cùng số có đụng nhau không?</summary><p>Không, T0 và ST0 là hai thiết bị khác nhau. Tuy vậy, để dễ đọc bạn nên đặt nhãn như TreKhoiDong, TongGioChay thay cho số.</p></details>
+<details><summary>Mất điện thì ST còn giữ không?</summary><p>ST giữ giá trị khi cuộn dây tắt. Còn giữ khi mất điện là chuyện khác, phụ thuộc vùng latch bạn cài trong thông số CPU. Hãy thử thật bằng cách ngắt nguồn, đừng đoán.</p></details>
+<details><summary>Muốn trễ khi tắt thì làm sao?</summary><p>Dùng tiếp điểm thường đóng của tín hiệu để chạy timer, và mạch tự giữ cho ngõ ra. Hoặc dùng khối TOF theo chuẩn IEC có trong GX Works3.</p></details>
+<h2>Bài tập tự làm</h2>
+<ol><li>Tính K cho 0,45 giây với từng lệnh, chỉ ra lệnh nào không dùng được.</li><li>Viết mạch báo kẹt hàng: cảm biến che quá 2 giây thì dừng băng và bật đèn.</li><li>Dùng ST đếm giờ chạy động cơ theo giây. Khi đủ 3600 thì cộng 1 vào D200 và xóa ST.</li></ol>
+<p><b>Nhớ ba ý:</b> đơn vị nằm ở lệnh OUT, OUTH, OUTHS; T tự về 0 còn ST phải xóa; và mỗi timer chỉ gọi một chỗ.</p>
+<div class="kit" data-sp="box,psu,lan" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+<section class="nguon"><h2>Nguồn tham khảo</h2><ul><li><a href="https://tv.manualsonline.com/manuals/mfg/mitsubishi/fx5.html?p=211" target="_blank" rel="noopener">Mitsubishi Electric, MELSEC iQ-F FX5 User's Manual (Application), mục Timer</a></li><li><a href="https://manualslib.com/manual/1312003/Mitsubishi-Electric-Melsec-Iq-R-Series.html?page=181" target="_blank" rel="noopener">Mitsubishi Electric, MELSEC iQ-R, mục OUT T và OUTH T</a></li></ul></section></article><nav class="tiep" aria-label="Bài tiếp theo"><h2>Bài tiếp theo về Mitsubishi FX5U</h2><a class="tiep__bai" href="bai-mitsubishi-dia-chi-x-y-m-d.html"><b>Sau X7 là X10: đọc địa chỉ X, Y, M, L, D trên FX5U</b><span>Đấu dây vào cọc thứ chín mà chương trình không nhận. Nhiều khi dây không sai, chỉ là bạn đếm địa chỉ theo hệ mười.</span><span class="tiep__nut">Đọc bài 3</span></a><p>Bài còn lại trong chủ đề này: <a href="bai-mitsubishi-dem-canh-len.html">Một hộp, một lần đếm trong GX Works3</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

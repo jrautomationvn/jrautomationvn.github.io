@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giới hạn cứng, giới hạn mềm: để bàn trượt không đâm vào đầu trục | JR Automation</title>
+<meta name="description" content="Một lệnh sai số 0 là bàn trượt lao hết hành trình. Hai lớp giới hạn đặt đúng khoảng cách sẽ dừng nó trước khi chạm vào cữ cơ khí.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-servo-gioi-han-hanh-trinh.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="Giới hạn cứng, giới hạn mềm: để bàn trượt không đâm vào đầu trục | JR Automation">
+<meta property="og:description" content="Một lệnh sai số 0 là bàn trượt lao hết hành trình. Hai lớp giới hạn đặt đúng khoảng cách sẽ dừng nó trước khi chạm vào cữ cơ khí.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-servo-gioi-han-hanh-trinh.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="truyen-dong-do-an.html#servo">Servo và định vị</a></p><h1>Giới hạn cứng, giới hạn mềm: để bàn trượt không đâm vào đầu trục</h1><p class="lead">Một lệnh sai số 0 là bàn trượt lao hết hành trình. Hai lớp giới hạn đặt đúng khoảng cách sẽ dừng nó trước khi chạm vào cữ cơ khí.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">Servo và định vị, bài 3 trên 3</p><ol><li><a href="bai-servo-sai-hanh-trinh.html">Servo chạy đủ lệnh nhưng cơ cấu đi thiếu hành trình</a></li><li><a href="bai-servo-ve-goc.html">Về gốc (homing) với S7-1200: chọn Mode nào cho MC_Home?</a></li><li><a href="bai-servo-gioi-han-hanh-trinh.html" aria-current="page">Giới hạn cứng, giới hạn mềm: để bàn trượt không đâm vào đầu trục</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>Bốn lớp từ trong ra ngoài</h2>
+<div class="tbw"><table><thead><tr><th scope="col">Lớp</th><th scope="col">Là gì</th><th scope="col">Tác động khi</th></tr></thead><tbody><tr><td>1. Kiểm tra lệnh</td><td>Chương trình từ chối vị trí ngoài vùng</td><td>Trước khi chạy</td></tr><tr><td>2. Giới hạn mềm</td><td>Con số trong cấu hình trục</td><td>Vị trí tính toán chạm ngưỡng</td></tr><tr><td>3. Giới hạn cứng</td><td>Công tắc hoặc cảm biến ở hai đầu</td><td>Bàn trượt đi tới công tắc</td></tr><tr><td>4. Cữ cơ khí</td><td>Khối cao su, chặn thép</td><td>Mọi lớp trên đều hỏng</td></tr></tbody></table></div>
+<p>Giới hạn mềm dựa vào vị trí nên chỉ có ý nghĩa sau khi trục đã về gốc. Trước đó chỉ còn lớp 3 và 4 bảo vệ. Vì vậy chạy về gốc phải chậm.</p>
+<h2>Vì sao công tắc giới hạn nên là thường đóng?</h2>
+<p>Tài liệu của Siemens về giới hạn cứng nói rằng thường dùng tiếp điểm thường đóng, để CPU coi đứt dây như đã tới cuối hành trình và dừng trục.</p>
+<div class="tbw"><table><thead><tr><th scope="col">Kiểu</th><th scope="col">Bình thường</th><th scope="col">Chạm giới hạn</th><th scope="col">Đứt dây</th></tr></thead><tbody><tr><td>NC</td><td>1</td><td>0, trục dừng</td><td>0, trục dừng</td></tr><tr><td>NO</td><td>0</td><td>1, trục dừng</td><td>0, <b>không ai biết đã mất bảo vệ</b></td></tr></tbody></table></div>
+<p>Trong cấu hình trục của TIA Portal, chọn mức tác động là mức thấp khi dùng tiếp điểm NC.</p>
+<h2>Tính khoảng cách giữa các lớp</h2>
+<p>Quãng dừng s = v² / (2a). Lấy tốc độ lớn nhất của trục là 200 mm/s:</p>
+<div class="tbw"><table><thead><tr><th scope="col">Kiểu dừng</th><th scope="col">Gia tốc giảm</th><th scope="col">Quãng dừng</th></tr></thead><tbody><tr><td>Bình thường</td><td>1000 mm/s²</td><td>20 mm</td></tr><tr><td>Khẩn cấp</td><td>4000 mm/s²</td><td>5 mm</td></tr></tbody></table></div>
+<p>Khi chạm giới hạn cứng, trục dừng bằng gia tốc khẩn cấp, cần 5 mm. Cữ cơ khí phải cách công tắc xa hơn thế, ví dụ 10 mm. Bố trí một đầu trục:</p>
+<pre><code> vùng làm việc │ mềm │ cứng │ cữ thép
+ 0 ........ 300│ 305 │ 315  │ 325 mm
+               └─ 5 ─┴─ 10 ─┴─ 10 ─┘</code></pre>
+<p>Giới hạn mềm được bộ điều khiển trục tính trước, nên trục giảm tốc để dừng đúng tại 305. Nếu vẫn vượt qua thì còn 10 mm trước công tắc cứng.</p>
+<p>Tăng tốc độ lên 400 mm/s thì quãng dừng tăng bốn lần, không phải hai lần. Khẩn cấp lúc đó cần 20 mm và bố trí trên không còn đủ.</p>
+<div class="kit" data-sp="sensor,tb" data-cho="giua"><h3>Cảm biến giới hạn và cầu đấu</h3><p>Chọn loại thường đóng cho hai công tắc giới hạn để đứt dây cũng làm máy dừng. Cảm biến quang thử được nguyên lý, máy thật nên dùng công tắc hành trình.</p></div>
+<h2>Chặn lệnh sai từ đầu</h2>
+<pre><code>// Chỉ nhận vị trí trong vùng làm việc
+IF #ViTriNhap &gt;= 0.0 AND #ViTriNhap &lt;= 300.0 THEN
+    #ViTriDat  := #ViTriNhap;
+    #NhapSai   := FALSE;
+ELSE
+    #NhapSai   := TRUE;            // giữ vị trí cũ, báo HMI
+END_IF;
+
+#ChoPhepChay := "Truc_X".StatusBits.HomingDone
+                AND NOT "Truc_X".StatusBits.Error
+                AND NOT #NhapSai;</code></pre>
+<p>Đặt thêm giới hạn nhập ngay trên ô số của HMI. Người vận hành gõ 3000 thay vì 300 sẽ bị từ chối tại chỗ.</p>
+<h2>Đã chạm giới hạn thì thoát ra thế nào?</h2>
+<p>Theo danh sách mã lỗi của Siemens cho S7-1200, chạm giới hạn mềm dưới là ErrorID 16#8001 và giới hạn mềm trên là 16#8002. Cách xử lý được nêu là xác nhận lỗi bằng MC_Reset, rồi dùng lệnh chuyển động theo chiều ngược lại để ra khỏi vùng giới hạn.</p>
+<ol><li>Tìm nguyên nhân trước: lệnh sai, mất gốc hay khớp nối trượt.</li><li>Nhấn Reset, chương trình gọi MC_Reset một lần.</li><li>Chỉ cho phép chạy tay theo chiều đi vào trong. Khóa nút chiều còn lại.</li><li>Chạy chậm tới khi hết tín hiệu giới hạn.</li><li>Về gốc lại nếu nghi trục đã bị trượt.</li></ol>
+<pre><code>#ChoPhepTien := NOT #ChamGioiHanTren;
+#ChoPhepLui  := NOT #ChamGioiHanDuoi;</code></pre>
+<h2>Thử giới hạn mà không làm hỏng máy</h2>
+<ol><li>Kiểm tra tín hiệu trước, trục chưa chạy: đè tay vào từng công tắc, xem đúng đèn ngõ vào đổi trạng thái và đúng tên tag.</li><li>Rút dây một công tắc. PLC phải báo chạm giới hạn. Không báo nghĩa là đang dùng sai kiểu tiếp điểm.</li><li>Đặt giới hạn mềm vào giữa hành trình, ví dụ 100 mm, rồi chạy chậm 10 mm/s tới đó. Trục phải dừng ở 100.</li><li>Trả giới hạn mềm về giá trị thật.</li><li>Tắt tạm giới hạn mềm, chạy tay 5 mm/s tới công tắc cứng để xác nhận trục dừng.</li><li>Bật lại giới hạn mềm. Ghi vào phiếu thử là đã bật lại.</li></ol>
+<p>Bước 6 rất dễ quên. Dán giấy nhắc trên màn hình khi đang tắt.</p>
+<h2>Trục đứng cần thêm phanh</h2>
+<p>Với trục Z, mất điện là tải rơi. Giới hạn hành trình không giữ được tải. Cần động cơ có phanh từ, đóng khi mất điện, và chương trình phải nhả phanh sau khi trục đã được cấp phép. Không đứng hay đưa tay dưới trục đứng khi đang thử.</p>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Mô hình nhỏ dùng động cơ bước có cần giới hạn cứng không?</summary><p>Nên có. Động cơ bước đâm vào cữ sẽ kêu và mất bước, vị trí trong PLC sai từ đó mà không có báo lỗi nào.</p></details>
+<details><summary>Dùng chung cảm biến gốc làm giới hạn được không?</summary><p>Một số cấu hình cho phép đảo chiều tại giới hạn cứng để tìm gốc, nhưng hai tín hiệu nên là hai cảm biến riêng.</p></details>
+<details><summary>Giới hạn cứng nối qua PLC đã đủ an toàn cho người chưa?</summary><p>Chưa. Nó bảo vệ máy. Bảo vệ người cần đánh giá rủi ro và mạch an toàn riêng.</p></details>
+<h2>Bài tập tự làm</h2>
+<ol><li>Trục 300 mm/s, gia tốc khẩn cấp 3000 mm/s². Cữ cơ khí phải cách công tắc tối thiểu bao nhiêu?</li><li>Vẽ bố trí bốn lớp cho trục của bạn, ghi đủ khoảng cách.</li><li>Làm sáu bước thử và lập phiếu kết quả có chữ ký người thử.</li></ol>
+<p><b>Nhớ ba ý:</b> giới hạn mềm chỉ có nghĩa sau khi về gốc, công tắc cứng nên thường đóng, và quãng dừng tăng theo bình phương tốc độ.</p>
+<div class="kit" data-sp="cp,psu,tag" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+<section class="nguon"><h2>Nguồn tham khảo</h2><ul><li><a href="https://docs.tia.siemens.cloud/r/en-us/v21/using-s7-1200-motion-control-s7-1200/appendix-s7-1200/list-of-errorids-and-errorinfos-technology-objects-v6...v8-s7-1200/errorids-16-8000-16-8013-s7-1200" target="_blank" rel="noopener">Siemens, ErrorIDs 16#8000–16#8013 (S7-1200 Motion Control)</a></li><li><a href="https://support.industry.siemens.com/cs/attachments/18964511/18964511_S7_317T_Hardware-LimitSwitch_e.pdf" target="_blank" rel="noopener">Siemens, Hardware limit switch, Entry ID 18964511</a></li><li><a href="https://cache.industry.siemens.com/dl/files/400/109773400/att_1004373/v1/s71200_motion_control_function_manual_en-US_en-US.pdf" target="_blank" rel="noopener">Siemens, S7-1200 Motion Control V6.0 to V7.0, Function Manual</a></li></ul></section></article><nav class="tiep" aria-label="Học tiếp"><h2>Bạn đã tới bài cuối về Servo và định vị</h2><p>Xem lại: <a href="bai-servo-sai-hanh-trinh.html">Servo chạy đủ lệnh nhưng cơ cấu đi thiếu hành trình</a>, <a href="bai-servo-ve-goc.html">Về gốc (homing) với S7-1200: chọn Mode nào cho MC_Home?</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cảm biến 4–20 mA báo 12 mA thì bồn cao bao nhiêu? | JR Automation</title>
+<meta name="description" content="Giả sử cảm biến đo mức tuyến tính từ 0 đến 5 m, tương ứng 4 đến 20 mA. Ở 12 mA, mức chất lỏng là 2,5 m.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-cam-bien-4-20ma.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="Cảm biến 4–20 mA báo 12 mA thì bồn cao bao nhiêu? | JR Automation">
+<meta property="og:description" content="Giả sử cảm biến đo mức tuyến tính từ 0 đến 5 m, tương ứng 4 đến 20 mA. Ở 12 mA, mức chất lỏng là 2,5 m.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-cam-bien-4-20ma.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="cam-bien-hmi.html#cam-bien">Cảm biến</a></p><h1>Cảm biến 4–20 mA báo 12 mA thì bồn cao bao nhiêu?</h1><p class="lead">Giả sử cảm biến đo mức tuyến tính từ 0 đến 5 m, tương ứng 4 đến 20 mA. Ở 12 mA, mức chất lỏng là 2,5 m.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">Cảm biến, bài 1 trên 3</p><ol><li><a href="bai-cam-bien-4-20ma.html" aria-current="page">Cảm biến 4–20 mA báo 12 mA thì bồn cao bao nhiêu?</a></li><li><a href="bai-cam-bien-pnp-npn.html">Cảm biến PNP hay NPN: đấu vào PLC thế nào cho đúng?</a></li><li><a href="bai-cam-bien-dut-day-ne43.html">Cảm biến 4–20 mA đứt dây: phát hiện bằng ngưỡng 3,6 mA và 21 mA</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><div class="lab"><span class="ey">Mô phỏng · Bồn nước 5 m</span><div class="meter"><div class="tank" aria-hidden="true"><span id="jr-fill" style="height:50%"></span></div><div><p>Mức nước</p><output id="jr-level" for="jr-ma">50 %</output><strong id="jr-meters">2,5 m</strong> / 5 m</div></div><label for="jr-ma">Kéo để đổi dòng điện <b id="jr-reading">12 mA</b></label><input id="jr-ma" type="range" min="4" max="20" step="0.1" value="12"><div class="bar"><span>4 mA</span><span>20 mA</span></div><p>Dải tuyến tính 0–5 m. Đây là giá trị mô phỏng.</p></div><h2>Vì sao lại là 4–20 mA mà không phải 0–20 mA?</h2>
+<p>Có hai lý do chính. Lý do đầu là phát hiện đứt dây. Khi bồn cạn, cảm biến vẫn gửi 4 mA. Nếu PLC đọc được 0 mA thì chắc chắn dây đứt hoặc mất nguồn, chứ không phải bồn cạn. Với dải 0–20 mA, hai trường hợp này trông giống hệt nhau.</p>
+<p>Lý do thứ hai là cấp nguồn. Nhiều cảm biến loại hai dây lấy điện nuôi ngay trên đường tín hiệu, nên cần một dòng tối thiểu để hoạt động.</p>
+<p>So với tín hiệu điện áp 0–10 V, dòng điện ít bị ảnh hưởng bởi sụt áp trên dây dài. Vì vậy trong nhà máy, cảm biến đặt cách tủ vài chục mét thường chọn 4–20 mA.</p>
+<h2>Kéo thử để cảm nhận tỷ lệ</h2>
+<p>Dùng thanh kéo phía trên, đưa về 8 mA. Nhiều bạn đoán 40% vì 8 chia 20 bằng 0,4. Kết quả đúng là 25%, vì dải đo bắt đầu từ 4 chứ không phải từ 0.</p><div class="tbw"><table><thead><tr><th scope="col">Dòng điện</th><th scope="col">Phần trăm</th><th scope="col">Mức (bồn 5 m)</th><th scope="col">Giá trị thô S7-1200</th></tr></thead><tbody><tr><td>4 mA</td><td>0%</td><td>0 m</td><td>0</td></tr><tr><td>8 mA</td><td>25%</td><td>1,25 m</td><td>6912</td></tr><tr><td>12 mA</td><td>50%</td><td>2,5 m</td><td>13824</td></tr><tr><td>16 mA</td><td>75%</td><td>3,75 m</td><td>20736</td></tr><tr><td>20 mA</td><td>100%</td><td>5 m</td><td>27648</td></tr></tbody></table></div>
+<h2>Cách kiểm tra</h2><ol><li>Trừ điểm đầu 4 mA để lấy phần dòng điện biểu diễn mức. Với 12 mA, phần này là 8 mA. Khoảng đo hữu ích rộng 20 − 4 = 16 mA.</li>
+<li>Tính tỷ lệ bằng (I − 4) / 16. Đổi sang đơn vị kỹ thuật bằng công thức Mức = Min + (Max − Min) × (I − 4) / 16. Với bồn này, 8 mA tương ứng 1,25 m và 16 mA tương ứng 3,75 m.</li>
+<li>Nếu PLC trả về số đếm thô, tra bảng của mô-đun cho đúng chế độ dòng điện trước khi quy đổi. Không nhập trực tiếp số đếm thô vào công thức dùng mA. Khi giá trị ngoài dải, kiểm tra chẩn đoán trước khi kết luận bồn cạn.</li></ol>
+<div class="kit" data-sp="ma,psu" data-cho="giua"><h3>Bộ mô phỏng dòng 4–20 mA</h3><p>Phân biệt chế độ phát dòng và giả lập bộ truyền hai dây. Đối chiếu đầu vào chủ động hay thụ động trong tài liệu mô-đun. Chỉ cần kiểm tra phép tính thì dùng thanh kéo trong bài.</p></div>
+<h2>Quy đổi trong TIA Portal bằng hai lệnh</h2>
+<p>Mô-đun analog của S7-1200 trả về số nguyên, không trả về mA. Khi chọn đúng chế độ 4–20 mA, 4 mA ứng với 0 và 20 mA ứng với 27648. Chương trình chỉ cần đưa về tỷ lệ 0–1 rồi nhân ra đơn vị:</p>
+<pre><code>#TyLe  := NORM_X(MIN := 0, VALUE := "AI_Muc", MAX := 27648);
+"Muc_m" := SCALE_X(MIN := 0.0, VALUE := #TyLe, MAX := 5.0);</code></pre>
+<p>Hai số 0.0 và 5.0 là dải đo của cảm biến, phải lấy từ nhãn hoặc phần cài đặt của chính cảm biến đó. Bồn cao 5 m nhưng cảm biến cài 0–10 m mà bạn vẫn ghi 5.0 thì số trên màn hình luôn bằng một nửa thực tế.</p>
+<h2>CPU S7-1200 có đọc trực tiếp được 4–20 mA không?</h2>
+<p>Ngõ vào analog có sẵn trên các CPU phổ biến như 1212C, 1214C là loại 0–10 V. Muốn đọc 4–20 mA đúng cách, bạn dùng mô-đun SM 1231. Trong đồ án, một số bạn mắc điện trở 500 Ω để đổi 4–20 mA thành 2–10 V. Cách này chạy được để học, nhưng khi đó 4 mA không còn là 0 mà là khoảng 5530, nên hệ số quy đổi phải đổi theo.</p>
+<h2>Hai dây, ba dây, bốn dây</h2>
+<ul><li><b>Hai dây:</b> nguồn và tín hiệu đi chung. Dòng chạy từ 24 V qua cảm biến, rồi vào ngõ analog, về 0 V.</li><li><b>Ba dây:</b> nguồn riêng, tín hiệu và nguồn dùng chung 0 V.</li><li><b>Bốn dây:</b> nguồn và tín hiệu tách hẳn.</li></ul>
+<p>Đấu nhầm cảm biến hai dây như loại bốn dây là lỗi rất phổ biến: đồng hồ có điện áp nhưng PLC đọc 0. Hãy xem sơ đồ của cả cảm biến lẫn mô-đun trước khi cấp nguồn.</p>
+<h2>Đọc hiểu giá trị ngoài dải</h2><div class="tbw"><table><thead><tr><th scope="col">Dòng đọc được</th><th scope="col">Thường có nghĩa</th><th scope="col">Việc cần làm</th></tr></thead><tbody><tr><td>0 mA</td><td>Đứt dây, mất nguồn</td><td>Báo lỗi, không coi là bồn cạn</td></tr><tr><td>Khoảng 3,6 mA trở xuống</td><td>Nhiều cảm biến dùng để báo hỏng</td><td>Tra tài liệu cảm biến</td></tr><tr><td>4–20 mA</td><td>Đang đo bình thường</td><td>Quy đổi và dùng</td></tr><tr><td>Khoảng 21 mA trở lên</td><td>Báo hỏng hoặc vượt dải</td><td>Báo lỗi, dừng tự động bơm</td></tr></tbody></table></div><p>Đừng để số lỗi đi thẳng vào phép điều khiển. Một bồn "cạn giả" vì đứt dây có thể khiến bơm chạy mãi và tràn nước.</p>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Nếu dải đo là 2 đến 10 m, 12 mA có còn là 2,5 m?</summary><p>Không. Tỷ lệ vẫn là 50%, nên mức mới là 2 + (10 − 2) × 0,5 = 6 m. Phần trăm mức cũng không nhất thiết bằng phần trăm thể tích nếu tiết diện bồn thay đổi.</p></details><details><summary>Mức nước nhảy liên tục vài phân, có phải cảm biến hỏng?</summary><p>Chưa chắc. Mặt nước gợn sóng, bơm rung hoặc dây tín hiệu đi chung máng với dây động lực đều gây nhảy số. Thử lấy trung bình vài giây trong chương trình và dùng dây có lớp chống nhiễu trước khi thay cảm biến.</p></details><details><summary>Đo chất lỏng khác nước thì công thức có đổi không?</summary><p>Công thức mA không đổi, nhưng với cảm biến đo mức kiểu áp suất, khối lượng riêng ảnh hưởng trực tiếp. Cùng độ cao, dầu nhẹ hơn nước nên áp suất nhỏ hơn và cảm biến sẽ báo mức thấp hơn thực tế.</p></details><h2>Bài tập tự làm</h2>
+<ol><li>Cảm biến 0–10 bar gửi 14 mA. Áp suất là bao nhiêu? (Đáp số: 6,25 bar.)</li><li>Cảm biến nhiệt độ từ −50 đến 150 °C gửi 9 mA. Nhiệt độ là bao nhiêu? (Đáp số: 12,5 °C.)</li><li>Viết thêm điều kiện: giá trị thô ngoài khoảng cho phép quá 2 giây thì bật cảnh báo và giữ bơm ở trạng thái dừng.</li></ol>
+<p><b>Nhớ ba ý:</b> trừ 4 trước khi tính tỷ lệ, dải đo lấy từ cảm biến chứ không lấy từ bồn, và 0 mA là lỗi chứ không phải bồn cạn.</p>
+<div class="kit" data-sp="hmi,tb,tag" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+
+<section class="nguon"><h2>Video và nguồn tham khảo</h2><ul><li><a href="https://www.tiktok.com/@jr.automation/video/7716059208738688262" target="_blank" rel="noopener">Video tình huống này trên TikTok</a></li><li><a href="https://knowledge.ni.com/KnowledgeArticleDetails?id=kA00Z000000PASfSAO" target="_blank" rel="noopener">NI, bài về tín hiệu 4–20 mA</a></li></ul></section></article><nav class="tiep" aria-label="Bài tiếp theo"><h2>Bài tiếp theo về Cảm biến</h2><a class="tiep__bai" href="bai-cam-bien-pnp-npn.html"><b>Cảm biến PNP hay NPN: đấu vào PLC thế nào cho đúng?</b><span>Đèn trên cảm biến sáng mà đèn ngõ vào PLC không sáng. Rất nhiều lần cảm biến không hỏng, chỉ là chân chung đấu ngược kiểu.</span><span class="tiep__nut">Đọc bài 2</span></a><p>Bài còn lại trong chủ đề này: <a href="bai-cam-bien-dut-day-ne43.html">Cảm biến 4–20 mA đứt dây: phát hiện bằng ngưỡng 3,6 mA và 21 mA</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

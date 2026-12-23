@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task trên Omron NJ/NX: việc nào chạy 2 ms, việc nào chạy chậm hơn? | JR Automation</title>
+<meta name="description" content="PLC Omron dòng NJ/NX chạy chương trình theo chu kỳ cố định. Đặt đúng việc vào đúng task thì máy chạy đều, dồn hết vào một chỗ thì trục giật và báo quá chu kỳ.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-omron-task-chu-ky.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="Task trên Omron NJ/NX: việc nào chạy 2 ms, việc nào chạy chậm hơn? | JR Automation">
+<meta property="og:description" content="PLC Omron dòng NJ/NX chạy chương trình theo chu kỳ cố định. Đặt đúng việc vào đúng task thì máy chạy đều, dồn hết vào một chỗ thì trục giật và báo quá chu kỳ.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-omron-task-chu-ky.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="plc-thuc-hanh.html#omron">Omron NX1P2</a></p><h1>Task trên Omron NJ/NX: việc nào chạy 2 ms, việc nào chạy chậm hơn?</h1><p class="lead">PLC Omron dòng NJ/NX chạy chương trình theo chu kỳ cố định. Đặt đúng việc vào đúng task thì máy chạy đều, dồn hết vào một chỗ thì trục giật và báo quá chu kỳ.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">Omron NX1P2, bài 2 trên 3</p><ol><li><a href="bai-omron-kiem-tra-tin-hieu-vao.html">Tín hiệu vào có đổi, vì sao biến Omron vẫn đứng yên?</a></li><li><a href="bai-omron-task-chu-ky.html" aria-current="page">Task trên Omron NJ/NX: việc nào chạy 2 ms, việc nào chạy chậm hơn?</a></li><li><a href="bai-omron-thoi-gian-dap-ung.html">Từ cảm biến đến xi lanh mất bao lâu trên NX1P2?</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>Chu kỳ cố định khác vòng quét thường ở đâu?</h2>
+<p>Nhiều PLC chạy kiểu xong vòng này thì chạy ngay vòng khác. Chương trình dài thì vòng dài, ngắn thì vòng ngắn. Dòng NJ/NX của Omron thì khác: task chính chạy lại đúng sau mỗi khoảng thời gian bạn đặt, ví dụ 2 ms một lần. Chạy xong sớm thì chờ đến hẹn.</p>
+<p>Nhờ vậy khoảng cách giữa hai lần đọc cảm biến luôn đều. Điều khiển trục servo rất cần sự đều đặn này.</p>
+<h2>Hai loại task</h2>
+<div class="tbw"><table><thead><tr><th scope="col">Loại</th><th scope="col">Đặc điểm</th><th scope="col">Nên đặt gì vào</th></tr></thead><tbody><tr><td>Primary periodic task</td><td>Chỉ có một, ưu tiên cao nhất, không bị task khác chen ngang</td><td>Điều khiển trục, I/O cần phản ứng nhanh, khóa liên động</td></tr><tr><td>Periodic task</td><td>Chu kỳ là bội số của task chính, có thể bị task ưu tiên cao hơn chen ngang</td><td>Đèn báo, tính toán thống kê, dữ liệu cho HMI</td></tr></tbody></table></div>
+<p>Đây là cách phân chia trong bài hướng dẫn của Omron châu Âu cho dòng NJ. Ví dụ của họ đặt task chính 500 µs, task chu kỳ 2000 µs, gấp 4 lần.</p>
+<p>Riêng CPU NX1P2, chu kỳ ngắn nhất của task chính là 2 ms, và tài liệu điều khiển trục của Omron ghi rằng trục chỉ gán được vào task chính. CPU này nhỏ hơn NJ nên đừng lấy con số 500 µs trong ví dụ để đặt cho nó.</p>
+<h2>Một chu kỳ gồm những gì?</h2>
+<p>Trong task chính, CPU làm ba nhóm việc: làm tươi I/O, chạy chương trình người dùng và tính điều khiển trục. Tổng thời gian ba việc phải nhỏ hơn chu kỳ. Ví dụ đo được:</p>
+<ul><li>Làm tươi I/O: 0,2 ms</li><li>Chương trình: 0,7 ms</li><li>Điều khiển trục: 0,3 ms</li></ul>
+<p>Tổng 1,2 ms trên chu kỳ 2 ms, tức dùng 60%. Còn 40% dự phòng cho những lúc chương trình đi vào nhánh dài. Nếu lúc thường đã 90% thì một nhánh xử lý lỗi cũng đủ làm quá chu kỳ.</p>
+<div class="kit" data-sp="sensor,lan" data-cho="giua"><h3>Cảm biến và cáp mạng cho bài thử</h3><p>Cáp mạng nối máy tính với NX1P2 để xem thời gian task online. Cảm biến dùng để thử tín hiệu nhanh ở bài kế tiếp.</p></div>
+<h2>Dấu hiệu bạn đang dồn việc sai chỗ</h2>
+<ul><li>Lỗi quá chu kỳ chỉ xuất hiện khi mở một trang HMI hoặc khi xuất báo cáo.</li><li>Thêm một vòng FOR xử lý mảng 1000 phần tử là máy báo lỗi.</li><li>Trục chạy mượt khi không có sản phẩm, giật khi có dữ liệu cần tính.</li></ul>
+<p>Cách sửa không phải là kéo dài chu kỳ ngay. Trước hết hãy chuyển việc không gấp sang task chậm hơn, hoặc chia vòng lặp dài thành nhiều phần nhỏ.</p>
+<pre><code>// Chia mảng 1000 phần tử thành 50 phần tử mỗi chu kỳ
+FOR i := ViTri TO ViTri + 49 DO
+    Tong := Tong + DuLieu[i];
+END_FOR;
+
+ViTri := ViTri + 50;
+IF ViTri &gt; 999 THEN          // mảng khai báo 0..999
+    KetQua := Tong;
+    Tong   := 0;
+    ViTri  := 0;
+END_IF;</code></pre>
+<p>Với chu kỳ 2 ms, đoạn này quét hết mảng sau 20 chu kỳ, tức 40 ms. Với một số liệu thống kê thì quá đủ nhanh.</p>
+<h2>Chia việc cho một máy đóng gói nhỏ</h2>
+<div class="tbw"><table><thead><tr><th scope="col">Công việc</th><th scope="col">Cần nhanh cỡ nào</th><th scope="col">Đặt ở đâu</th></tr></thead><tbody><tr><td>Bắt mép sản phẩm để cắt</td><td>Vài ms</td><td>Task chính</td></tr><tr><td>Hai trục servo</td><td>Mỗi chu kỳ</td><td>Task chính</td></tr><tr><td>Khóa liên động cửa</td><td>Nhanh, chắc chắn</td><td>Task chính</td></tr><tr><td>Tính sản lượng theo giờ</td><td>Vài trăm ms</td><td>Task chậm</td></tr><tr><td>Chuẩn bị chữ hiển thị trên HMI</td><td>Vài trăm ms</td><td>Task chậm</td></tr></tbody></table></div>
+<p>Khóa liên động trong chương trình chỉ là lớp điều khiển. Chức năng an toàn cho người phải do mạch an toàn riêng đảm nhận.</p>
+<h2>Hai task dùng chung một biến</h2>
+<p>Task chậm có thể bị task chính chen ngang giữa chừng. Nếu task chậm đang ghi một mảng 10 số mà task chính đọc cùng lúc, nó có thể thấy nửa cũ nửa mới. Cách đơn giản nhất: mỗi biến chỉ do một task ghi, và dùng một bit báo "dữ liệu đã xong" để task kia biết lúc nào được đọc.</p>
+<h2>Kiểm tra trong Sysmac Studio</h2>
+<ol><li>Mở phần Task Settings, ghi lại chu kỳ và danh sách chương trình trong từng task.</li><li>Chạy trên mô phỏng hoặc trên máy khi khu vực an toàn, xem thời gian thực thi trung bình và lớn nhất.</li><li>Tính phần trăm = thời gian lớn nhất / chu kỳ. Ghi vào báo cáo.</li><li>Chuyển một chương trình không gấp sang task chậm, đo lại và so sánh.</li></ol>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Đặt chu kỳ càng ngắn càng tốt?</summary><p>Không. Chu kỳ ngắn làm CPU bận hơn mà cơ cấu chậm không hưởng lợi. Van khí nén cần hàng chục ms để tác động thì quét 2 ms hay 4 ms cũng không khác.</p></details>
+<details><summary>Xem lỗi quá chu kỳ ở đâu?</summary><p>Trong cửa sổ Troubleshooting của Sysmac Studio. Cách bộ điều khiển phản ứng với lỗi này có thể cài đặt, chi tiết ở tài liệu W501.</p></details>
+<details><summary>Đồ án chỉ có vài nút nhấn thì cần chia task không?</summary><p>Không cần. Một task chính là đủ. Nhưng bạn nên đo và ghi thời gian thực thi, hội đồng hỏi là trả lời được ngay.</p></details>
+<h2>Bài tập tự làm</h2>
+<ol><li>Task chính 4 ms, thời gian lớn nhất 3,1 ms. Tính phần trăm và nhận xét.</li><li>Mảng 600 phần tử, mỗi chu kỳ 2 ms xử lý 30 phần tử. Bao lâu xong một lượt?</li><li>Liệt kê công việc trong mô hình của bạn, xếp vào task nhanh hoặc chậm và ghi lý do.</li></ol>
+<p><b>Nhớ ba ý:</b> task chính dành cho việc gấp, tổng thời gian phải còn dự phòng, và mỗi biến chỉ do một task ghi.</p>
+<div class="kit" data-sp="psu,tb,tag" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+<section class="nguon"><h2>Nguồn tham khảo</h2><ul><li><a href="https://automation-knowledge-base.omron.eu/support/solutions/articles/103000352653-an-overview-of-task-management-with-the-nj-series-controller" target="_blank" rel="noopener">Omron Europe, An overview of task management with the NJ-series controller</a></li><li><a href="https://www.manualslib.com/manual/1439722/Omron-Nx701-1.html?page=58" target="_blank" rel="noopener">Omron, NJ/NX-series Motion Control User's Manual (W507), chu kỳ task theo từng CPU</a></li><li><a href="https://assets.omron.eu/downloads/manual/en/v16/w501_nj_nx-series_cpu_unit_software_users_manual_en.pdf" target="_blank" rel="noopener">Omron, NJ/NX-series CPU Unit Software User's Manual (W501)</a></li></ul></section></article><nav class="tiep" aria-label="Bài tiếp theo"><h2>Bài tiếp theo về Omron NX1P2</h2><a class="tiep__bai" href="bai-omron-thoi-gian-dap-ung.html"><b>Từ cảm biến đến xi lanh mất bao lâu trên NX1P2?</b><span>Hộp đã qua khỏi vị trí thì xi lanh mới đẩy. Trước khi đổ lỗi cho PLC chậm, hãy cộng thử từng khâu trễ, bạn sẽ thấy khâu nào đáng sửa.</span><span class="tiep__nut">Đọc bài 3</span></a><p>Bài còn lại trong chủ đề này: <a href="bai-omron-kiem-tra-tin-hieu-vao.html">Tín hiệu vào có đổi, vì sao biến Omron vẫn đứng yên?</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task, Program, Routine trong Studio 5000: sắp xếp một dự án cho gọn | JR Automation</title>
+<meta name="description" content="Dự án mới luôn có sẵn MainTask, MainProgram, MainRoutine. Hiểu ba tầng này, bạn biết đặt chương trình ở đâu và đặt chu kỳ bao nhiêu.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-rockwell-task-program-routine.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="Task, Program, Routine trong Studio 5000: sắp xếp một dự án cho gọn | JR Automation">
+<meta property="og:description" content="Dự án mới luôn có sẵn MainTask, MainProgram, MainRoutine. Hiểu ba tầng này, bạn biết đặt chương trình ở đâu và đặt chu kỳ bao nhiêu.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-rockwell-task-program-routine.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="plc-thuc-hanh.html#rockwell">Rockwell CompactLogix</a></p><h1>Task, Program, Routine trong Studio 5000: sắp xếp một dự án cho gọn</h1><p class="lead">Dự án mới luôn có sẵn MainTask, MainProgram, MainRoutine. Hiểu ba tầng này, bạn biết đặt chương trình ở đâu và đặt chu kỳ bao nhiêu.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">Rockwell CompactLogix, bài 3 trên 3</p><ol><li><a href="bai-rockwell-pham-vi-tag.html">Chọn phạm vi tag trong Studio 5000</a></li><li><a href="bai-rockwell-timer-ton-tof-rto.html">TON, TOF, RTO trong Studio 5000: đọc đúng .EN, .TT, .DN, .ACC</a></li><li><a href="bai-rockwell-task-program-routine.html" aria-current="page">Task, Program, Routine trong Studio 5000: sắp xếp một dự án cho gọn</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>Ba tầng của một dự án</h2>
+<ul><li><b>Task</b> quyết định khi nào chạy và ưu tiên ra sao.</li><li><b>Program</b> gom các routine và tag riêng của một cụm máy.</li><li><b>Routine</b> chứa lệnh, viết bằng ladder, ST, FBD hoặc SFC.</li></ul>
+<p>Hình dung một nhà máy: Task là lịch làm việc, Program là từng tổ, Routine là từng công việc của tổ. Bộ điều khiển tại một thời điểm chỉ làm một task, và trong task đó chỉ chạy một program.</p>
+<h2>Ba loại task</h2>
+<div class="tbw"><table><thead><tr><th scope="col">Loại</th><th scope="col">Chạy khi nào</th><th scope="col">Dùng cho</th></tr></thead><tbody><tr><td>Continuous</td><td>Xong thì chạy lại ngay, ưu tiên thấp nhất</td><td>Phần lớn logic thông thường</td></tr><tr><td>Periodic</td><td>Đúng mỗi khoảng thời gian đặt trước</td><td>PID, đọc analog, việc cần đều đặn</td></tr><tr><td>Event</td><td>Khi có sự kiện kích hoạt</td><td>Bắt tín hiệu nhanh, đồng bộ trục</td></tr></tbody></table></div>
+<p>Bộ điều khiển ControlLogix 5580 hỗ trợ tới 32 task, nhưng chỉ được một task Continuous. Không có task Continuous cũng được. Task Periodic mặc định 10 ms.</p>
+<p>Task Periodic và Event có mức ưu tiên từ 1 đến 15. Số nhỏ là ưu tiên cao. Task ưu tiên cao chen ngang task ưu tiên thấp, làm xong thì trả quyền lại đúng chỗ đã dừng.</p>
+<h2>Tính xem bộ điều khiển có quá tải không</h2>
+<p>Tài liệu Rockwell yêu cầu chu kỳ của task phải dài hơn tổng thời gian chạy các program bên trong. Nếu tới giờ chạy mà lần trước chưa xong, bộ điều khiển ghi một lỗi nhẹ (task overlap).</p>
+<p>Ví dụ dự án có hai task Periodic:</p>
+<div class="tbw"><table><thead><tr><th scope="col">Task</th><th scope="col">Chu kỳ</th><th scope="col">Thời gian chạy</th><th scope="col">Tỷ lệ</th></tr></thead><tbody><tr><td>T_PID</td><td>10 ms</td><td>3 ms</td><td>30%</td></tr><tr><td>T_Analog</td><td>50 ms</td><td>8 ms</td><td>16%</td></tr><tr><td>Cộng</td><td></td><td></td><td>46%</td></tr></tbody></table></div>
+<p>Còn khoảng 54% cho task Continuous và truyền thông. Nếu hạ chu kỳ T_PID xuống 4 ms, riêng nó đã chiếm 75%. HMI sẽ cập nhật chậm và task Continuous dài ra thấy rõ.</p>
+<div class="kit" data-sp="lan,hmi" data-cho="giua"><h3>Cáp mạng và HMI để thử với bộ điều khiển</h3><p>Cáp mạng dùng để nạp chương trình và xem thời gian task. HMI chỉ cần khi bạn muốn thử tải truyền thông.</p></div>
+<h2>Ví dụ sắp xếp dây chuyền hai băng tải</h2>
+<pre><code>Controller
+ ├─ T_Chinh (Continuous)
+ │   ├─ P_BangTai_A : R_Main, R_TrinhTu, R_NgoRa
+ │   ├─ P_BangTai_B : R_Main, R_TrinhTu, R_NgoRa
+ │   └─ P_CanhBao   : R_Main
+ └─ T_10ms (Periodic, 10 ms, ưu tiên 5)
+     └─ P_NhietDo   : R_Main, R_PID</code></pre>
+<p>P_BangTai_A và P_BangTai_B có tag riêng ở phạm vi Program nên dùng chung tên mà không đụng nhau. Bài 1 của chủ đề này nói kỹ về phạm vi tag.</p>
+<p>Mỗi program phải chỉ định một Main Routine. Các routine khác chỉ chạy khi được gọi bằng lệnh JSR từ routine chính. Viết xong R_NgoRa mà quên JSR thì ngõ ra không bao giờ đổi, dù nạp chương trình không báo lỗi gì.</p>
+<h2>Vì sao PID phải ở task Periodic?</h2>
+<p>Khối PID tính tích phân và vi phân dựa trên khoảng thời gian giữa hai lần chạy. Đặt trong Continuous, khoảng này lúc 3 ms, lúc 9 ms tùy chương trình đi nhánh nào. Kết quả là nhiệt độ dao động dù thông số PID không đổi. Đặt vào Periodic 100 ms rồi khai báo đúng 100 ms cho khối PID, phép tính sẽ ổn định.</p>
+<p>Nhiệt độ thay đổi chậm nên 100 ms, thậm chí 500 ms là đủ. Đừng đặt 1 ms chỉ vì nghĩ nhanh là tốt.</p>
+<h2>Watchdog</h2>
+<p>Mỗi task có một bộ canh giờ. Nếu một lần chạy vượt thời gian này, bộ điều khiển báo lỗi nặng và dừng. Vòng lặp FOR hoặc JMP quay lại phía trước mà điều kiện thoát sai là thủ phạm hay gặp. Sửa vòng lặp chứ đừng tăng watchdog cho qua.</p>
+<h2>Các bước kiểm tra một dự án</h2>
+<ol><li>Mở Task Properties của từng task, ghi loại, chu kỳ, ưu tiên.</li><li>Khi online, vào thẻ Monitor, xem thời gian chạy lớn nhất và số lần overlap.</li><li>Tính tỷ lệ như bảng trên. Tổng các task Periodic nên chừa phần dư đáng kể cho truyền thông.</li><li>Kiểm tra mỗi routine đều có nơi gọi JSR.</li><li>Kiểm tra mỗi ngõ ra chỉ được ghi ở một routine.</li></ol>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Đồ án nhỏ có cần nhiều task không?</summary><p>Một task Continuous là đủ cho nút nhấn, cảm biến và van. Thêm một task Periodic khi có PID hoặc đọc analog cần đều.</p></details>
+<details><summary>Nên chia program theo máy hay theo chức năng?</summary><p>Theo cụm máy, như băng tải A, băng tải B, trạm đóng gói. Khi một cụm hỏng, bạn biết mở đúng program nào. Chia theo chức năng kiểu "tất cả timer" thì dò rất mệt.</p></details>
+<details><summary>CompactLogix có gì khác?</summary><p>Theo tài liệu Studio 5000, một số bộ điều khiển CompactLogix dùng riêng một task ưu tiên 6 để xử lý I/O. Task của bạn ưu tiên cao hơn 6 mà chạy quá lâu có thể làm chậm việc đọc ghi I/O.</p></details>
+<h2>Bài tập tự làm</h2>
+<ol><li>Task 20 ms chạy hết 6 ms, task 100 ms chạy hết 15 ms. Tính tổng tỷ lệ.</li><li>Vẽ cây dự án cho mô hình của bạn, ghi rõ loại task và routine chính.</li><li>Cố ý bỏ một lệnh JSR trong mô phỏng, tìm lỗi bằng cách xem routine nào không được quét.</li></ol>
+<p><b>Nhớ ba ý:</b> Task là lịch, Program là cụm máy, Routine là lệnh; chu kỳ phải dài hơn thời gian chạy; và PID đặt ở task Periodic.</p>
+<div class="kit" data-sp="psu,sensor,usb" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+<section class="nguon"><h2>Nguồn tham khảo</h2><ul><li><a href="https://www.rockwellautomation.com/en-us/docs/technical/logix5000/_online/1756-um543/controllogix-5580-and-guardlogix-5580-controllers-/develop-standard-applications/tasks.html" target="_blank" rel="noopener">Rockwell Automation, ControlLogix 5580 User Manual (1756-UM543), mục Tasks</a></li><li><a href="https://www.rockwellautomation.com/en-ua/docs/studio-5000-logix-designer/38-00/contents-ditamap/studio-5000-logix-designer/tasks--programs--and-routines/tasks.html" target="_blank" rel="noopener">Rockwell Automation, Studio 5000 Logix Designer, Tasks</a></li></ul></section></article><nav class="tiep" aria-label="Học tiếp"><h2>Bạn đã tới bài cuối về Rockwell CompactLogix</h2><p>Xem lại: <a href="bai-rockwell-pham-vi-tag.html">Chọn phạm vi tag trong Studio 5000</a>, <a href="bai-rockwell-timer-ton-tof-rto.html">TON, TOF, RTO trong Studio 5000: đọc đúng .EN, .TT, .DN, .ACC</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

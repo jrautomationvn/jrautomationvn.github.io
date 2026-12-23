@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cảm biến 4–20 mA đứt dây: phát hiện bằng ngưỡng 3,6 mA và 21 mA | JR Automation</title>
+<meta name="description" content="Dây cảm biến đứt, HMI báo mức nước âm, bơm vẫn chạy. Chỉ cần vài dòng chương trình là PLC phân biệt được bồn cạn với cảm biến hỏng.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-cam-bien-dut-day-ne43.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="Cảm biến 4–20 mA đứt dây: phát hiện bằng ngưỡng 3,6 mA và 21 mA | JR Automation">
+<meta property="og:description" content="Dây cảm biến đứt, HMI báo mức nước âm, bơm vẫn chạy. Chỉ cần vài dòng chương trình là PLC phân biệt được bồn cạn với cảm biến hỏng.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-cam-bien-dut-day-ne43.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="cam-bien-hmi.html#cam-bien">Cảm biến</a></p><h1>Cảm biến 4–20 mA đứt dây: phát hiện bằng ngưỡng 3,6 mA và 21 mA</h1><p class="lead">Dây cảm biến đứt, HMI báo mức nước âm, bơm vẫn chạy. Chỉ cần vài dòng chương trình là PLC phân biệt được bồn cạn với cảm biến hỏng.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">Cảm biến, bài 3 trên 3</p><ol><li><a href="bai-cam-bien-4-20ma.html">Cảm biến 4–20 mA báo 12 mA thì bồn cao bao nhiêu?</a></li><li><a href="bai-cam-bien-pnp-npn.html">Cảm biến PNP hay NPN: đấu vào PLC thế nào cho đúng?</a></li><li><a href="bai-cam-bien-dut-day-ne43.html" aria-current="page">Cảm biến 4–20 mA đứt dây: phát hiện bằng ngưỡng 3,6 mA và 21 mA</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>Bốn vùng của tín hiệu 4–20 mA</h2>
+<p>Hiệp hội người dùng NAMUR có khuyến nghị NE 43 để các hãng báo lỗi cảm biến giống nhau. Bảng dưới theo cách Beckhoff trình bày lại khuyến nghị này:</p>
+<div class="tbw"><table><thead><tr><th scope="col">Dòng điện</th><th scope="col">Ý nghĩa</th></tr></thead><tbody><tr><td>Từ 0 đến 3,6 mA</td><td>Báo lỗi</td></tr><tr><td>Trên 3,8 đến dưới 20,5 mA</td><td>Giá trị đo, kể cả hơi vượt dải</td></tr><tr><td>Từ 21 mA trở lên</td><td>Báo lỗi</td></tr><tr><td>Khoảng ở giữa, như 3,7 hay 20,8 mA</td><td>Vùng đệm, chưa kết luận</td></tr></tbody></table></div>
+<p>Vì sao chừa đoạn 3,8 đến 4 mA? Vì cảm biến có thể trôi điểm 0 một chút. Đọc 3,9 mA nghĩa là bồn cạn và cảm biến lệch nhẹ, chưa phải hỏng.</p>
+<h2>Đổi ngưỡng sang số của PLC</h2>
+<p>Trên ngõ vào analog 4–20 mA của S7-1200, 4 mA ứng với 0 và 20 mA ứng với 27648. Công thức:</p>
+<p>Số thô = (I − 4) / 16 × 27648</p>
+<div class="tbw"><table><thead><tr><th scope="col">Dòng</th><th scope="col">Số thô</th><th scope="col">Dùng làm</th></tr></thead><tbody><tr><td>3,6 mA</td><td>−691</td><td>Ngưỡng lỗi dưới</td></tr><tr><td>3,8 mA</td><td>−346</td><td>Hết vùng lỗi dưới</td></tr><tr><td>20,5 mA</td><td>28512</td><td>Hết vùng lỗi trên</td></tr><tr><td>21 mA</td><td>29376</td><td>Ngưỡng lỗi trên</td></tr></tbody></table></div>
+<p>Số âm là bình thường ở đây. Lỗi hay gặp là đọc vào biến kiểu UInt hoặc Word, khi đó −691 biến thành 64845 và bồn cạn bỗng thành đầy tràn. Hãy dùng kiểu Int.</p>
+<p>Một số mô-đun có sẵn chức năng báo đứt dây, và khi đứt hẳn thì trả về một giá trị đặc biệt. Giá trị này tùy mô-đun, hãy tra tài liệu đúng mã hàng bạn đang dùng.</p>
+<div class="kit" data-sp="ma,psu" data-cho="giua"><h3>Bộ phát dòng 4–20 mA để thử ngưỡng lỗi</h3><p>Bài này cần giả lập dòng ngoài dải 4–20 mA. Hỏi shop xem bộ phát có chỉnh được xuống dưới 3,6 mA và lên trên 21 mA không.</p></div>
+<h2>Viết khối kiểm tra lỗi</h2>
+<pre><code>// #Tho: Int, đọc thẳng từ ngõ vào analog
+#NgoaiDai := #Tho &lt;= -691 OR #Tho &gt;= 29376;
+
+// Chờ 4 s để không báo nhầm khi nhiễu thoáng qua
+#TreLoi(IN := #NgoaiDai, PT := T#4s);
+
+IF #TreLoi.Q THEN
+    #LoiCamBien := TRUE;
+ELSIF #XacNhan AND #Tho &gt; -346 AND #Tho &lt; 28512 THEN
+    #LoiCamBien := FALSE;            // người vận hành xác nhận
+END_IF;
+
+IF NOT #NgoaiDai THEN
+    #Muc_m := INT_TO_REAL(#Tho) / 27648.0 * 5.0;
+END_IF;                              // lỗi thì giữ số cuối
+
+#ChoPhepBom := NOT #NgoaiDai AND NOT #LoiCamBien;</code></pre>
+<p>Thời gian 4 giây là con số thường đi kèm hướng dẫn áp dụng NE 43. Cảnh báo có thể chờ 4 giây, nhưng dòng cuối thì không chờ: dữ liệu vừa ra ngoài dải là khóa bơm ngay.</p>
+<p>Ngưỡng vào lỗi và ngưỡng hết lỗi khác nhau (−691 và −346). Nhờ khoảng cách này, tín hiệu dao động quanh 3,6 mA không làm cảnh báo bật tắt liên tục.</p>
+<h2>Khi lỗi thì máy nên làm gì?</h2>
+<p>Không có câu trả lời chung, phải xét hậu quả:</p>
+<div class="tbw"><table><thead><tr><th scope="col">Ứng dụng</th><th scope="col">Nếu cảm biến hỏng</th><th scope="col">Phản ứng hợp lý</th></tr></thead><tbody><tr><td>Bơm vào bồn</td><td>Có thể tràn</td><td>Dừng bơm, báo động</td></tr><tr><td>Bơm hút khỏi bồn</td><td>Bơm chạy khô, cháy bơm</td><td>Dừng bơm, báo động</td></tr><tr><td>Gia nhiệt</td><td>Quá nhiệt</td><td>Cắt gia nhiệt</td></tr><tr><td>Quạt làm mát</td><td>Thiếu mát</td><td>Cho quạt chạy tối đa</td></tr></tbody></table></div>
+<p>Giữ số cuối trên HMI giúp người vận hành biết mức trước khi hỏng, nhưng phải kèm dấu hiệu rõ, ví dụ số chuyển xám và có chữ "Lỗi cảm biến". Nếu không, họ sẽ tin vào một con số đã chết.</p>
+<p>Với bồn có nguy cơ tràn gây hại, cần thêm công tắc mức độc lập, không dựa vào một cảm biến analog.</p>
+<h2>Các bước thử</h2>
+<ol><li>Dùng bộ phát dòng đưa lần lượt 4, 12, 20 mA. Kiểm tra mức 0; 2,5 và 5 m.</li><li>Đưa 3,9 mA. Không được báo lỗi.</li><li>Đưa 3,5 mA trong 2 giây rồi trả về 12 mA. Bơm bị khóa trong 2 giây nhưng không có cảnh báo.</li><li>Đưa 3,5 mA quá 4 giây. Phải có cảnh báo và cảnh báo giữ lại tới khi xác nhận.</li><li>Tắt nguồn vòng dòng, rút một dây tín hiệu rồi bật lại. Kết quả phải giống ca 4.</li></ol>
+<p>Không có bộ phát dòng thì ghi số thô bằng biến mô phỏng: 0, 13824, 27648, −173, −864.</p>
+<h2>Dòng thấp chưa chắc là đứt dây</h2>
+<p>Nguồn nuôi vòng dòng bị sụt, đấu sai cực, hoặc bộ truyền tín hiệu tự báo lỗi cũng cho dòng thấp. Vì vậy dòng chữ trên HMI nên là "Lỗi tín hiệu cảm biến mức", kèm hướng dẫn kiểm tra nguồn, dây rồi tới cảm biến. Ghi thẳng "Đứt dây" dễ dẫn thợ sửa đi sai hướng.</p>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Cảm biến 0–10 V có làm được như vậy không?</summary><p>Khó hơn. Bồn cạn cũng 0 V, đứt dây cũng gần 0 V. Có thể chọn loại 2–10 V hoặc 0,5–4,5 V, khi đó mức 0 V nghĩa là lỗi.</p></details>
+<details><summary>Mọi cảm biến đều theo NE 43 không?</summary><p>Không. Có loại cho chọn báo lỗi mức thấp hoặc mức cao, có loại dùng ngưỡng riêng. Xem mục "failure signal" hoặc "alarm current" trong tài liệu.</p></details>
+<details><summary>Chỉ đặt một ngưỡng dưới 4 mA là lỗi được không?</summary><p>Được nhưng hay báo nhầm. Cảm biến lệch xuống 3,95 mA khi bồn cạn là chuyện bình thường.</p></details>
+<h2>Bài tập tự làm</h2>
+<ol><li>Tính số thô cho 3,5 mA và 21,5 mA.</li><li>Sửa khối trên cho cảm biến áp suất 0–10 bar.</li><li>Viết hướng dẫn 4 dòng hiện trên HMI khi có lỗi này.</li></ol>
+<p><b>Nhớ ba ý:</b> dưới 3,6 mA hoặc từ 21 mA trở lên là lỗi, đọc bằng kiểu Int, và khóa cơ cấu ngay không chờ cảnh báo.</p>
+<div class="kit" data-sp="hmi,tb,tag" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+<section class="nguon"><h2>Nguồn tham khảo</h2><ul><li><a href="https://infosys.beckhoff.com/content/1033/el3182/4004665227.html" target="_blank" rel="noopener">Beckhoff, NAMUR basic information</a></li><li><a href="https://ask.instrumentationtools.com/t/what-is-namur-ne43/6347" target="_blank" rel="noopener">Inst Tools, What is NAMUR NE43?</a></li><li><a href="https://media.baumer.com/mamfile_1820890.pdf" target="_blank" rel="noopener">Baumer, tài liệu về tín hiệu 0–20 mA và 4–20 mA</a></li></ul></section></article><nav class="tiep" aria-label="Học tiếp"><h2>Bạn đã tới bài cuối về Cảm biến</h2><p>Xem lại: <a href="bai-cam-bien-4-20ma.html">Cảm biến 4–20 mA báo 12 mA thì bồn cao bao nhiêu?</a>, <a href="bai-cam-bien-pnp-npn.html">Cảm biến PNP hay NPN: đấu vào PLC thế nào cho đúng?</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

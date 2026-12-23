@@ -26,26 +26,13 @@ const jrSanPham = {
   usb: {ten: 'USB Kingston 3.0', mota: 'Sao lưu dự án, video và báo cáo trước ngày bảo vệ',
     link: 'https://s.shopee.vn/3B9yEBgD7X', anh: 'https://down-aka-vn.img.susercontent.com/vn-11134207-820l4-mffdvdmt1jwqcb_tn.webp'}
 };
-// Mỗi bài có hai chỗ hiện sản phẩm: giữa bài và cuối bài.
-const jrBai = {
-  'siemens': {giua: ['sensor', 'psu'], cuoi: ['btn', 'tb', 'lan']},
-  'mitsubishi': {giua: ['btn', 'sensor'], cuoi: ['box', 'psu', 'lan']},
-  'omron': {giua: ['tag', 'tb'], cuoi: ['sensor', 'psu', 'lan']},
-  'rockwell': {giua: ['lan', 'sensor'], cuoi: ['hmi', 'psu', 'usb']},
-  'kiem-thu': {giua: ['btn', 'box'], cuoi: ['sensor', 'psu', 'usb']},
-  'cam-bien': {giua: ['ma', 'psu'], cuoi: ['hmi', 'tb', 'tag']},
-  'hmi': {giua: ['hmi', 'lan'], cuoi: ['ma', 'psu', 'btn']},
-  'bang-tai': {giua: ['sensor', 'vfd'], cuoi: ['cp', 'psu', 'btn']},
-  'bien-tan': {giua: ['vfd', 'btn'], cuoi: ['tb', 'tag', 'lan']},
-  'servo': {giua: ['cp', 'sensor'], cuoi: ['psu', 'tb', 'tag']},
-  'bao-ve': {giua: ['usb', 'lan'], cuoi: ['tag', 'tb', 'btn']}
-};
+// Khung sản phẩm trong bài: data-sp là danh sách mã ở trên, data-cho là giua hoặc cuoi.
 (function(){
 'use strict';
 const $ = s=>document.querySelector(s);
 const san = {'shopee.vn':'Shopee','shope.ee':'Shopee','shp.ee':'Shopee','lazada.vn':'Lazada','lazada.com':'Lazada','lzd.co':'Lazada'};
-for (const box of document.querySelectorAll('[data-kit]')) {
- const ds=(jrBai[box.dataset.kit]||{})[box.dataset.cho]||[];
+for (const box of document.querySelectorAll('[data-sp]')) {
+ const ds=box.dataset.sp.split(',');
  const luoi=document.createElement('div');luoi.className='kit__luoi';
  for(const ma of ds){
   const sp=jrSanPham[ma];if(!sp)continue;
@@ -69,7 +56,7 @@ if(q){
  const fold=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
  let key='';
  function show(){let n=0;const words=fold(q.value).split(' ');
- for(const card of cards){let hay=fold(card.textContent+' '+card.dataset.topic);card.hidden=!!(key&&!card.dataset.topic.split(' ').includes(key))||!words.every(w=>hay.includes(w));if(!card.hidden)n++}
+ for(const card of cards){let hay=fold(card.textContent+' '+card.dataset.topic);card.hidden=!!(key&&!card.dataset.topic.split(' ').includes(key))||!words.every(w=>hay.includes(w));if(!card.hidden)n+=card.querySelectorAll('li').length}
  $('#jr-count').textContent=n+' bài';$('#jr-empty').hidden=!!n;
  tabs.forEach(b=>b.setAttribute('aria-pressed',String(key===b.dataset.filter)))}
  tabs.forEach(b=>b.addEventListener('click',()=>{key=b.dataset.filter;show()}));

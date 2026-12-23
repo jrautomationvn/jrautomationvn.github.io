@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Từ cảm biến đến xi lanh mất bao lâu trên NX1P2? | JR Automation</title>
+<meta name="description" content="Hộp đã qua khỏi vị trí thì xi lanh mới đẩy. Trước khi đổ lỗi cho PLC chậm, hãy cộng thử từng khâu trễ, bạn sẽ thấy khâu nào đáng sửa.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-omron-thoi-gian-dap-ung.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="Từ cảm biến đến xi lanh mất bao lâu trên NX1P2? | JR Automation">
+<meta property="og:description" content="Hộp đã qua khỏi vị trí thì xi lanh mới đẩy. Trước khi đổ lỗi cho PLC chậm, hãy cộng thử từng khâu trễ, bạn sẽ thấy khâu nào đáng sửa.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-omron-thoi-gian-dap-ung.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="plc-thuc-hanh.html#omron">Omron NX1P2</a></p><h1>Từ cảm biến đến xi lanh mất bao lâu trên NX1P2?</h1><p class="lead">Hộp đã qua khỏi vị trí thì xi lanh mới đẩy. Trước khi đổ lỗi cho PLC chậm, hãy cộng thử từng khâu trễ, bạn sẽ thấy khâu nào đáng sửa.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">Omron NX1P2, bài 3 trên 3</p><ol><li><a href="bai-omron-kiem-tra-tin-hieu-vao.html">Tín hiệu vào có đổi, vì sao biến Omron vẫn đứng yên?</a></li><li><a href="bai-omron-task-chu-ky.html">Task trên Omron NJ/NX: việc nào chạy 2 ms, việc nào chạy chậm hơn?</a></li><li><a href="bai-omron-thoi-gian-dap-ung.html" aria-current="page">Từ cảm biến đến xi lanh mất bao lâu trên NX1P2?</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>Tín hiệu đi qua sáu khâu</h2>
+<ol><li>Cảm biến nhận ra vật và đổi ngõ ra.</li><li>Bộ lọc ngõ vào của PLC chờ tín hiệu ổn định.</li><li>Tín hiệu chờ tới lần làm tươi I/O kế tiếp, xấu nhất là một chu kỳ task.</li><li>Chương trình xử lý, kết quả được đưa ra ở lần làm tươi sau, thêm một chu kỳ.</li><li>Ngõ ra và cuộn van đóng.</li><li>Khí đi vào xi lanh, xi lanh bắt đầu chuyển động.</li></ol>
+<p>Hai khâu 3 và 4 là phần của PLC. Các khâu còn lại thuộc về điện và khí nén.</p>
+<h2>Cộng thử một ví dụ</h2>
+<p>Các số dưới đây là giả định để tập tính. Khi làm thật, bạn thay bằng số trong tài liệu thiết bị hoặc số đo được.</p>
+<div class="tbw"><table><thead><tr><th scope="col">Khâu</th><th scope="col">Thời gian</th></tr></thead><tbody><tr><td>Cảm biến quang</td><td>1 ms</td></tr><tr><td>Lọc ngõ vào</td><td>1 ms</td></tr><tr><td>Chờ làm tươi, chu kỳ 2 ms</td><td>2 ms</td></tr><tr><td>Xử lý và ra ngõ ra</td><td>2 ms</td></tr><tr><td>Van điện từ</td><td>20 ms</td></tr><tr><td>Xi lanh bắt đầu chạy</td><td>30 ms</td></tr><tr><td>Tổng xấu nhất</td><td>56 ms</td></tr></tbody></table></div>
+<p>Phần của PLC chỉ là 4 ms, chưa tới một phần mười. Mua PLC nhanh gấp đôi chỉ bớt được 2 ms. Trong khi đó đổi van nhanh hơn hoặc rút ngắn ống khí có thể bớt cả chục ms.</p>
+<h2>Đổi thời gian thành milimét</h2>
+<p>Quãng đường trôi = tốc độ băng × thời gian trễ. Băng chạy 0,5 m/s, trễ 56 ms:</p>
+<p>0,5 × 0,056 = 0,028 m, tức hộp đi thêm 28 mm trước khi xi lanh chạm tới.</p>
+<div class="tbw"><table><thead><tr><th scope="col">Tốc độ băng</th><th scope="col">Hộp trôi trong 56 ms</th></tr></thead><tbody><tr><td>0,2 m/s</td><td>11 mm</td></tr><tr><td>0,5 m/s</td><td>28 mm</td></tr><tr><td>1,0 m/s</td><td>56 mm</td></tr></tbody></table></div>
+<p>Vậy cảm biến phải đặt trước tâm xi lanh 28 mm nếu băng chạy 0,5 m/s. Khi đổi tốc độ băng, khoảng cách này cũng đổi theo. Đó là lý do mô hình chạy chậm thì đẩy đúng, tăng tốc lên lại đẩy trượt.</p>
+<div class="kit" data-sp="sensor,psu" data-cho="giua"><h3>Cảm biến quang và nguồn 24 V</h3><p>Khi chọn cảm biến, xem dòng "response time" trong tài liệu. Đó là khâu trễ đầu tiên trong phép tính của bài này.</p></div>
+<h2>Vật nhỏ có bị bỏ sót không?</h2>
+<p>Để PLC chắc chắn nhìn thấy, vật phải che cảm biến lâu hơn chu kỳ task cộng thời gian lọc. Vật dài 10 mm trên băng 1 m/s che cảm biến 10 ms. Với chu kỳ 2 ms và lọc 1 ms thì dư sức. Vật dài 2 mm chỉ che 2 ms, lúc được lúc mất.</p>
+<p>Khi gặp vật quá nhỏ hoặc quá nhanh, có ba hướng:</p>
+<ul><li>Chọn cảm biến có chức năng kéo dài xung ngõ ra (off-delay).</li><li>Giảm thời gian lọc của đúng ngõ vào đó, đổi lại dễ dính nhiễu hơn.</li><li>Dùng ngõ vào tốc độ cao hoặc chức năng chốt của trục, nếu CPU và mô-đun hỗ trợ.</li></ul>
+<h2>Bù trễ trong chương trình</h2>
+<p>Nếu băng chạy nhiều tốc độ, đặt cảm biến xa hơn mức cần thiết rồi chờ thêm trong chương trình:</p>
+<p>Thời gian chờ = khoảng cách cảm biến tới xi lanh / tốc độ băng − thời gian trễ.</p>
+<pre><code>// KhoangCach (mm), TocDo (mm/s), Tre (ms): kiểu REAL
+IF TocDo &gt; 0.0 THEN
+    ChoMs := KhoangCach / TocDo * 1000.0 - Tre;
+END_IF;
+IF ChoMs &lt; 0.0 THEN
+    ChoMs := 0.0;             // cảm biến đặt quá gần
+    CanhBaoViTri := TRUE;
+END_IF;</code></pre>
+<p>Ví dụ cảm biến cách xi lanh 100 mm, băng 500 mm/s, trễ 56 ms: chờ 200 − 56 = 144 ms. Tăng băng lên 1000 mm/s thì chờ 100 − 56 = 44 ms. Vượt quá khoảng 1786 mm/s thì phép tính ra số âm, nghĩa là không còn kịp nữa.</p>
+<p>Với máy thật, cách chắc hơn là đếm xung encoder của băng thay cho đếm thời gian, vì băng có thể tăng giảm tốc giữa chừng.</p>
+<h2>Cách đo thay vì đoán</h2>
+<ol><li>Quay video chậm 240 khung hình mỗi giây, mỗi khung cách nhau khoảng 4,2 ms.</li><li>Để đèn cảm biến và đầu xi lanh cùng trong khung hình.</li><li>Đếm số khung từ lúc đèn sáng tới lúc xi lanh nhúc nhích, nhân 4,2.</li><li>Đo 10 lần, lấy cả giá trị trung bình lẫn giá trị lớn nhất. Khoảng cách giữa hai số cho biết hệ thống có ổn định không.</li><li>Dùng Data Trace trong Sysmac Studio để đo riêng phần từ ngõ vào đến ngõ ra của PLC.</li></ol>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Giảm chu kỳ task từ 4 ms xuống 2 ms có đáng không?</summary><p>Phần PLC giảm từ 8 ms xuống 4 ms. Nếu tổng trễ là 60 ms thì cải thiện khoảng 7%. Đáng khi bạn cắt hoặc in theo vị trí, không đáng khi chỉ đẩy hộp bằng xi lanh.</p></details>
+<details><summary>Vì sao lần đẩy đầu tiên trong ngày hay chậm?</summary><p>Xi lanh và van để lâu có ma sát lớn hơn, áp khí cũng có thể chưa đủ. Kiểm tra áp suất và cho chạy vài chu trình không tải trước khi vào sản xuất.</p></details>
+<details><summary>Trễ lúc 40, lúc 70 ms thì sửa khâu nào trước?</summary><p>Khâu dao động lớn nhất, thường là khí nén. Trễ lớn mà đều thì bù được bằng chương trình. Trễ không đều thì không bù được.</p></details>
+<h2>Bài tập tự làm</h2>
+<ol><li>Tính lại tổng trễ khi chu kỳ là 4 ms và van 12 ms.</li><li>Băng 0,8 m/s, tổng trễ 45 ms. Đặt cảm biến cách tâm xi lanh bao nhiêu?</li><li>Quay video chậm mô hình của bạn, đo 10 lần và lập bảng.</li></ol>
+<p><b>Nhớ ba ý:</b> cộng đủ các khâu trước khi kết luận, đổi mili giây thành milimét, và sửa khâu trễ lớn nhất trước.</p>
+<div class="kit" data-sp="tag,tb,lan" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+<section class="nguon"><h2>Nguồn tham khảo</h2><ul><li><a href="https://www.manualslib.com/manual/1393580/Omron-Nx-Id.html?page=171" target="_blank" rel="noopener">Omron, NX1P2, chu kỳ tối thiểu của task chính là 2 ms</a></li><li><a href="https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7209/NX1P2-9024DT-Datasheet.pdf" target="_blank" rel="noopener">Omron, bảng thông số NX1P2-9024DT</a></li><li><a href="https://assets.omron.eu/downloads/manual/en/v16/w501_nj_nx-series_cpu_unit_software_users_manual_en.pdf" target="_blank" rel="noopener">Omron, NJ/NX-series CPU Unit Software User's Manual (W501)</a></li></ul></section></article><nav class="tiep" aria-label="Học tiếp"><h2>Bạn đã tới bài cuối về Omron NX1P2</h2><p>Xem lại: <a href="bai-omron-kiem-tra-tin-hieu-vao.html">Tín hiệu vào có đổi, vì sao biến Omron vẫn đứng yên?</a>, <a href="bai-omron-task-chu-ky.html">Task trên Omron NJ/NX: việc nào chạy 2 ms, việc nào chạy chậm hơn?</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Một hộp, một lần đếm trong GX Works3 | JR Automation</title>
+<meta name="description" content="So sánh số đếm khi giữ tín hiệu cảm biến ở mức 1 trong nhiều vòng quét trên PLC Mitsubishi FX5U.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-mitsubishi-dem-canh-len.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="Một hộp, một lần đếm trong GX Works3 | JR Automation">
+<meta property="og:description" content="So sánh số đếm khi giữ tín hiệu cảm biến ở mức 1 trong nhiều vòng quét trên PLC Mitsubishi FX5U.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-mitsubishi-dem-canh-len.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="plc-thuc-hanh.html#mitsubishi">Mitsubishi FX5U</a></p><h1>Một hộp, một lần đếm trong GX Works3</h1><p class="lead">So sánh số đếm khi giữ tín hiệu cảm biến ở mức 1 trong nhiều vòng quét trên PLC Mitsubishi FX5U.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">Mitsubishi FX5U, bài 1 trên 3</p><ol><li><a href="bai-mitsubishi-dem-canh-len.html" aria-current="page">Một hộp, một lần đếm trong GX Works3</a></li><li><a href="bai-mitsubishi-timer-fx5u.html">Timer trên FX5U: cùng K30 mà lúc 3 giây, lúc 0,03 giây</a></li><li><a href="bai-mitsubishi-dia-chi-x-y-m-d.html">Sau X7 là X10: đọc địa chỉ X, Y, M, L, D trên FX5U</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>Vì sao giữ tín hiệu lại bị đếm nhiều lần?</h2>
+<p>PLC không chạy chương trình một lần rồi dừng. Nó lặp lại ba việc: đọc ngõ vào, chạy chương trình, ghi ngõ ra. Mỗi vòng như vậy gọi là một vòng quét.</p>
+<p>Giả sử một vòng quét mất 2 ms và hộp che cảm biến 300 ms. Trong lúc đó chương trình chạy khoảng 150 vòng. Nếu bạn viết "cảm biến bật thì cộng 1", bộ đếm sẽ tăng khoảng 150 cho một hộp duy nhất. Lỗi này gặp ở mọi hãng PLC, không riêng Mitsubishi.</p>
+<h2>Cạnh lên là gì?</h2>
+<p>Cạnh lên là khoảnh khắc tín hiệu đổi từ 0 sang 1. Dù hộp che cảm biến bao lâu, mỗi lần hộp tới chỉ có một cạnh lên. Muốn phát hiện nó, chương trình phải nhớ giá trị của vòng quét trước để so với giá trị hiện tại.</p>
+<h2>Cách kiểm tra</h2><ol><li>Tạo dự án FX5U trong GX Works3 và dùng biến nội bộ kiểu bit để mô phỏng cảm biến. Gán tên dễ đọc như BoxPresent. Dùng biến số nguyên cho bộ đếm và đặt giá trị ban đầu bằng 0.</li>
+<li>Trong chương trình chạy theo chu kỳ, chỉ tăng bộ đếm khi BoxPresent chuyển từ 0 sang 1. Dùng tiếp điểm bắt cạnh lên hoặc khối phát hiện cạnh và gọi đều ở mỗi vòng quét.</li>
+<li>Trong mô phỏng, đưa vào chuỗi 0, 1, 1, 1, 0, 1. Theo dõi giá trị sau mỗi bước. Kết quả phải lần lượt là 0, 1, 1, 1, 1, 2. Ghi lại trạng thái đầu vào nếu kết quả khác.</li></ol>
+<div class="kit" data-sp="btn,sensor" data-cho="giua"><h3>Bộ nút nhấn nhả 22 mm</h3><p>Khi dựng mô hình, chọn tiếp điểm theo sơ đồ và kiểm tra kích thước lỗ lắp. Có thể dùng biến mô phỏng thay nút nhấn để học bắt cạnh.</p></div>
+<h2>Tự viết phần bắt cạnh để hiểu bản chất</h2>
+<p>GX Works3 có sẵn tiếp điểm cạnh lên và khối R_TRIG. Dù vậy, bạn nên tự viết một lần bằng ngôn ngữ ST để thấy nó hoạt động ra sao:</p>
+<pre><code>(* BoxOld nhớ giá trị của vòng quét trước *)
+BoxEdge := BoxPresent AND NOT BoxOld;
+BoxOld  := BoxPresent;
+
+IF BoxEdge THEN
+    BoxCount := BoxCount + 1;
+END_IF;</code></pre>
+<p>Dòng gán BoxOld phải nằm sau dòng tính BoxEdge. Đảo hai dòng này thì BoxEdge luôn bằng 0 và bộ đếm đứng yên. Đây là lỗi rất hay gặp khi mới học.</p>
+<h2>Theo dõi từng vòng quét</h2><div class="tbw"><table><thead><tr><th scope="col">Vòng</th><th scope="col">BoxPresent</th><th scope="col">BoxOld (trước)</th><th scope="col">BoxEdge</th><th scope="col">BoxCount</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>2</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>3</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>4</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>5</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>6</td><td>1</td><td>0</td><td>1</td><td>2</td></tr></tbody></table></div><p>Khi bảo vệ đồ án, bạn có thể vẽ lại đúng bảng này lên giấy. Nó trả lời câu hỏi "em đếm hộp thế nào" rõ hơn nhiều so với việc đọc lại chương trình.</p>
+<h2>Ba điểm riêng của dòng FX5U</h2>
+<ul><li><b>Địa chỉ X, Y đánh theo hệ bát phân.</b> Sau X7 là X10, không có X8 và X9. Lập bảng I/O theo số thập phân sẽ lệch dây ngay từ ngõ thứ chín.</li><li><b>Ngõ vào có thời gian đáp ứng cài được.</b> Tín hiệu quá ngắn có thể bị bỏ qua trước khi tới chương trình. Xem mục Input Response Time trong phần thông số.</li><li><b>Khối bắt cạnh cần được gọi mỗi vòng quét.</b> Đặt nó trong một nhánh lúc chạy lúc không thì nó nhớ giá trị cũ và báo cạnh sai thời điểm.</li></ul>
+<h2>Khi nào phải dùng bộ đếm tốc độ cao?</h2>
+<p>Bắt cạnh trong chương trình chỉ đúng khi mỗi mức 0 và 1 đều kéo dài hơn một vòng quét. Hộp trên băng tải thừa sức đáp ứng. Encoder thì không: 1000 xung một vòng, quay 5 vòng mỗi giây là 5000 xung mỗi giây, mỗi xung chỉ dài 0,2 ms. Khi đó phải dùng bộ đếm tốc độ cao của CPU.</p>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Vì sao một hộp vẫn có thể bị đếm hai lần?</summary><p>Nếu hộp rung làm tín hiệu rơi xuống 0 rồi trở lại 1, sẽ có hai cạnh lên. Kiểm tra tín hiệu thô trước khi thêm điều kiện xác nhận hộp đã rời vùng đo.</p></details><details><summary>Mất điện thì số đếm có còn không?</summary><p>Tùy vùng nhớ. Biến thường sẽ về giá trị ban đầu. Muốn giữ, bạn phải đặt biến vào vùng có chốt (latch) trong phần cài đặt thiết bị nhớ. Hãy tự hỏi công nghệ có cần giữ không: đếm sản lượng ca thì cần, đếm hộp trong thùng đang đóng thì phải xem xét.</p></details><details><summary>Vì sao nên có nút xóa bộ đếm?</summary><p>Để bắt đầu mẻ mới mà không phải tắt PLC. Nút xóa cũng nên bắt cạnh, và chỉ cho phép khi băng đã dừng để số đếm không lệch giữa chừng.</p></details><h2>Bài tập tự làm</h2>
+<ol><li>Viết phiên bản sai "bật thì cộng 1", chạy mô phỏng và ghi lại số đếm sau một giây.</li><li>Sửa bằng cách bắt cạnh, thử lại đúng chuỗi 0, 1, 1, 1, 0, 1.</li><li>Đếm đủ 10 hộp thì bật đèn báo và dừng băng. Nhấn nút xóa mới chạy mẻ tiếp theo.</li></ol>
+<p><b>Nhớ ba ý:</b> PLC chạy lặp theo vòng quét, mỗi hộp chỉ có một cạnh lên, và giá trị cũ phải được lưu sau khi so sánh.</p>
+<div class="kit" data-sp="box,psu,lan" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+
+<section class="nguon"><h2>Video và nguồn tham khảo</h2><ul><li><a href="https://www.tiktok.com/@jr.automation/video/7713475626467986708" target="_blank" rel="noopener">Video tình huống này trên TikTok</a></li><li><a href="https://fa-faq.mitsubishielectric.com/faq/show/22327" target="_blank" rel="noopener">Mitsubishi Electric, FAQ 22327</a></li></ul></section></article><nav class="tiep" aria-label="Bài tiếp theo"><h2>Bài tiếp theo về Mitsubishi FX5U</h2><a class="tiep__bai" href="bai-mitsubishi-timer-fx5u.html"><b>Timer trên FX5U: cùng K30 mà lúc 3 giây, lúc 0,03 giây</b><span>Trên FX5U, đơn vị thời gian không nằm ở số timer mà nằm ở lệnh gọi nó. Hiểu điểm này là hết cảnh băng tải dừng sớm gấp mười lần.</span><span class="tiep__nut">Đọc bài 2</span></a><p>Bài còn lại trong chủ đề này: <a href="bai-mitsubishi-dia-chi-x-y-m-d.html">Sau X7 là X10: đọc địa chỉ X, Y, M, L, D trên FX5U</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

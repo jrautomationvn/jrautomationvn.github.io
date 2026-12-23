@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tính động cơ và hộp số cho băng tải trong sáu bước | JR Automation</title>
+<meta name="description" content="Chọn động cơ theo cảm giác thì hoặc yếu, hoặc thừa tiền. Sáu phép tính dưới đây ra được mô men, tốc độ và tỷ số truyền cho một băng tải nhỏ.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-bang-tai-tinh-dong-co.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="Tính động cơ và hộp số cho băng tải trong sáu bước | JR Automation">
+<meta property="og:description" content="Chọn động cơ theo cảm giác thì hoặc yếu, hoặc thừa tiền. Sáu phép tính dưới đây ra được mô men, tốc độ và tỷ số truyền cho một băng tải nhỏ.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-bang-tai-tinh-dong-co.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="truyen-dong-do-an.html#bang-tai">Băng tải</a></p><h1>Tính động cơ và hộp số cho băng tải trong sáu bước</h1><p class="lead">Chọn động cơ theo cảm giác thì hoặc yếu, hoặc thừa tiền. Sáu phép tính dưới đây ra được mô men, tốc độ và tỷ số truyền cho một băng tải nhỏ.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">Băng tải, bài 2 trên 3</p><ol><li><a href="bai-bang-tai-dung-khi-co-tai.html">Băng tải chạy không tải, đặt hộp lên lại đứng</a></li><li><a href="bai-bang-tai-tinh-dong-co.html" aria-current="page">Tính động cơ và hộp số cho băng tải trong sáu bước</a></li><li><a href="bai-bang-tai-an-toan.html">Băng tải an toàn: che điểm kẹp, còi báo và nút dừng</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>Đầu bài</h2>
+<p>Băng tải nằm ngang cho đồ án phân loại hộp:</p>
+<div class="tbw"><table><thead><tr><th scope="col">Thông số</th><th scope="col">Giá trị</th></tr></thead><tbody><tr><td>Khối lượng hàng trên băng cùng lúc</td><td>5 kg</td></tr><tr><td>Khối lượng dây băng</td><td>3 kg</td></tr><tr><td>Hệ số ma sát giữa dây băng và mặt đỡ</td><td>0,3</td></tr><tr><td>Đường kính con lăn chủ động</td><td>50 mm</td></tr><tr><td>Tốc độ băng mong muốn</td><td>0,2 m/s</td></tr><tr><td>Hiệu suất truyền động con lăn</td><td>0,9</td></tr><tr><td>Hệ số an toàn</td><td>2</td></tr></tbody></table></div>
+<p>Công thức và cách dùng hệ số an toàn lấy theo tài liệu tính chọn của hãng động cơ Oriental Motor. Ví dụ mẫu của họ cũng dùng hệ số 2.</p>
+<h2>Bước 1: lực kéo</h2>
+<p>F = m × g × (sin α + μ × cos α)</p>
+<p>Băng nằm ngang nên góc α = 0, còn lại F = m × g × μ.</p>
+<p>F = 8 × 9,81 × 0,3 = 23,5 N</p>
+<p>Khối lượng m là tổng của hàng và dây băng, không phải chỉ một hộp. Quên dây băng là lỗi hay gặp nhất.</p>
+<h2>Bước 2: mô men tại con lăn</h2>
+<p>T = F × D / (2 × η) = 23,5 × 0,05 / (2 × 0,9) = 0,65 N·m</p>
+<h2>Bước 3: nhân hệ số an toàn</h2>
+<p>T cần = 0,65 × 2 = 1,31 N·m</p>
+<p>Hệ số này bù cho ma sát thực tế lớn hơn, dây băng căng quá, bụi bẩn và lúc khởi động.</p>
+<h2>Bước 4: tốc độ con lăn</h2>
+<p>n = v × 60 / (π × D) = 0,2 × 60 / (3,14 × 0,05) = 76 vòng/phút</p>
+<h2>Bước 5: tỷ số truyền</h2>
+<p>Động cơ 4 cực chạy điện 50 Hz có tốc độ khi mang tải khoảng 1300 vòng/phút với cỡ nhỏ.</p>
+<p>i = 1300 / 76 ≈ 17</p>
+<p>Hộp số bán sẵn có các tỷ số chuẩn, ví dụ 15, 18, 20. Chọn i = 18:</p>
+<ul><li>Tốc độ con lăn: 1300 / 18 = 72 vòng/phút</li><li>Tốc độ băng: 72 × 3,14 × 0,05 / 60 = 0,19 m/s, thấp hơn mong muốn khoảng 5%</li></ul>
+<p>Nếu cần đúng 0,2 m/s thì chỉnh bằng biến tần lên khoảng 53 Hz.</p>
+<div class="kit" data-sp="vfd,cp" data-cho="giua"><h3>Biến tần và khớp nối trục</h3><p>Biến tần giúp chỉnh tốc độ sau khi đã chọn xong hộp số. Khớp nối phải chịu được mô men tính ở bước 3.</p></div>
+<h2>Bước 6: mô men và công suất động cơ</h2>
+<p>Hộp số cũng có tổn hao. Giả sử hiệu suất hộp số 0,7:</p>
+<p>T động cơ = 1,31 / (18 × 0,7) = 0,10 N·m</p>
+<p>P = T × ω = 0,10 × (1300 × 2π / 60) ≈ 14 W</p>
+<p>Chọn động cơ có công suất chuẩn kế trên, ví dụ 25 W. Sau đó kiểm tra hai điều trong catalogue: mô men khởi động của động cơ lớn hơn 0,10 N·m, và mô men cho phép của trục hộp số lớn hơn 1,31 N·m. Nhiều nhóm chỉ kiểm tra điều đầu và làm gãy bánh răng hộp số.</p>
+<h2>Nếu băng nghiêng 10 độ</h2>
+<p>sin 10° = 0,174 và cos 10° = 0,985</p>
+<p>F = 8 × 9,81 × (0,174 + 0,3 × 0,985) = 36,8 N</p>
+<p>Lực tăng hơn 50% so với nằm ngang, mô men cần cũng tăng theo lên 2,0 N·m. Phần trọng lượng dây băng ở nhánh lên và nhánh về thực ra bù trừ nhau một phần, nên cách tính này hơi dư, chấp nhận được cho đồ án.</p>
+<p>Băng nghiêng còn cần phanh hoặc hộp số tự hãm để hàng không kéo băng chạy ngược khi mất điện.</p>
+<h2>Bảng tính nhanh</h2>
+<div class="tbw"><table><thead><tr><th scope="col">Khối lượng tổng</th><th scope="col">Lực kéo</th><th scope="col">Mô men có hệ số 2</th><th scope="col">Tỷ lệ so với ví dụ</th></tr></thead><tbody><tr><td>4 kg</td><td>11,8 N</td><td>0,65 N·m</td><td>0,5</td></tr><tr><td>8 kg</td><td>23,5 N</td><td>1,31 N·m</td><td>1</td></tr><tr><td>16 kg</td><td>47,1 N</td><td>2,62 N·m</td><td>2</td></tr><tr><td>24 kg</td><td>70,6 N</td><td>3,92 N·m</td><td>3</td></tr></tbody></table></div>
+<p>Bảng dùng cùng điều kiện: nằm ngang, ma sát 0,3, con lăn 50 mm.</p>
+<h2>Kiểm tra lại bằng lực kế</h2>
+<ol><li>Tháo xích hoặc đai khỏi động cơ, ngắt nguồn và khóa tủ điện.</li><li>Đặt đủ hàng lên băng, móc lực kế vào dây băng và kéo đều tay.</li><li>Đọc lực. So với 23,5 N đã tính. Lệch nhiều thì hệ số ma sát thật khác 0,3.</li><li>Thay số đo được vào bước 2 và tính lại. Bản tính có số đo thật thuyết phục hơn nhiều so với bản chỉ tra bảng.</li></ol>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Hệ số ma sát lấy ở đâu ra?</summary><p>Tra bảng để tính sơ bộ, rồi đo lại bằng lực kế. Dây PVC trên mặt thép thường được lấy khoảng 0,2 đến 0,4. Mặt đỡ bám bụi hoặc keo thì cao hơn.</p></details>
+<details><summary>Dùng động cơ bước có được không?</summary><p>Được với tải nhỏ. Lưu ý mô men của động cơ bước giảm mạnh khi quay nhanh, nên phải xem đường đặc tính ở đúng tốc độ, không lấy mô men giữ.</p></details>
+<details><summary>Có cần tính quán tính không?</summary><p>Với băng nhỏ chạy chậm, khởi động êm thì hệ số an toàn 2 thường đã bao gồm. Khi băng dừng chạy liên tục để định vị, phải tính thêm mô men tăng tốc.</p></details>
+<h2>Bài tập tự làm</h2>
+<ol><li>Tính lại cả sáu bước với con lăn 60 mm và tốc độ 0,3 m/s.</li><li>Giữ nguyên đầu bài nhưng băng nghiêng 15 độ. Mô men cần là bao nhiêu?</li><li>Lập bảng tính trong Excel, đổi khối lượng và đường kính để xem động cơ thay đổi thế nào.</li></ol>
+<p><b>Nhớ ba ý:</b> cộng cả khối lượng dây băng, nhân hệ số an toàn, và kiểm tra cả mô men cho phép của hộp số.</p>
+<div class="kit" data-sp="sensor,psu,btn" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+<section class="nguon"><h2>Nguồn tham khảo</h2><ul><li><a href="https://www.orientalmotor.eu/it/tech/calculation/sizing-motor07" target="_blank" rel="noopener">Oriental Motor, Selection example: pulley mechanism</a></li><li><a href="https://www.orientalmotor.com/motor-sizing/beltConveyor-sizing.html" target="_blank" rel="noopener">Oriental Motor, Belt conveyor sizing tool</a></li><li><a href="https://blog.orientalmotor.com/motor-sizing-basics-part-1-load-torque" target="_blank" rel="noopener">Oriental Motor, How to calculate load torque</a></li></ul></section></article><nav class="tiep" aria-label="Bài tiếp theo"><h2>Bài tiếp theo về Băng tải</h2><a class="tiep__bai" href="bai-bang-tai-an-toan.html"><b>Băng tải an toàn: che điểm kẹp, còi báo và nút dừng</b><span>Mô hình băng tải nhỏ vẫn kẹp được ngón tay. Ba thứ cần có là che chắn, báo trước khi chạy và cách dừng ngay. Bài này lấy theo quy định của cơ quan an toàn lao động Mỹ (OSHA).</span><span class="tiep__nut">Đọc bài 3</span></a><p>Bài còn lại trong chủ đề này: <a href="bai-bang-tai-dung-khi-co-tai.html">Băng tải chạy không tải, đặt hộp lên lại đứng</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

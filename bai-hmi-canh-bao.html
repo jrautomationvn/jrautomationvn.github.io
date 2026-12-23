@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cảnh báo HMI: 40 dòng đỏ một lúc thì ai đọc? | JR Automation</title>
+<meta name="description" content="Cảnh báo tốt nói cho người vận hành biết phải làm gì. Cảnh báo tệ chỉ làm họ bấm xác nhận cho hết kêu. Tiêu chuẩn ISA-18.2 có cách phân biệt hai loại.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-hmi-canh-bao.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="Cảnh báo HMI: 40 dòng đỏ một lúc thì ai đọc? | JR Automation">
+<meta property="og:description" content="Cảnh báo tốt nói cho người vận hành biết phải làm gì. Cảnh báo tệ chỉ làm họ bấm xác nhận cho hết kêu. Tiêu chuẩn ISA-18.2 có cách phân biệt hai loại.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-hmi-canh-bao.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="cam-bien-hmi.html#hmi">HMI và SCADA</a></p><h1>Cảnh báo HMI: 40 dòng đỏ một lúc thì ai đọc?</h1><p class="lead">Cảnh báo tốt nói cho người vận hành biết phải làm gì. Cảnh báo tệ chỉ làm họ bấm xác nhận cho hết kêu. Tiêu chuẩn ISA-18.2 có cách phân biệt hai loại.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">HMI và SCADA, bài 2 trên 3</p><ol><li><a href="bai-hmi-sai-don-vi.html">PLC báo 2,5 m nhưng HMI hiện 2500</a></li><li><a href="bai-hmi-canh-bao.html" aria-current="page">Cảnh báo HMI: 40 dòng đỏ một lúc thì ai đọc?</a></li><li><a href="bai-hmi-bo-cuc-mau-sac.html">Màn hình HMI nền xám, ít màu: vì sao nhà máy lại thích?</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>Thế nào mới được gọi là cảnh báo?</h2>
+<p>Theo ISA-18.2, cảnh báo là tín hiệu nghe hoặc nhìn thấy, báo cho người vận hành về hỏng hóc, sai lệch hoặc tình trạng bất thường <b>cần có phản ứng</b>. Mấu chốt nằm ở ba chữ cuối.</p>
+<p>Vậy hãy hỏi từng dòng: người vận hành phải làm gì khi thấy nó? Không trả lời được thì đó là thông tin, không phải cảnh báo.</p>
+<div class="tbw"><table><thead><tr><th scope="col">Dòng chữ</th><th scope="col">Có cần phản ứng?</th><th scope="col">Nên để ở đâu</th></tr></thead><tbody><tr><td>Băng tải 1 đang chạy</td><td>Không</td><td>Đèn trạng thái trên sơ đồ</td></tr><tr><td>Đã xong 500 hộp</td><td>Không</td><td>Nhật ký sự kiện</td></tr><tr><td>Xi lanh 2 không duỗi hết sau 2 giây</td><td>Có, kiểm tra kẹt và áp khí</td><td>Cảnh báo</td></tr><tr><td>Hết nhãn</td><td>Có, thay cuộn nhãn</td><td>Cảnh báo</td></tr></tbody></table></div>
+<h2>Bao nhiêu là quá nhiều?</h2>
+<p>Bài hướng dẫn áp dụng ISA-18.2 của Yokogawa và của Emerson đưa ra các mốc cho một người vận hành trong nhà máy liên tục:</p>
+<ul><li>Trung bình khoảng 1 cảnh báo mỗi 10 phút là tốt, khoảng 2 là mức còn quản lý được.</li><li>Trên 10 cảnh báo trong 10 phút xem như bị ngập.</li><li>Về mức ưu tiên: khoảng 80% thấp, 15% trung bình, 5% cao.</li></ul>
+<p>Máy đồ án không cần đo đủ các chỉ số này. Nhưng tỷ lệ 80/15/5 rất đáng học: nếu cảnh báo nào cũng đỏ và cũng nhấp nháy thì không còn cảnh báo nào nổi bật.</p>
+<h2>Viết một dòng cảnh báo cho ra việc</h2>
+<p>Mẫu ba phần: <b>chuyện gì, ở đâu, làm gì</b>.</p>
+<div class="tbw"><table><thead><tr><th scope="col">Viết kém</th><th scope="col">Viết tốt</th></tr></thead><tbody><tr><td>Error 12</td><td>Xi lanh đẩy (XL2) không duỗi hết. Kiểm tra hộp kẹt và áp khí.</td></tr><tr><td>Sensor fault</td><td>Mất tín hiệu cảm biến mức bồn A. Kiểm tra nguồn và dây cáp W12.</td></tr><tr><td>Motor overload</td><td>Động cơ băng tải 1 quá tải. Lấy bớt hàng, chờ nguội rồi reset rơ le nhiệt trong tủ.</td></tr></tbody></table></div>
+<p>Kèm tên thiết bị giống hệt nhãn dán ngoài máy. HMI ghi XL2 mà ngoài máy dán "Cylinder B" thì mất thêm năm phút hỏi nhau.</p>
+<div class="kit" data-sp="hmi,btn" data-cho="giua"><h3>Màn hình HMI và nút xác nhận</h3><p>Một màn hình 7 inch đủ cho trang cảnh báo trong bài. Nút Reset vật lý giúp xác nhận khi người vận hành đang đeo găng.</p></div>
+<h2>Vì sao một sự cố sinh ra cả chục dòng?</h2>
+<p>Mất khí nén thì mọi xi lanh đều quá thời gian. Người vận hành thấy 8 dòng, trong khi chỉ có một nguyên nhân. Cách xử lý là chặn cảnh báo hệ quả khi đã có cảnh báo gốc:</p>
+<pre><code>#MatKhi     := #ApSuat_bar &lt; 4.0;            // cảnh báo gốc
+#LoiXL1     := #QuaGioXL1 AND NOT #MatKhi;   // hệ quả
+#LoiXL2     := #QuaGioXL2 AND NOT #MatKhi;</code></pre>
+<p>Con số 4 bar là ví dụ, hãy lấy theo áp làm việc của xi lanh.</p>
+<p>Thứ hai là cảnh báo chập chờn. Áp suất dao động quanh 4,0 bar sẽ bật tắt cảnh báo mỗi giây. Dùng hai ngưỡng và một khoảng chờ:</p>
+<pre><code>IF #ApSuat_bar &lt; 4.0 THEN
+    #ApThap := TRUE;
+ELSIF #ApSuat_bar &gt; 4.5 THEN
+    #ApThap := FALSE;
+END_IF;
+#TreAp(IN := #ApThap, PT := T#2s);
+#MatKhi := #TreAp.Q;</code></pre>
+<p>Nếu dùng đoạn này, bỏ dòng gán MatKhi ở đoạn trên để biến chỉ được ghi một chỗ.</p>
+<h2>Bốn trạng thái của một cảnh báo</h2>
+<div class="tbw"><table><thead><tr><th scope="col">Tình trạng</th><th scope="col">Chưa xác nhận</th><th scope="col">Đã xác nhận</th></tr></thead><tbody><tr><td>Còn lỗi</td><td>Nhấp nháy, có còi</td><td>Đứng yên, tắt còi</td></tr><tr><td>Hết lỗi</td><td>Vẫn hiện để biết đã xảy ra</td><td>Biến khỏi danh sách</td></tr></tbody></table></div>
+<p>Nhiều đồ án chỉ có "còn lỗi thì hiện, hết lỗi thì mất". Lỗi thoáng qua 1 giây sẽ biến mất trước khi có người nhìn, và máy dừng mà không ai biết vì sao. WinCC và EBPro đều có sẵn cơ chế xác nhận, bạn chỉ cần chọn đúng loại cảnh báo.</p>
+<p>Nút xác nhận chỉ có nghĩa "tôi đã thấy". Nó không được làm máy tự chạy lại.</p>
+<h2>Lập bảng cảnh báo cho đồ án</h2>
+<ol><li>Liệt kê mọi cơ cấu và cảm biến. Với mỗi thứ, hỏi: hỏng thì thấy gì?</li><li>Bỏ những dòng không cần người vận hành làm gì.</li><li>Xếp ưu tiên: cao là nguy hiểm cho người hoặc hỏng máy, trung bình là máy dừng, thấp là sắp phải làm gì đó.</li><li>Viết đủ ba phần cho từng dòng.</li><li>Thử từng dòng trên mô phỏng, ghi giờ xuất hiện và giờ hết.</li></ol>
+<p>Mô hình nhỏ thường ra 8 đến 15 dòng. Bảng này đưa vào báo cáo rất có giá trị vì hội đồng thấy bạn đã nghĩ tới lúc máy hỏng.</p>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Có nên dùng còi cho mọi cảnh báo?</summary><p>Không. Chỉ dùng cho mức cao và trung bình. Còi kêu cả ngày thì người ta sẽ rút dây còi.</p></details>
+<details><summary>Đèn tháp ba màu dùng thế nào?</summary><p>Phổ biến: đỏ là dừng do lỗi, vàng là sắp cần người, xanh là đang chạy. Viết quy ước này ra và dùng giống nhau trên HMI lẫn đèn tháp.</p></details>
+<details><summary>Lưu lịch sử cảnh báo để làm gì?</summary><p>Đếm xem cảnh báo nào hay xảy ra nhất trong tuần. Thường vài dòng chiếm phần lớn số lần, sửa đúng mấy chỗ đó là máy chạy êm hẳn.</p></details>
+<h2>Bài tập tự làm</h2>
+<ol><li>Lấy 10 cảnh báo trong dự án cũ, gạch bỏ dòng nào không cần phản ứng.</li><li>Viết lại 5 dòng còn lại theo mẫu ba phần.</li><li>Lập trình chặn cảnh báo hệ quả khi mất khí nén, thử bằng cách kéo áp suất mô phỏng xuống 3,5 bar.</li></ol>
+<p><b>Nhớ ba ý:</b> cảnh báo phải kèm việc cần làm, chặn các dòng hệ quả, và giữ lại lỗi thoáng qua cho tới khi có người xác nhận.</p>
+<div class="kit" data-sp="lan,ma,psu" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+<section class="nguon"><h2>Nguồn tham khảo</h2><ul><li><a href="https://www.yokogawa.com/us/library/resources/media-publications/implementing-alarm-management-per-the-ansi-isa-182-standard-control-engineering/" target="_blank" rel="noopener">Yokogawa, Implementing Alarm Management per the ANSI/ISA-18.2 Standard</a></li><li><a href="https://d1-live.emerson.com/documents/automation/article-alarm-management-by-numbers-deltav-en-38292.pdf" target="_blank" rel="noopener">Emerson, Alarm management by the numbers</a></li></ul></section></article><nav class="tiep" aria-label="Bài tiếp theo"><h2>Bài tiếp theo về HMI và SCADA</h2><a class="tiep__bai" href="bai-hmi-bo-cuc-mau-sac.html"><b>Màn hình HMI nền xám, ít màu: vì sao nhà máy lại thích?</b><span>Nhiều màn hình đồ án rực rỡ như trò chơi, tới lúc có lỗi thì dòng đỏ chìm nghỉm. Hướng dẫn thiết kế HMI của ISA đi theo hướng ngược lại.</span><span class="tiep__nut">Đọc bài 3</span></a><p>Bài còn lại trong chủ đề này: <a href="bai-hmi-sai-don-vi.html">PLC báo 2,5 m nhưng HMI hiện 2500</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

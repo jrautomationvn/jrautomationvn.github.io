@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLC báo 2,5 m nhưng HMI hiện 2500 | JR Automation</title>
+<meta name="description" content="Theo dõi cùng một giá trị qua ba khâu để tìm chỗ sai đơn vị hoặc sai kiểu dữ liệu.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-hmi-sai-don-vi.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="PLC báo 2,5 m nhưng HMI hiện 2500 | JR Automation">
+<meta property="og:description" content="Theo dõi cùng một giá trị qua ba khâu để tìm chỗ sai đơn vị hoặc sai kiểu dữ liệu.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-hmi-sai-don-vi.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="cam-bien-hmi.html#hmi">HMI và SCADA</a></p><h1>PLC báo 2,5 m nhưng HMI hiện 2500</h1><p class="lead">Theo dõi cùng một giá trị qua ba khâu để tìm chỗ sai đơn vị hoặc sai kiểu dữ liệu.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">HMI và SCADA, bài 1 trên 3</p><ol><li><a href="bai-hmi-sai-don-vi.html" aria-current="page">PLC báo 2,5 m nhưng HMI hiện 2500</a></li><li><a href="bai-hmi-canh-bao.html">Cảnh báo HMI: 40 dòng đỏ một lúc thì ai đọc?</a></li><li><a href="bai-hmi-bo-cuc-mau-sac.html">Màn hình HMI nền xám, ít màu: vì sao nhà máy lại thích?</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>Một con số đi qua mấy khâu trước khi lên màn hình?</h2>
+<p>Mức nước trong bồn là 2,5 m. Để con số đó hiện lên HMI, nó đi qua ba khâu: PLC tính và lưu vào một biến, HMI đọc biến qua đường truyền thông, rồi ô hiển thị định dạng số và ghi đơn vị.</p>
+<p>Mỗi khâu đều có thể nhân, chia hoặc hiểu sai kiểu dữ liệu. Màn hình hiện 2500 chỉ cho biết có chỗ sai, chưa cho biết sai ở đâu. Cách nhanh nhất là chép ra giấy giá trị ở cả ba khâu tại cùng một thời điểm.</p>
+<h2>Nhìn dạng sai để đoán nguyên nhân</h2><div class="tbw"><table><thead><tr><th scope="col">Màn hình hiện</th><th scope="col">Khả năng cao là</th><th scope="col">Kiểm tra</th></tr></thead><tbody><tr><td>2500</td><td>Sai đơn vị mm và m</td><td>Đơn vị của tag trong PLC</td></tr><tr><td>0,0025</td><td>Chia 1000 hai lần</td><td>Hệ số ở cả PLC và HMI</td></tr><tr><td>1159479296</td><td>Đọc số Real như số nguyên</td><td>Kiểu dữ liệu của tag HMI</td></tr><tr><td>Số đứng yên</td><td>Nhầm tag hoặc mất kết nối</td><td>Trạng thái truyền thông</td></tr><tr><td>####</td><td>Ô hiển thị quá ngắn hoặc mất dữ liệu</td><td>Số chữ số của ô, kết nối</td></tr></tbody></table></div>
+<h2>Cách kiểm tra</h2><ol><li>Đặt tên tag kèm đơn vị. Ví dụ Level_mm = 2500 là số milimét, còn Level_m = 2,5 là số mét. Kiểm tra tên, kiểu dữ liệu và giá trị online của đúng tag trong PLC.</li>
+<li>Mở bảng HMI tags và kiểm tra kết nối, biến PLC được liên kết và hệ số chuyển đổi. Chỉ thực hiện phép đổi từ mm sang m một lần. Nếu PLC đã chia cho 1000, HMI chỉ cần định dạng số và ghi đơn vị m.</li>
+<li>Dùng ba giá trị mô phỏng 0, 2500 và 5000 mm. Kết quả đúng phải là 0,00 m, 2,50 m và 5,00 m. Nếu số đứng yên ở cả ba bước, kiểm tra trạng thái kết nối và chất lượng tag trước khi sửa thang đo.</li></ol>
+<div class="kit" data-sp="hmi,lan" data-cho="giua"><h3>Màn hình HMI có cổng Ethernet</h3><p>Đối chiếu đúng model PLC, trình điều khiển giao tiếp, phần mềm cấu hình, nguồn cấp và kích thước khoét tủ. Có cổng RJ45 chưa đủ để khẳng định tương thích.</p></div>
+<h2>Vì sao số lại biến thành 1159479296?</h2>
+<p>Số thực 2500.0 và số nguyên 2500 được lưu bằng hai cách khác nhau trong bộ nhớ. Nếu PLC lưu kiểu Real mà HMI đọc bằng kiểu DInt, HMI vẫn nhận đủ 32 bit nhưng hiểu sai ý nghĩa, và 2500.0 hiện thành 1159479296. Nếu thấy con số khổng lồ, vô lý như vậy, hãy nghĩ tới kiểu dữ liệu trước khi nghĩ tới hệ số chia.</p>
+<h2>Đổi đơn vị ở PLC hay ở HMI?</h2>
+<p>Cả hai đều được, miễn chỉ làm ở một nơi. Với đồ án, nên đổi trong PLC và đặt tên biến kèm đơn vị:</p>
+<pre><code>"Level_m" := INT_TO_REAL("Level_mm") / 1000.0;</code></pre>
+<p>Làm vậy có hai cái lợi. Mọi màn hình, đồ thị và cảnh báo đều dùng chung một giá trị. Và khi thầy hỏi "số này tính ở đâu", bạn chỉ đúng một dòng.</p>
+<p>Chú ý phép chia số nguyên. Nếu viết 2500 / 1000 với hai số nguyên, kết quả là 2, phần lẻ mất luôn. Phải đổi sang Real trước rồi mới chia.</p>
+<h2>Kết nối HMI Weintek với S7-1200: hai mục hay quên</h2>
+<ul><li><b>Quyền truy cập:</b> trong thuộc tính CPU, phần bảo vệ và bảo mật, cho phép truy cập PUT/GET từ thiết bị ngoài nếu trình điều khiển của HMI yêu cầu.</li><li><b>Kiểu DB:</b> nếu HMI đọc theo địa chỉ tuyệt đối như DB1.DBD0, phải bỏ chọn "Optimized block access" cho DB đó rồi biên dịch và tải lại.</li></ul>
+<p>Với WinCC trong cùng dự án TIA Portal, HMI liên kết theo tên biến nên ít gặp chuyện này hơn.</p>
+<h2>Thiết kế ô hiển thị để người vận hành không đọc nhầm</h2>
+<ul><li>Luôn ghi đơn vị cạnh con số: "2,50 m", không để trơ "2,50".</li><li>Số chữ số lẻ theo độ chính xác thật. Cảm biến sai số 1 cm thì hiện hai số lẻ là đủ.</li><li>Mất kết nối phải trông khác hẳn, ví dụ đổi màu xám hoặc hiện dấu gạch, để không ai tin vào số cũ.</li><li>Ô nhập phải có giới hạn trên và dưới.</li></ul>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Đổi số chữ số sau dấu phẩy có sửa được sai đơn vị không?</summary><p>Định dạng chỉ thay cách trình bày. Nếu nguồn vẫn là 2500 mm, hiển thị thêm hai số lẻ chỉ tạo ra 2500,00. Cần chuyển đổi đơn vị ở một nơi đã xác định.</p></details><details><summary>Trên PLCSIM đúng mà lên HMI thật lại sai, vì sao?</summary><p>Hai môi trường có thể đang dùng hai bản dự án khác nhau. So thời điểm biên dịch và tải xuống của cả PLC lẫn HMI. Đổi kiểu dữ liệu trong PLC mà không biên dịch lại HMI cũng gây ra hiện tượng này.</p></details><details><summary>Số trên HMI cập nhật chậm hơn thực tế, có phải lỗi?</summary><p>HMI đọc theo chu kỳ, thường khoảng 1 giây, nên chậm một chút là bình thường. Tag quan trọng có thể giảm chu kỳ, nhưng đừng giảm tất cả vì sẽ làm nặng đường truyền. Tín hiệu cần phản ứng nhanh phải xử lý trong PLC, không xử lý ở HMI.</p></details><h2>Bài tập tự làm</h2>
+<ol><li>Tạo ba biến: mức thô, mức mm, mức m. Hiện cả ba lên một màn hình thử nghiệm và so với nhau.</li><li>Cố ý đặt sai kiểu dữ liệu của tag HMI, chụp lại kết quả để đưa vào phần xử lý lỗi của báo cáo.</li><li>Thêm cảnh báo mức cao ở 4,5 m, có xác nhận và ghi thời điểm.</li></ol>
+<p><b>Nhớ ba ý:</b> ghi giá trị ở cả ba khâu, đổi đơn vị đúng một lần, và số khổng lồ vô lý thường là sai kiểu dữ liệu.</p>
+<div class="kit" data-sp="ma,psu,btn" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+
+<section class="nguon"><h2>Video và nguồn tham khảo</h2><ul><li><a href="https://cache.industry.siemens.com/dl/files/204/109794204/att_1069891/v1/WinCCVisualizingProcessesUnifiedenUS_en-US.pdf" target="_blank" rel="noopener">Siemens, WinCC Unified: Visualizing processes</a></li></ul></section></article><nav class="tiep" aria-label="Bài tiếp theo"><h2>Bài tiếp theo về HMI và SCADA</h2><a class="tiep__bai" href="bai-hmi-canh-bao.html"><b>Cảnh báo HMI: 40 dòng đỏ một lúc thì ai đọc?</b><span>Cảnh báo tốt nói cho người vận hành biết phải làm gì. Cảnh báo tệ chỉ làm họ bấm xác nhận cho hết kêu. Tiêu chuẩn ISA-18.2 có cách phân biệt hai loại.</span><span class="tiep__nut">Đọc bài 2</span></a><p>Bài còn lại trong chủ đề này: <a href="bai-hmi-bo-cuc-mau-sac.html">Màn hình HMI nền xám, ít màu: vì sao nhà máy lại thích?</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

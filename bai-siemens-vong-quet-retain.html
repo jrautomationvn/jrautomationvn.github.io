@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vòng quét S7-1200 và dữ liệu giữ khi mất điện | JR Automation</title>
+<meta name="description" content="Ngõ ra không bật dù network báo xanh. Số đếm về 0 sau khi cúp điện. Hai lỗi này đều có gốc ở cách CPU quét chương trình và cất dữ liệu.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-siemens-vong-quet-retain.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="Vòng quét S7-1200 và dữ liệu giữ khi mất điện | JR Automation">
+<meta property="og:description" content="Ngõ ra không bật dù network báo xanh. Số đếm về 0 sau khi cúp điện. Hai lỗi này đều có gốc ở cách CPU quét chương trình và cất dữ liệu.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-siemens-vong-quet-retain.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="plc-thuc-hanh.html#siemens">Siemens S7-1200</a></p><h1>Vòng quét S7-1200 và dữ liệu giữ khi mất điện</h1><p class="lead">Ngõ ra không bật dù network báo xanh. Số đếm về 0 sau khi cúp điện. Hai lỗi này đều có gốc ở cách CPU quét chương trình và cất dữ liệu.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">Siemens S7-1200, bài 3 trên 3</p><ol><li><a href="bai-siemens-loc-tin-hieu-ton.html">Lọc tín hiệu cảm biến bằng TON trong TIA Portal</a></li><li><a href="bai-siemens-ob-fc-fb-db.html">OB, FC, FB, DB trong TIA Portal: khi nào dùng khối nào?</a></li><li><a href="bai-siemens-vong-quet-retain.html" aria-current="page">Vòng quét S7-1200 và dữ liệu giữ khi mất điện</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>CPU làm gì trong một vòng quét?</h2>
+<p>Tài liệu S7-1200 mô tả mỗi vòng gồm: ghi ngõ ra, đọc ngõ vào, chạy chương trình người dùng, rồi xử lý nền như truyền thông. Xong vòng này CPU bắt đầu vòng khác.</p>
+<p>Điểm quan trọng là chương trình không đọc thẳng từ cọc đấu dây. Đầu vòng quét, CPU chụp toàn bộ ngõ vào vào một vùng nhớ gọi là ảnh ngõ vào. Suốt vòng đó I0.0 giữ nguyên một giá trị, dù ngoài cọc tín hiệu đã đổi. Ngõ ra cũng vậy: lệnh gán Q0.0 chỉ ghi vào ảnh ngõ ra, sang vòng sau mới đưa ra cọc.</p>
+<h2>Vì sao gán một ngõ ra hai lần thì hỏng?</h2>
+<p>Giả sử network 3 bật Q0.0 khi chạy tự động, network 9 bật Q0.0 khi chạy tay.</p>
+<pre><code>// Network 3
+"DongCo" := "TuDong" AND "CoHop";     // = TRUE
+
+// Network 9
+"DongCo" := "ChayTay" AND "NutTay";   // = FALSE, ghi đè</code></pre>
+<p>Network 3 cho ra TRUE, nhưng network 9 chạy sau ghi đè FALSE. Khi vòng quét kết thúc, ảnh ngõ ra là FALSE và động cơ đứng. Khi xem online, bạn vẫn thấy network 3 xanh nên rất khó hiểu.</p>
+<p>Cách sửa là chỉ gán một lần, gộp các điều kiện lại:</p>
+<pre><code>"DongCo" := ("TuDong" AND "CoHop") OR ("ChayTay" AND "NutTay");</code></pre>
+<p>Muốn tìm chỗ gán trùng, bấm chuột phải vào biến và xem danh sách nơi sử dụng (cross-reference). Nếu một ngõ ra có hai dòng Write thì xem lại.</p>
+<h2>Tính thời gian phản ứng xấu nhất</h2>
+<p>Tín hiệu vào đổi ngay sau khi CPU vừa chụp ảnh ngõ vào thì phải chờ gần hết một vòng. Vòng sau mới xử lý, rồi vòng sau nữa mới ra cọc. Ước lượng đơn giản:</p>
+<p>Thời gian xấu nhất ≈ lọc ngõ vào + 2 × thời gian quét + thời gian đóng của ngõ ra.</p>
+<div class="tbw"><table><thead><tr><th scope="col">Thành phần</th><th scope="col">Giá trị giả định</th></tr></thead><tbody><tr><td>Lọc ngõ vào</td><td>6,4 ms</td></tr><tr><td>2 vòng quét, mỗi vòng 5 ms</td><td>10 ms</td></tr><tr><td>Rơ le ngõ ra đóng</td><td>10 ms</td></tr><tr><td>Tổng</td><td>khoảng 26 ms</td></tr></tbody></table></div>
+<p>Trên băng tải 0,5 m/s, 26 ms tương ứng hộp đi thêm 13 mm. Đó là lý do cảm biến dừng nên đặt trước vị trí cần dừng một đoạn.</p>
+<div class="kit" data-sp="psu,btn" data-cho="giua"><h3>Nguồn 24 V và nút nhấn để thử mất điện</h3><p>Muốn thử dữ liệu giữ khi mất điện trên PLC thật, bạn cần nguồn 24 V riêng để ngắt chủ động. Với PLCSIM thì dùng nút tắt nguồn trong phần mềm.</p></div>
+<h2>Dữ liệu nào còn, dữ liệu nào mất?</h2>
+<p>Mặc định, phần lớn biến trở về giá trị ban đầu khi CPU mất điện rồi khởi động lại. Muốn giữ, bạn phải đánh dấu Retain. Với DB truy cập tối ưu, cột Retain nằm ngay cạnh từng biến. Với vùng M, bạn đặt số byte cần giữ trong bảng PLC tags.</p>
+<div class="tbw"><table><thead><tr><th scope="col">Biến</th><th scope="col">Có nên giữ?</th><th scope="col">Lý do</th></tr></thead><tbody><tr><td>Tổng sản phẩm trong ngày</td><td>Có</td><td>Mất là sai báo cáo</td></tr><tr><td>Tổng giờ chạy máy</td><td>Có</td><td>Dùng để bảo trì</td></tr><tr><td>Công thức, thời gian đặt</td><td>Có</td><td>Người vận hành không phải nhập lại</td></tr><tr><td>Trạng thái Run của động cơ</td><td>Không</td><td>Có điện lại mà máy tự chạy là nguy hiểm</td></tr><tr><td>Bước hiện tại của trình tự</td><td>Cân nhắc</td><td>Chỉ giữ khi máy có cách kiểm tra lại vị trí thật</td></tr></tbody></table></div>
+<p>Bộ nhớ giữ được có giới hạn, tùy dòng CPU. Đừng đánh dấu cả DB, chỉ chọn những biến cần.</p>
+<h2>Thử trên PLCSIM</h2>
+<ol><li>Tạo DB_DuLieu có hai biến Int là DemGiu (bật Retain) và DemThuong (không bật).</li><li>Mỗi lần nhấn nút, cộng 1 vào cả hai.</li><li>Nhấn 5 lần, chuyển CPU sang STOP rồi RUN. DemThuong về giá trị ban đầu, DemGiu còn 5.</li><li>Thử tiếp với tắt nguồn CPU mô phỏng và ghi lại kết quả vào bảng.</li><li>Viết trong OB100 một dòng đưa trạng thái Run về FALSE, để mỗi lần khởi động máy luôn bắt đầu ở trạng thái dừng.</li></ol>
+<h2>Khi vòng quét quá dài</h2>
+<p>CPU có bộ giám sát thời gian vòng quét. Vòng lặp FOR quá lớn hoặc vòng WHILE không có điểm dừng sẽ làm CPU báo lỗi. Trong đồ án, nếu cần xử lý mảng lớn, hãy chia nhỏ, mỗi vòng quét làm vài phần tử. Xem thời gian quét ngắn nhất và dài nhất ở phần Online and diagnostics của CPU.</p>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Có cách nào đọc cọc ngõ vào ngay lập tức không?</summary><p>Có, thêm :P sau địa chỉ, ví dụ "CamBien":P. Lệnh này bỏ qua ảnh ngõ vào. Chỉ dùng khi thật cần, vì cùng một biến có thể cho hai giá trị khác nhau trong một vòng quét.</p></details>
+<details><summary>Sao nạp lại chương trình thì mất số đếm?</summary><p>Khi thay đổi cấu trúc DB, TIA Portal có thể phải khởi tạo lại DB đó và đưa biến về giá trị ban đầu. Trước khi nạp vào máy đang chạy, hãy ghi lại các số quan trọng và đọc kỹ hộp thoại Load preview.</p></details>
+<details><summary>Vòng quét bao nhiêu là tốt?</summary><p>Không có con số chung. Hãy so với tín hiệu ngắn nhất cần bắt. Xung 10 ms thì vòng quét 5 ms còn ổn, vòng quét 15 ms sẽ bỏ sót.</p></details>
+<h2>Bài tập tự làm</h2>
+<ol><li>Tạo cố ý lỗi gán Q0.0 hai lần, xem online rồi dùng cross-reference để tìm.</li><li>Tính lại thời gian phản ứng xấu nhất khi vòng quét là 12 ms và ngõ ra là transistor, lấy thời gian đóng gần bằng 0.</li><li>Lập danh sách biến cần Retain cho đồ án của bạn, ghi lý do từng biến.</li></ol>
+<p><b>Nhớ ba ý:</b> mỗi ngõ ra chỉ gán một chỗ, tính cả hai vòng quét khi ước lượng phản ứng, và không bao giờ Retain lệnh chạy động cơ.</p>
+<div class="kit" data-sp="sensor,tb,lan" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+<section class="nguon"><h2>Nguồn tham khảo</h2><ul><li><a href="https://support.industry.siemens.com/cs/attachments/91696622/s71200_system_manual_en-US_en-US.pdf" target="_blank" rel="noopener">Siemens, S7-1200 System Manual 03/2014, chương PLC concepts</a></li><li><a href="https://www.automation.siemens.com/sce-static/learning-training-documents/tia-portal/basics-programming-s7-1200/sce-031-200-fb-programming-s7-1200-r1709-en.docx" target="_blank" rel="noopener">Siemens SCE, Module 031-200 FB Programming S7-1200</a></li></ul></section></article><nav class="tiep" aria-label="Học tiếp"><h2>Bạn đã tới bài cuối về Siemens S7-1200</h2><a class="tiep__bai" href="do-an-plc-s7-1200.html"><b>Quy trình làm đồ án PLC S7-1200</b><span>Bài viết dài hơn, cùng chủ đề Siemens S7-1200.</span><span class="tiep__nut">Đọc bài này</span></a><p>Xem lại: <a href="bai-siemens-loc-tin-hieu-ton.html">Lọc tín hiệu cảm biến bằng TON trong TIA Portal</a>, <a href="bai-siemens-ob-fc-fb-db.html">OB, FC, FB, DB trong TIA Portal: khi nào dùng khối nào?</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code PLC do AI viết có bỏ sót tình huống nào? | JR Automation</title>
+<meta name="description" content="Dùng năm ca kiểm thử cho mô hình đèn RUN trước khi tin một đoạn chương trình tự giữ.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-kiem-thu-code-plc-ai.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="Code PLC do AI viết có bỏ sót tình huống nào? | JR Automation">
+<meta property="og:description" content="Dùng năm ca kiểm thử cho mô hình đèn RUN trước khi tin một đoạn chương trình tự giữ.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-kiem-thu-code-plc-ai.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="plc-thuc-hanh.html#kiem-thu">Kiểm thử chương trình PLC</a></p><h1>Code PLC do AI viết có bỏ sót tình huống nào?</h1><p class="lead">Dùng năm ca kiểm thử cho mô hình đèn RUN trước khi tin một đoạn chương trình tự giữ.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">Kiểm thử chương trình PLC, bài 1 trên 3</p><ol><li><a href="bai-kiem-thu-code-plc-ai.html" aria-current="page">Code PLC do AI viết có bỏ sót tình huống nào?</a></li><li><a href="bai-kiem-thu-may-trang-thai.html">Viết trình tự máy theo từng bước để dễ kiểm thử</a></li><li><a href="bai-kiem-thu-quy-tac-viet-code.html">Mười quy tắc viết code PLC để người khác đọc được</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>AI viết code PLC nhanh, vậy phần việc của bạn là gì?</h2>
+<p>Công cụ AI có thể viết một mạch tự giữ trong vài giây. Đoạn code thường biên dịch được và chạy đúng ở tình huống dễ nhất. Vấn đề là AI chỉ biết những gì bạn viết trong yêu cầu. Bạn không nói đến lúc mất điện, lúc nút bị kẹt, lúc hai nút cùng bấm, thì nó cũng hiếm khi nhắc.</p>
+<p>Trong nhà máy, máy hỏng hay gây nguy hiểm thường rơi vào đúng những tình huống đó. Vì vậy phần việc của kỹ sư là viết yêu cầu rõ ràng và kiểm thử, chứ không chỉ là gõ code.</p>
+<h2>Viết yêu cầu thành câu kiểm tra được</h2>
+<p>Câu "nhấn Start thì chạy, nhấn Stop thì dừng" chưa đủ để kiểm tra. Hãy tách thành những câu có thể trả lời đạt hoặc không đạt:</p>
+<ul><li>Vừa cấp điện, Run phải tắt, kể cả khi Start đang bị giữ.</li><li>Stop luôn thắng Start.</li><li>Mất điều kiện cho phép thì Run tắt, có lại cũng không tự chạy.</li><li>Muốn chạy lại phải nhả Start rồi nhấn mới.</li></ul>
+<h2>Cách kiểm tra</h2><ol><li>Viết yêu cầu trước khi xem code. Với mô hình này, Stop có ưu tiên, lệnh Start phải có cạnh mới và trạng thái Run không được tự khôi phục sau khi mất điều kiện cho phép.</li>
+<li>Kiểm tra ba ca cơ bản trên mô phỏng. Khi mới mở, Run phải tắt. Nhấn rồi nhả Start khi đủ điều kiện, Run phải duy trì. Nhấn đồng thời Start và Stop, Run phải tắt.</li>
+<li>Thử thêm hai ca hay bị bỏ quên. Giữ Start khi nhả Stop và giữ Start khi điều kiện cho phép được phục hồi. Cả hai ca đều cần Run tắt cho đến khi nhả rồi nhấn lại Start. Ghi kết quả từng ca và ảnh bảng theo dõi. Đây là bài logic đèn mô phỏng, không phải mạch an toàn máy.</li></ol>
+<div class="kit" data-sp="btn,box" data-cho="giua"><h3>Bộ nút nhấn Start/Stop thực hành</h3><p>Mô phỏng trước bằng biến Bool. Chỉ chọn nút cho mô hình sau khi xác định kiểu tiếp điểm. Nút nhấn thông thường không thay thế hệ thống dừng khẩn cấp.</p></div>
+<h2>Đoạn code đáp ứng yêu cầu trên</h2>
+<pre><code>// Gọi bắt cạnh ở đầu, ngoài mọi điều kiện
+#CanhStart(CLK := "Start");      // kiểu R_TRIG
+
+IF "FirstScan" OR "Stop" OR NOT "Permit" THEN
+    "Run" := FALSE;              // điều kiện dừng xét trước
+ELSIF #CanhStart.Q THEN
+    "Run" := TRUE;
+END_IF;</code></pre>
+<p>Hai chi tiết quyết định đúng sai. Thứ nhất, khối bắt cạnh nằm ngoài lệnh IF nên nó luôn theo dõi được nút Start. Thứ hai, điều kiện dừng đứng trước nên Stop luôn thắng. Biến FirstScan là bit chỉ bật ở vòng quét đầu tiên, cần bật chức năng System memory trong cấu hình CPU S7-1200.</p>
+<p>Trong bài này, Stop bằng 1 nghĩa là đang nhấn. Trên tủ thật, nút Stop thường dùng tiếp điểm thường đóng để đứt dây cũng dừng máy, nên logic đọc ngõ vào sẽ đảo lại.</p>
+<h2>Bảng kiểm thử đầy đủ</h2><div class="tbw"><table><thead><tr><th scope="col">Ca</th><th scope="col">Thao tác</th><th scope="col">Run phải là</th><th scope="col">Lỗi hay gặp ở code chưa thử</th></tr></thead><tbody><tr><td>1</td><td>Cấp điện, không nhấn gì</td><td>Tắt</td><td>Nhớ trạng thái cũ</td></tr><tr><td>2</td><td>Nhấn rồi nhả Start</td><td>Bật và giữ</td><td>Nhả là tắt</td></tr><tr><td>3</td><td>Nhấn Start và Stop cùng lúc</td><td>Tắt</td><td>Start thắng Stop</td></tr><tr><td>4</td><td>Giữ Start, nhả Stop</td><td>Tắt</td><td>Tự chạy lại</td></tr><tr><td>5</td><td>Giữ Start, Permit có lại</td><td>Tắt</td><td>Tạo cạnh lên giả</td></tr><tr><td>6</td><td>Cấp điện khi Start bị kẹt</td><td>Tắt</td><td>Chạy ngay khi có điện</td></tr><tr><td>7</td><td>Đang chạy, mất Permit</td><td>Tắt</td><td>Vẫn chạy</td></tr></tbody></table></div><p>Ca 6 rất hay bị quên. Khối bắt cạnh lúc mới khởi động nhớ giá trị cũ bằng 0, nên nếu Start đang ở mức 1 thì vòng đầu tiên nó báo có cạnh. Dòng FirstScan chặn đúng tình huống đó.</p>
+<h2>Cách nhờ AI để đỡ sót</h2>
+<ol><li>Đưa bảng kiểm thử vào yêu cầu ngay từ đầu, đừng đợi có code rồi mới nghĩ.</li><li>Bảo AI giải thích kết quả từng ca theo từng vòng quét. Chỗ nào nó giải thích mập mờ thì soi kỹ chỗ đó.</li><li>Tự chạy cả bảy ca trên PLCSIM. Lời khẳng định "đã kiểm tra" của AI không thay được ảnh chụp bảng theo dõi của bạn.</li></ol>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Đặt bắt cạnh sau điều kiện cho phép có rủi ro gì?</summary><p>Nếu bắt cạnh của tổ hợp Start và Permit, khi Permit trở lại trong lúc Start vẫn được giữ, tổ hợp có thể tạo cạnh lên giả. Với yêu cầu này, hãy theo dõi cạnh Start độc lập và xét Permit khi quyết định chấp nhận lệnh.</p></details><details><summary>Dùng AI viết code đồ án có bị trừ điểm không?</summary><p>Tùy quy định của trường và của thầy, nên hỏi trước. Dù được phép, hội đồng vẫn hỏi từng dòng. Nếu bạn giải thích được vì sao dòng FirstScan nằm ở đó và đưa ra bảng kiểm thử của mình, bạn đang chứng minh mình hiểu bài.</p></details><details><summary>Vượt qua cả bảy ca thì đã an toàn chưa?</summary><p>Chưa. Bài này là logic đèn RUN trên mô phỏng. Chức năng an toàn của máy thật như dừng khẩn cấp phải dùng thiết bị và mạch chuyên dụng, do người có chuyên môn thiết kế và đánh giá.</p></details><h2>Bài tập tự làm</h2>
+<ol><li>Xóa FirstScan khỏi điều kiện, chạy lại ca 6 và chụp kết quả.</li><li>Chuyển khối bắt cạnh vào trong nhánh ELSIF, tìm xem ca nào hỏng và giải thích.</li><li>Thêm yêu cầu "chạy quá 30 giây không thấy hộp thì dừng" rồi viết thêm hai ca kiểm thử cho nó.</li></ol>
+<p><b>Nhớ ba ý:</b> viết yêu cầu trước khi xem code, thử cả những ca khó chịu, và giữ lại bằng chứng cho từng ca.</p>
+<div class="kit" data-sp="sensor,psu,usb" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+
+<section class="nguon"><h2>Video và nguồn tham khảo</h2><ul><li><a href="https://www.tiktok.com/@jr.automation/video/7714576943106034964" target="_blank" rel="noopener">Video tình huống này trên TikTok</a></li><li><a href="https://www.youtube.com/shorts/XFQFod6u8gA" target="_blank" rel="noopener">Video tình huống này trên YouTube</a></li><li><a href="https://support.industry.siemens.com/cs/attachments/39644875/s71200_getting_started_en-US_en-US.pdf" target="_blank" rel="noopener">Siemens, S7-1200 Getting Started</a></li></ul></section></article><nav class="tiep" aria-label="Bài tiếp theo"><h2>Bài tiếp theo về Kiểm thử chương trình PLC</h2><a class="tiep__bai" href="bai-kiem-thu-may-trang-thai.html"><b>Viết trình tự máy theo từng bước để dễ kiểm thử</b><span>Chương trình đầy bit trung gian rất khó thử hết tình huống. Chia máy thành các bước rõ ràng thì mỗi bước chỉ có vài lối ra, và bạn thử được từng lối.</span><span class="tiep__nut">Đọc bài 2</span></a><p>Bài còn lại trong chủ đề này: <a href="bai-kiem-thu-quy-tac-viet-code.html">Mười quy tắc viết code PLC để người khác đọc được</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viết trình tự máy theo từng bước để dễ kiểm thử | JR Automation</title>
+<meta name="description" content="Chương trình đầy bit trung gian rất khó thử hết tình huống. Chia máy thành các bước rõ ràng thì mỗi bước chỉ có vài lối ra, và bạn thử được từng lối.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-kiem-thu-may-trang-thai.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="Viết trình tự máy theo từng bước để dễ kiểm thử | JR Automation">
+<meta property="og:description" content="Chương trình đầy bit trung gian rất khó thử hết tình huống. Chia máy thành các bước rõ ràng thì mỗi bước chỉ có vài lối ra, và bạn thử được từng lối.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-kiem-thu-may-trang-thai.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="plc-thuc-hanh.html#kiem-thu">Kiểm thử chương trình PLC</a></p><h1>Viết trình tự máy theo từng bước để dễ kiểm thử</h1><p class="lead">Chương trình đầy bit trung gian rất khó thử hết tình huống. Chia máy thành các bước rõ ràng thì mỗi bước chỉ có vài lối ra, và bạn thử được từng lối.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">Kiểm thử chương trình PLC, bài 2 trên 3</p><ol><li><a href="bai-kiem-thu-code-plc-ai.html">Code PLC do AI viết có bỏ sót tình huống nào?</a></li><li><a href="bai-kiem-thu-may-trang-thai.html" aria-current="page">Viết trình tự máy theo từng bước để dễ kiểm thử</a></li><li><a href="bai-kiem-thu-quy-tac-viet-code.html">Mười quy tắc viết code PLC để người khác đọc được</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>Vì sao nhiều bit trung gian lại khó thử?</h2>
+<p>Mười bit M có thể tạo ra 2 mũ 10, tức 1024 tổ hợp. Phần lớn tổ hợp đó không bao giờ nên xảy ra, nhưng chương trình không cấm. Khi máy rơi vào một tổ hợp lạ, ví dụ vừa "đang kẹp" vừa "đang nhả", nó đứng yên và không ai biết vì sao.</p>
+<p>Với cách viết theo bước, tại mỗi thời điểm máy chỉ ở đúng một bước. Một biến số nguyên Buoc thay cho cả chục bit.</p>
+<h2>Chuẩn quốc tế gọi cách này là gì?</h2>
+<p>Tiêu chuẩn IEC 61131-3 có SFC (Sequential Function Chart), biểu diễn chương trình bằng bước và điều kiện chuyển bước. PLCopen có hẳn một tài liệu hướng dẫn riêng về SFC và cho rằng cách này phù hợp nhất khi cần điều khiển một quá trình gồm nhiều bước nối tiếp.</p>
+<p>S7-1200 không có trình soạn SFC. Bạn vẫn dùng được cùng ý tưởng bằng lệnh CASE trong SCL, hoặc bằng thanh ghi bước trong ladder.</p>
+<h2>Vẽ bảng chuyển bước trước khi viết code</h2>
+<p>Ví dụ trạm đẩy hộp: hộp tới, băng dừng, xi lanh đẩy ra, xi lanh rút về.</p>
+<div class="tbw"><table><thead><tr><th scope="col">Bước</th><th scope="col">Việc làm</th><th scope="col">Chuyển khi</th><th scope="col">Sang bước</th><th scope="col">Quá thời gian</th></tr></thead><tbody><tr><td>0</td><td>Chờ, mọi ngõ ra tắt</td><td>Có cạnh lên Start</td><td>10</td><td></td></tr><tr><td>10</td><td>Băng chạy</td><td>Cảm biến thấy hộp</td><td>20</td><td>30 s: báo thiếu hộp</td></tr><tr><td>20</td><td>Dừng băng, xi lanh duỗi</td><td>Cảm biến duỗi hết</td><td>30</td><td>2 s: lỗi 900</td></tr><tr><td>30</td><td>Xi lanh rút</td><td>Cảm biến rút hết</td><td>10</td><td>2 s: lỗi 900</td></tr><tr><td>900</td><td>Tắt hết, bật đèn lỗi</td><td>Nhấn Reset và hết lỗi</td><td>0</td><td></td></tr></tbody></table></div>
+<p>Số bước cách nhau 10 để sau này chen thêm bước 15 mà không phải đánh số lại.</p>
+<div class="kit" data-sp="sensor,btn" data-cho="giua"><h3>Cảm biến và nút nhấn cho mô hình trạm đẩy hộp</h3><p>Hai cảm biến, một nút Start và một nút Stop là đủ để chạy ví dụ trong bài.</p></div>
+<h2>Viết bằng SCL</h2>
+<pre><code>CASE #Buoc OF
+    0:                                  // chờ
+        IF #CanhStart.Q THEN #Buoc := 10; END_IF;
+    10:                                 // chờ hộp
+        IF #CoHop THEN #Buoc := 20; END_IF;
+    20:                                 // duỗi
+        IF #DaDuoi THEN #Buoc := 30;
+        ELSIF #QuaGio.Q THEN #MaLoi := 20; #Buoc := 900; END_IF;
+    30:                                 // rút
+        IF #DaRut THEN #Buoc := 10;
+        ELSIF #QuaGio.Q THEN #MaLoi := 30; #Buoc := 900; END_IF;
+    900:                                // lỗi
+        IF #CanhReset.Q THEN #MaLoi := 0; #Buoc := 0; END_IF;
+ELSE
+    #Buoc := 900;                       // giá trị lạ
+END_CASE;
+
+IF NOT #StopOK AND #Buoc &lt;&gt; 900 THEN    // đang lỗi thì phải Reset
+    #Buoc := 0;
+END_IF;
+
+// Ngõ ra chỉ gán một lần, dựa vào bước
+#BangTai := #Buoc = 10;
+#Van     := #Buoc = 20;
+#DenLoi  := #Buoc = 900;
+
+// Giám sát thời gian cho bước 20 và 30
+#QuaGio(IN := (#Buoc = 20 OR #Buoc = 30) AND #Buoc = #BuocCu,
+        PT := T#2s);
+#BuocCu := #Buoc;</code></pre>
+<p>Ba điểm đáng chú ý. Ngõ ra nằm ngoài CASE nên mỗi ngõ ra chỉ được gán một chỗ. Nhánh ELSE bắt mọi giá trị lạ. Biến BuocCu làm timer đếm lại từ đầu mỗi khi đổi bước.</p>
+<p>Bước 0 khi bấm Stop chỉ hợp với mô hình nhỏ như ví dụ. Máy thật phải xem dừng giữa chừng có làm rơi hàng hay kẹp tay không, có khi cần một chuỗi dừng riêng.</p>
+<h2>Kiểm thử theo từng lối ra</h2>
+<p>Mỗi mũi tên trong bảng là một ca kiểm thử. Bảng trên có 4 lối chuyển bước bình thường, 2 lối quá giờ, cộng thêm vài ca phá rối:</p>
+<div class="tbw"><table><thead><tr><th scope="col">Ca</th><th scope="col">Đang ở bước</th><th scope="col">Tác động</th><th scope="col">Kết quả mong đợi</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>Giữ Start từ lúc bật nguồn</td><td>Vẫn ở bước 0</td></tr><tr><td>2</td><td>20</td><td>Không cho cảm biến duỗi tác động</td><td>Sau 2 s sang 900, MaLoi = 20</td></tr><tr><td>3</td><td>30</td><td>Bấm Stop</td><td>Về 0, van tắt</td></tr><tr><td>4</td><td>10</td><td>Cả hai cảm biến xi lanh cùng bật</td><td>Bạn muốn gì? Hãy quyết định rồi viết thêm</td></tr><tr><td>5</td><td>bất kỳ</td><td>Ghi Buoc = 77 bằng bảng theo dõi</td><td>Sang 900</td></tr></tbody></table></div>
+<p>Ca 4 thường lộ ra chỗ yêu cầu chưa nói tới. Hai cảm biến đầu và cuối cùng báo là chuyện không thể có về cơ khí, nên đó là dấu hiệu dây chập hoặc cảm biến hỏng.</p>
+<p>Trường hợp quá 30 giây không thấy hộp trong bảng chưa có trong code. Mình để lại làm bài tập.</p>
+<h2>Đưa số bước lên HMI</h2>
+<p>Hiển thị số bước kèm một dòng chữ: "Bước 20: chờ xi lanh duỗi hết". Khi máy đứng, người vận hành đọc câu này là biết đang chờ tín hiệu nào. Đây là thứ rẻ nhất mà giúp sửa máy nhanh nhất.</p>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Ladder có làm được không?</summary><p>Được. Dùng một biến Int, mỗi network so sánh Buoc bằng một số rồi MOVE số mới khi đủ điều kiện. Ngõ ra gom ở cuối chương trình.</p></details>
+<details><summary>Hai cụm chạy song song thì sao?</summary><p>Mỗi cụm một biến Buoc riêng. Chúng trao đổi bằng tín hiệu bắt tay, ví dụ "đã đặt hộp" và "đã lấy hộp".</p></details>
+<details><summary>Có nên giữ số bước khi mất điện?</summary><p>Thường là không. Mất điện xong, vị trí cơ khí có thể đã đổi. An toàn hơn là về bước 0 rồi kiểm tra vị trí trước khi chạy.</p></details>
+<h2>Bài tập tự làm</h2>
+<ol><li>Thêm giám sát 30 giây cho bước 10, báo "Thiếu hộp" mà không chuyển sang lỗi nặng.</li><li>Thêm bước 15: chờ 0,3 giây cho hộp dừng hẳn trước khi đẩy.</li><li>Viết đủ 8 ca kiểm thử cho trạm này, chụp màn hình từng ca.</li></ol>
+<p><b>Nhớ ba ý:</b> mỗi lúc chỉ có một bước, ngõ ra gán một chỗ dựa vào bước, và mỗi lối chuyển bước là một ca kiểm thử.</p>
+<div class="kit" data-sp="box,psu,usb" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+<section class="nguon"><h2>Nguồn tham khảo</h2><ul><li><a href="https://plcopen.org/sites/default/files/downloads/plcopen_structuring_with_sfc.pdf" target="_blank" rel="noopener">PLCopen, Structuring with SFC: do's and don'ts</a></li><li><a href="https://www.automation.com/en-us/articles/2018/plcopen-announces-sfc-software-construction-guidel" target="_blank" rel="noopener">Automation.com, PLCopen announces SFC software construction guideline</a></li></ul></section></article><nav class="tiep" aria-label="Bài tiếp theo"><h2>Bài tiếp theo về Kiểm thử chương trình PLC</h2><a class="tiep__bai" href="bai-kiem-thu-quy-tac-viet-code.html"><b>Mười quy tắc viết code PLC để người khác đọc được</b><span>Chương trình chạy đúng hôm nay nhưng tháng sau chính bạn mở ra cũng không hiểu. Vài quy tắc đặt tên và ghi chú sẽ cứu bạn, nhất là khi nhờ AI viết hộ.</span><span class="tiep__nut">Đọc bài 3</span></a><p>Bài còn lại trong chủ đề này: <a href="bai-kiem-thu-code-plc-ai.html">Code PLC do AI viết có bỏ sót tình huống nào?</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

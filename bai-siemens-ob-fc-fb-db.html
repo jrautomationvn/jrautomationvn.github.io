@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OB, FC, FB, DB trong TIA Portal: khi nào dùng khối nào? | JR Automation</title>
+<meta name="description" content="Bốn loại khối nhìn giống nhau trên cây dự án nhưng nhớ dữ liệu theo cách khác nhau. Chọn sai khối là lý do nhiều chương trình đồ án chạy một động cơ thì đúng, chép sang động cơ thứ hai thì loạn.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-siemens-ob-fc-fb-db.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="OB, FC, FB, DB trong TIA Portal: khi nào dùng khối nào? | JR Automation">
+<meta property="og:description" content="Bốn loại khối nhìn giống nhau trên cây dự án nhưng nhớ dữ liệu theo cách khác nhau. Chọn sai khối là lý do nhiều chương trình đồ án chạy một động cơ thì đúng, chép sang động cơ thứ hai thì loạn.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-siemens-ob-fc-fb-db.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="plc-thuc-hanh.html#siemens">Siemens S7-1200</a></p><h1>OB, FC, FB, DB trong TIA Portal: khi nào dùng khối nào?</h1><p class="lead">Bốn loại khối nhìn giống nhau trên cây dự án nhưng nhớ dữ liệu theo cách khác nhau. Chọn sai khối là lý do nhiều chương trình đồ án chạy một động cơ thì đúng, chép sang động cơ thứ hai thì loạn.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">Siemens S7-1200, bài 2 trên 3</p><ol><li><a href="bai-siemens-loc-tin-hieu-ton.html">Lọc tín hiệu cảm biến bằng TON trong TIA Portal</a></li><li><a href="bai-siemens-ob-fc-fb-db.html" aria-current="page">OB, FC, FB, DB trong TIA Portal: khi nào dùng khối nào?</a></li><li><a href="bai-siemens-vong-quet-retain.html">Vòng quét S7-1200 và dữ liệu giữ khi mất điện</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>Mỗi khối làm một việc</h2>
+<div class="tbw"><table><thead><tr><th scope="col">Khối</th><th scope="col">Vai trò</th><th scope="col">Có nhớ dữ liệu sang vòng quét sau?</th></tr></thead><tbody><tr><td>OB</td><td>Nơi hệ điều hành của CPU gọi chương trình, ví dụ OB1 chạy theo chu kỳ, OB100 chạy lúc khởi động</td><td>Không</td></tr><tr><td>FC</td><td>Một đoạn xử lý nhận đầu vào, trả đầu ra</td><td>Không, trừ khi bạn tự đưa biến bên ngoài vào</td></tr><tr><td>FB</td><td>Một đoạn xử lý có bộ nhớ riêng</td><td>Có, nằm trong DB instance</td></tr><tr><td>DB</td><td>Chỗ chứa dữ liệu, không chứa lệnh</td><td>Có</td></tr></tbody></table></div>
+<p>Tài liệu S7-1200 của Siemens mô tả FB là khối đi kèm một DB instance. DB này giữ tham số và biến tĩnh của lần gọi đó, nên giá trị vẫn còn khi FB chạy xong. FC thì không gắn với DB nào.</p>
+<h2>Cách chọn nhanh giữa FC và FB</h2>
+<p>Hãy tự hỏi một câu: khối này có cần nhớ chuyện đã xảy ra ở vòng quét trước không?</p>
+<ul><li>Đổi 0–27648 sang mét, tính trung bình ba số, so sánh hai giá trị: không cần nhớ, dùng FC.</li><li>Bộ định thời, bắt cạnh lên, trạng thái đang chạy, đếm số lần khởi động: phải nhớ, dùng FB.</li></ul>
+<p>Siemens cũng khuyên dùng FB cho những việc không xong trong một vòng quét, ví dụ điều khiển một động cơ hay một van.</p>
+<h2>Lỗi hay gặp: biến Temp trong FC</h2>
+<p>Bạn viết mạch tự giữ trong FC và lưu trạng thái Run vào biến Temp. Chạy thử có lúc đúng, có lúc không. Lý do là vùng Temp chỉ dành cho lần gọi hiện tại, vòng sau không ai bảo đảm giá trị cũ còn đó. Trạng thái Run phải nằm ở biến Static của FB, hoặc ở một DB.</p>
+<h2>Viết một FB dùng cho nhiều động cơ</h2>
+<p>Ví dụ dưới đây là FB_DongCo. Ba đầu vào, một đầu ra và một biến tĩnh.</p>
+<pre><code>// Input : Start, Stop_NC, Loi   (Bool)
+// Output: Chay                  (Bool)
+// Static: CanhStart             (R_TRIG)
+#CanhStart(CLK := #Start);
+
+IF NOT #Stop_NC OR #Loi THEN
+    #Chay := FALSE;              // dừng luôn được ưu tiên
+ELSIF #CanhStart.Q THEN
+    #Chay := TRUE;
+END_IF;</code></pre>
+<p>Stop_NC là nút dừng dùng tiếp điểm thường đóng, nên bình thường có mức 1. Đứt dây nút dừng thì tín hiệu về 0 và động cơ dừng. Đầu ra Chay của FB được lưu trong DB instance nên giữ được trạng thái giữa hai lần gọi.</p>
+<div class="kit" data-sp="btn,sensor" data-cho="giua"><h3>Nút nhấn và cảm biến để thử khối FB</h3><p>Một nút Start, một nút Stop và một cảm biến là đủ ngõ vào để thử FB động cơ trong bài. Khi chưa có phần cứng, bạn thử bằng PLCSIM trước.</p></div>
+<h2>Gọi FB hai lần: hai DB hay một DB?</h2>
+<p>Khi kéo FB_DongCo vào OB1, TIA Portal hỏi tên DB instance. Có hai cách:</p>
+<ol><li>Mỗi động cơ một DB riêng, ví dụ DB_BangTai1 và DB_BangTai2. Dễ hiểu, hợp với chương trình nhỏ.</li><li>Tạo một FB_Tram, khai báo BangTai1 và BangTai2 kiểu FB_DongCo trong vùng Static, rồi gọi cả hai bên trong. Cách này gọi là multi-instance. Dữ liệu cả trạm nằm trong một DB.</li></ol>
+<p>Tài liệu hướng dẫn lập trình của Siemens ưu tiên multi-instance. Lợi ích dễ thấy là cây dự án bớt đi hàng chục DB nhỏ, và khi chép cả trạm sang trạm mới thì dữ liệu đi theo.</p>
+<h2>Thử trên PLCSIM</h2>
+<ol><li>Tạo FB_DongCo như trên, gọi hai lần trong OB1 với hai DB instance khác nhau.</li><li>Nhấn Start của động cơ 1. Chỉ DB_BangTai1 được đổi Chay thành TRUE.</li><li>Cố tình gán cùng một DB cho cả hai lần gọi rồi thử lại. Hai động cơ sẽ dùng chung trạng thái và chạy sai. Đây là lỗi hay gặp khi chép network mà quên đổi DB.</li><li>Mở DB instance ở chế độ online để xem biến Static thay đổi, thay vì chỉ nhìn ngõ ra.</li></ol>
+<h2>Giới hạn cần biết</h2>
+<p>Theo tài liệu hệ thống S7-1200 (bản 03/2014), từ OB chu kỳ hoặc OB khởi động bạn gọi lồng được tối đa 16 cấp, từ OB ngắt là 6 cấp, và tổng số khối tối đa là 1024. Đồ án khó chạm các con số này. Nhưng nếu bạn lồng tới năm, sáu cấp thì người đọc đã khó theo rồi, nên gọn lại.</p>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Có nên viết hết chương trình trong OB1?</summary><p>Chạy được, nhưng khi có lỗi bạn phải dò cả trăm network. OB1 nên chỉ gồm các lời gọi khối theo thứ tự: đọc và lọc tín hiệu, xử lý trình tự, điều khiển cơ cấu, cảnh báo.</p></details>
+<details><summary>DB global khác DB instance chỗ nào?</summary><p>DB global do bạn tự khai báo, mọi khối đều đọc ghi được, hợp để chứa công thức hoặc dữ liệu trao đổi với HMI. DB instance có cấu trúc do FB quyết định. Đừng ghi thẳng vào biến Static của FB từ bên ngoài, hãy đi qua Input của nó.</p></details>
+<details><summary>FC có dùng TON được không?</summary><p>Được, nếu bạn đưa vào một vùng nhớ cho TON, ví dụ một DB riêng hoặc tham số InOut kiểu IEC_TIMER. Nhưng lúc đó bạn đang tự làm việc mà FB làm sẵn.</p></details>
+<h2>Bài tập tự làm</h2>
+<ol><li>Thêm vào FB_DongCo một bộ đếm số lần khởi động, giữ trong Static.</li><li>Viết FC_DoiDonVi nhận giá trị thô và trả về mét. Gọi hai lần cho hai cảm biến và giải thích vì sao không cần DB.</li><li>Gom hai băng tải vào FB_Tram bằng multi-instance rồi đếm xem cây dự án giảm mấy DB.</li></ol>
+<p><b>Nhớ ba ý:</b> cần nhớ thì dùng FB, không cần nhớ thì dùng FC, và mỗi thiết bị phải có vùng dữ liệu riêng.</p>
+<div class="kit" data-sp="psu,tb,lan" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+<section class="nguon"><h2>Nguồn tham khảo</h2><ul><li><a href="https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/programming-concepts/using-blocks-to-structure-your-program/function-block-fb" target="_blank" rel="noopener">Siemens, S7-1200 Manual Collection V20, mục Function block (FB)</a></li><li><a href="https://support.industry.siemens.com/cs/attachments/91696622/s71200_system_manual_en-US_en-US.pdf" target="_blank" rel="noopener">Siemens, S7-1200 System Manual 03/2014, chương PLC concepts</a></li><li><a href="https://support.industry.siemens.com/cs/attachments/90885040/81318674_Programming_guideline_DOC_v16_en.pdf" target="_blank" rel="noopener">Siemens, Programming Guideline for S7-1200/1500, V1.6</a></li></ul></section></article><nav class="tiep" aria-label="Bài tiếp theo"><h2>Bài tiếp theo về Siemens S7-1200</h2><a class="tiep__bai" href="bai-siemens-vong-quet-retain.html"><b>Vòng quét S7-1200 và dữ liệu giữ khi mất điện</b><span>Ngõ ra không bật dù network báo xanh. Số đếm về 0 sau khi cúp điện. Hai lỗi này đều có gốc ở cách CPU quét chương trình và cất dữ liệu.</span><span class="tiep__nut">Đọc bài 3</span></a><p>Bài còn lại trong chủ đề này: <a href="bai-siemens-loc-tin-hieu-ton.html">Lọc tín hiệu cảm biến bằng TON trong TIA Portal</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

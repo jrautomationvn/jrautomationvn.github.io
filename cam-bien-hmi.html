@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cảm biến 4–20 mA và HMI WinCC | JR Automation</title>
-<meta name="description" content="Theo dấu một tín hiệu từ cảm biến mức đến màn hình WinCC. Kéo thanh dòng điện để tự kiểm tra kết quả.">
+<title>Cảm biến 4–20 mA, PNP, NPN và HMI | JR Automation</title>
+<meta name="description" content="6 bài về cảm biến 4–20 mA, đấu PNP và NPN, phát hiện đứt dây, cảnh báo và bố cục màn hình HMI.">
 <meta name="author" content="Tuan Cong Jr">
 <meta name="theme-color" content="#0B2A55">
 <link rel="canonical" href="https://jrautomationvn.github.io/cam-bien-hmi.html">
@@ -15,8 +15,8 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="JR Automation">
-<meta property="og:title" content="Cảm biến 4–20 mA và HMI WinCC | JR Automation">
-<meta property="og:description" content="Theo dấu một tín hiệu từ cảm biến mức đến màn hình WinCC. Kéo thanh dòng điện để tự kiểm tra kết quả.">
+<meta property="og:title" content="Cảm biến 4–20 mA, PNP, NPN và HMI | JR Automation">
+<meta property="og:description" content="6 bài về cảm biến 4–20 mA, đấu PNP và NPN, phát hiện đứt dây, cảnh báo và bố cục màn hình HMI.">
 <meta property="og:url" content="https://jrautomationvn.github.io/cam-bien-hmi.html">
 <meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
 <meta property="og:image:width" content="1200">
@@ -28,8 +28,8 @@
 <link rel="stylesheet" href="assets/css/style.css?v=20261215c">
 
 
-<link rel="stylesheet" href="hoc.css?v=4">
-<script defer src="hoc.js?v=3"></script>
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
 </head>
 <body>
 <a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
@@ -50,59 +50,7 @@
   </div>
 </header>
 
-<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head"><span class="ey">JR Automation · Thực hành</span><h1>Cảm biến 4–20 mA và HMI</h1><p class="lead">Theo dấu một tín hiệu từ cảm biến mức đến màn hình WinCC. Kéo thanh dòng điện để tự kiểm tra kết quả.</p><a href="./#thu-vien">← Tất cả bài thực hành</a></div></div><div class="wrap layout"><nav class="index" id="bai-hoc" aria-label="Mục lục"><span class="ey">Trong chuyên mục</span><a href="#cam-bien">Cảm biến · Analog</a><a href="#hmi">HMI · WinCC</a><a href="kien-thuc.html">Bài viết chuyên sâu →</a></nav><div><article class="lesson" id="cam-bien"><span class="ey">Cảm biến · Analog</span><h2>Cảm biến 4–20 mA báo 12 mA thì bồn cao bao nhiêu?</h2><p>Giả sử cảm biến đo mức tuyến tính từ 0 đến 5 m, tương ứng 4 đến 20 mA. Ở 12 mA, mức chất lỏng là 2,5 m.</p><div class="lab"><span class="ey">Mô phỏng · Bồn nước 5 m</span><div class="meter"><div class="tank" aria-hidden="true"><span id="jr-fill" style="height:50%"></span></div><div><p>Mức nước</p><output id="jr-level" for="jr-ma">50 %</output><strong id="jr-meters">2,5 m</strong> / 5 m</div></div><label for="jr-ma">Kéo để đổi dòng điện <b id="jr-reading">12 mA</b></label><input id="jr-ma" type="range" min="4" max="20" step="0.1" value="12"><div class="bar"><span>4 mA</span><span>20 mA</span></div><p>Dải tuyến tính 0–5 m. Đây là giá trị mô phỏng.</p></div><h3>Vì sao lại là 4–20 mA mà không phải 0–20 mA?</h3>
-<p>Có hai lý do chính. Lý do đầu là phát hiện đứt dây. Khi bồn cạn, cảm biến vẫn gửi 4 mA. Nếu PLC đọc được 0 mA thì chắc chắn dây đứt hoặc mất nguồn, chứ không phải bồn cạn. Với dải 0–20 mA, hai trường hợp này trông giống hệt nhau.</p>
-<p>Lý do thứ hai là cấp nguồn. Nhiều cảm biến loại hai dây lấy điện nuôi ngay trên đường tín hiệu, nên cần một dòng tối thiểu để hoạt động.</p>
-<p>So với tín hiệu điện áp 0–10 V, dòng điện ít bị ảnh hưởng bởi sụt áp trên dây dài. Vì vậy trong nhà máy, cảm biến đặt cách tủ vài chục mét thường chọn 4–20 mA.</p>
-<h3>Kéo thử để cảm nhận tỷ lệ</h3>
-<p>Dùng thanh kéo phía trên, đưa về 8 mA. Nhiều bạn đoán 40% vì 8 chia 20 bằng 0,4. Kết quả đúng là 25%, vì dải đo bắt đầu từ 4 chứ không phải từ 0.</p><div class="tbw"><table><thead><tr><th scope="col">Dòng điện</th><th scope="col">Phần trăm</th><th scope="col">Mức (bồn 5 m)</th><th scope="col">Giá trị thô S7-1200</th></tr></thead><tbody><tr><td>4 mA</td><td>0%</td><td>0 m</td><td>0</td></tr><tr><td>8 mA</td><td>25%</td><td>1,25 m</td><td>6912</td></tr><tr><td>12 mA</td><td>50%</td><td>2,5 m</td><td>13824</td></tr><tr><td>16 mA</td><td>75%</td><td>3,75 m</td><td>20736</td></tr><tr><td>20 mA</td><td>100%</td><td>5 m</td><td>27648</td></tr></tbody></table></div>
-<h3>Cách kiểm tra</h3><ol><li>Trừ điểm đầu 4 mA để lấy phần dòng điện biểu diễn mức. Với 12 mA, phần này là 8 mA. Khoảng đo hữu ích rộng 20 − 4 = 16 mA.</li>
-<li>Tính tỷ lệ bằng (I − 4) / 16. Đổi sang đơn vị kỹ thuật bằng công thức Mức = Min + (Max − Min) × (I − 4) / 16. Với bồn này, 8 mA tương ứng 1,25 m và 16 mA tương ứng 3,75 m.</li>
-<li>Nếu PLC trả về số đếm thô, tra bảng của mô-đun cho đúng chế độ dòng điện trước khi quy đổi. Không nhập trực tiếp số đếm thô vào công thức dùng mA. Khi giá trị ngoài dải, kiểm tra chẩn đoán trước khi kết luận bồn cạn.</li></ol>
-<div class="kit" data-kit="cam-bien" data-cho="giua"><h3>Bộ mô phỏng dòng 4–20 mA</h3><p>Phân biệt chế độ phát dòng và giả lập bộ truyền hai dây. Đối chiếu đầu vào chủ động hay thụ động trong tài liệu mô-đun. Chỉ cần kiểm tra phép tính thì dùng thanh kéo trong bài.</p></div>
-<h3>Quy đổi trong TIA Portal bằng hai lệnh</h3>
-<p>Mô-đun analog của S7-1200 trả về số nguyên, không trả về mA. Khi chọn đúng chế độ 4–20 mA, 4 mA ứng với 0 và 20 mA ứng với 27648. Chương trình chỉ cần đưa về tỷ lệ 0–1 rồi nhân ra đơn vị:</p>
-<pre><code>#TyLe  := NORM_X(MIN := 0, VALUE := "AI_Muc", MAX := 27648);
-"Muc_m" := SCALE_X(MIN := 0.0, VALUE := #TyLe, MAX := 5.0);</code></pre>
-<p>Hai số 0.0 và 5.0 là dải đo của cảm biến, phải lấy từ nhãn hoặc phần cài đặt của chính cảm biến đó. Bồn cao 5 m nhưng cảm biến cài 0–10 m mà bạn vẫn ghi 5.0 thì số trên màn hình luôn bằng một nửa thực tế.</p>
-<h3>CPU S7-1200 có đọc trực tiếp được 4–20 mA không?</h3>
-<p>Ngõ vào analog có sẵn trên các CPU phổ biến như 1212C, 1214C là loại 0–10 V. Muốn đọc 4–20 mA đúng cách, bạn dùng mô-đun SM 1231. Trong đồ án, một số bạn mắc điện trở 500 Ω để đổi 4–20 mA thành 2–10 V. Cách này chạy được để học, nhưng khi đó 4 mA không còn là 0 mà là khoảng 5530, nên hệ số quy đổi phải đổi theo.</p>
-<h3>Hai dây, ba dây, bốn dây</h3>
-<ul><li><b>Hai dây:</b> nguồn và tín hiệu đi chung. Dòng chạy từ 24 V qua cảm biến, rồi vào ngõ analog, về 0 V.</li><li><b>Ba dây:</b> nguồn riêng, tín hiệu và nguồn dùng chung 0 V.</li><li><b>Bốn dây:</b> nguồn và tín hiệu tách hẳn.</li></ul>
-<p>Đấu nhầm cảm biến hai dây như loại bốn dây là lỗi rất phổ biến: đồng hồ có điện áp nhưng PLC đọc 0. Hãy xem sơ đồ của cả cảm biến lẫn mô-đun trước khi cấp nguồn.</p>
-<h3>Đọc hiểu giá trị ngoài dải</h3><div class="tbw"><table><thead><tr><th scope="col">Dòng đọc được</th><th scope="col">Thường có nghĩa</th><th scope="col">Việc cần làm</th></tr></thead><tbody><tr><td>0 mA</td><td>Đứt dây, mất nguồn</td><td>Báo lỗi, không coi là bồn cạn</td></tr><tr><td>Khoảng 3,6 mA trở xuống</td><td>Nhiều cảm biến dùng để báo hỏng</td><td>Tra tài liệu cảm biến</td></tr><tr><td>4–20 mA</td><td>Đang đo bình thường</td><td>Quy đổi và dùng</td></tr><tr><td>Khoảng 21 mA trở lên</td><td>Báo hỏng hoặc vượt dải</td><td>Báo lỗi, dừng tự động bơm</td></tr></tbody></table></div><p>Đừng để số lỗi đi thẳng vào phép điều khiển. Một bồn "cạn giả" vì đứt dây có thể khiến bơm chạy mãi và tràn nước.</p>
-<h3>Câu hỏi thêm</h3>
-<details><summary>Nếu dải đo là 2 đến 10 m, 12 mA có còn là 2,5 m?</summary><p>Không. Tỷ lệ vẫn là 50%, nên mức mới là 2 + (10 − 2) × 0,5 = 6 m. Phần trăm mức cũng không nhất thiết bằng phần trăm thể tích nếu tiết diện bồn thay đổi.</p></details><details><summary>Mức nước nhảy liên tục vài phân, có phải cảm biến hỏng?</summary><p>Chưa chắc. Mặt nước gợn sóng, bơm rung hoặc dây tín hiệu đi chung máng với dây động lực đều gây nhảy số. Thử lấy trung bình vài giây trong chương trình và dùng dây có lớp chống nhiễu trước khi thay cảm biến.</p></details><details><summary>Đo chất lỏng khác nước thì công thức có đổi không?</summary><p>Công thức mA không đổi, nhưng với cảm biến đo mức kiểu áp suất, khối lượng riêng ảnh hưởng trực tiếp. Cùng độ cao, dầu nhẹ hơn nước nên áp suất nhỏ hơn và cảm biến sẽ báo mức thấp hơn thực tế.</p></details><h3>Bài tập tự làm</h3>
-<ol><li>Cảm biến 0–10 bar gửi 14 mA. Áp suất là bao nhiêu? (Đáp số: 6,25 bar.)</li><li>Cảm biến nhiệt độ từ −50 đến 150 °C gửi 9 mA. Nhiệt độ là bao nhiêu? (Đáp số: 12,5 °C.)</li><li>Viết thêm điều kiện: giá trị thô ngoài khoảng cho phép quá 2 giây thì bật cảnh báo và giữ bơm ở trạng thái dừng.</li></ol>
-<p><b>Nhớ ba ý:</b> trừ 4 trước khi tính tỷ lệ, dải đo lấy từ cảm biến chứ không lấy từ bồn, và 0 mA là lỗi chứ không phải bồn cạn.</p>
-<div class="kit" data-kit="cam-bien" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
-<div class="links"><a href="https://www.tiktok.com/@jr.automation/video/7716059208738688262" target="_blank" rel="noopener">Xem trên TikTok ↗</a><a href="cam-bien-hmi.html#hmi">Đưa giá trị lên HMI →</a><a href="https://knowledge.ni.com/KnowledgeArticleDetails?id=kA00Z000000PASfSAO" rel="noopener" target="_blank">Tài liệu tham khảo ↗</a><a href="#bai-hoc">Mục lục ↑</a></div></article>
-<article class="lesson" id="hmi"><span class="ey">HMI · WinCC</span><h2>PLC báo 2,5 m nhưng HMI hiện 2500</h2><p>Theo dõi cùng một giá trị qua ba khâu để tìm chỗ sai đơn vị hoặc sai kiểu dữ liệu.</p><h3>Một con số đi qua mấy khâu trước khi lên màn hình?</h3>
-<p>Mức nước trong bồn là 2,5 m. Để con số đó hiện lên HMI, nó đi qua ba khâu: PLC tính và lưu vào một biến, HMI đọc biến qua đường truyền thông, rồi ô hiển thị định dạng số và ghi đơn vị.</p>
-<p>Mỗi khâu đều có thể nhân, chia hoặc hiểu sai kiểu dữ liệu. Màn hình hiện 2500 chỉ cho biết có chỗ sai, chưa cho biết sai ở đâu. Cách nhanh nhất là chép ra giấy giá trị ở cả ba khâu tại cùng một thời điểm.</p>
-<h3>Nhìn dạng sai để đoán nguyên nhân</h3><div class="tbw"><table><thead><tr><th scope="col">Màn hình hiện</th><th scope="col">Khả năng cao là</th><th scope="col">Kiểm tra</th></tr></thead><tbody><tr><td>2500</td><td>Sai đơn vị mm và m</td><td>Đơn vị của tag trong PLC</td></tr><tr><td>0,0025</td><td>Chia 1000 hai lần</td><td>Hệ số ở cả PLC và HMI</td></tr><tr><td>1159479296</td><td>Đọc số Real như số nguyên</td><td>Kiểu dữ liệu của tag HMI</td></tr><tr><td>Số đứng yên</td><td>Nhầm tag hoặc mất kết nối</td><td>Trạng thái truyền thông</td></tr><tr><td>####</td><td>Ô hiển thị quá ngắn hoặc mất dữ liệu</td><td>Số chữ số của ô, kết nối</td></tr></tbody></table></div>
-<h3>Cách kiểm tra</h3><ol><li>Đặt tên tag kèm đơn vị. Ví dụ Level_mm = 2500 là số milimét, còn Level_m = 2,5 là số mét. Kiểm tra tên, kiểu dữ liệu và giá trị online của đúng tag trong PLC.</li>
-<li>Mở bảng HMI tags và kiểm tra kết nối, biến PLC được liên kết và hệ số chuyển đổi. Chỉ thực hiện phép đổi từ mm sang m một lần. Nếu PLC đã chia cho 1000, HMI chỉ cần định dạng số và ghi đơn vị m.</li>
-<li>Dùng ba giá trị mô phỏng 0, 2500 và 5000 mm. Kết quả đúng phải là 0,00 m, 2,50 m và 5,00 m. Nếu số đứng yên ở cả ba bước, kiểm tra trạng thái kết nối và chất lượng tag trước khi sửa thang đo.</li></ol>
-<div class="kit" data-kit="hmi" data-cho="giua"><h3>Màn hình HMI có cổng Ethernet</h3><p>Đối chiếu đúng model PLC, trình điều khiển giao tiếp, phần mềm cấu hình, nguồn cấp và kích thước khoét tủ. Có cổng RJ45 chưa đủ để khẳng định tương thích.</p></div>
-<h3>Vì sao số lại biến thành 1159479296?</h3>
-<p>Số thực 2500.0 và số nguyên 2500 được lưu bằng hai cách khác nhau trong bộ nhớ. Nếu PLC lưu kiểu Real mà HMI đọc bằng kiểu DInt, HMI vẫn nhận đủ 32 bit nhưng hiểu sai ý nghĩa, và 2500.0 hiện thành 1159479296. Nếu thấy con số khổng lồ, vô lý như vậy, hãy nghĩ tới kiểu dữ liệu trước khi nghĩ tới hệ số chia.</p>
-<h3>Đổi đơn vị ở PLC hay ở HMI?</h3>
-<p>Cả hai đều được, miễn chỉ làm ở một nơi. Với đồ án, nên đổi trong PLC và đặt tên biến kèm đơn vị:</p>
-<pre><code>"Level_m" := INT_TO_REAL("Level_mm") / 1000.0;</code></pre>
-<p>Làm vậy có hai cái lợi. Mọi màn hình, đồ thị và cảnh báo đều dùng chung một giá trị. Và khi thầy hỏi "số này tính ở đâu", bạn chỉ đúng một dòng.</p>
-<p>Chú ý phép chia số nguyên. Nếu viết 2500 / 1000 với hai số nguyên, kết quả là 2, phần lẻ mất luôn. Phải đổi sang Real trước rồi mới chia.</p>
-<h3>Kết nối HMI Weintek với S7-1200: hai mục hay quên</h3>
-<ul><li><b>Quyền truy cập:</b> trong thuộc tính CPU, phần bảo vệ và bảo mật, cho phép truy cập PUT/GET từ thiết bị ngoài nếu trình điều khiển của HMI yêu cầu.</li><li><b>Kiểu DB:</b> nếu HMI đọc theo địa chỉ tuyệt đối như DB1.DBD0, phải bỏ chọn "Optimized block access" cho DB đó rồi biên dịch và tải lại.</li></ul>
-<p>Với WinCC trong cùng dự án TIA Portal, HMI liên kết theo tên biến nên ít gặp chuyện này hơn.</p>
-<h3>Thiết kế ô hiển thị để người vận hành không đọc nhầm</h3>
-<ul><li>Luôn ghi đơn vị cạnh con số: "2,50 m", không để trơ "2,50".</li><li>Số chữ số lẻ theo độ chính xác thật. Cảm biến sai số 1 cm thì hiện hai số lẻ là đủ.</li><li>Mất kết nối phải trông khác hẳn, ví dụ đổi màu xám hoặc hiện dấu gạch, để không ai tin vào số cũ.</li><li>Ô nhập phải có giới hạn trên và dưới.</li></ul>
-<h3>Câu hỏi thêm</h3>
-<details><summary>Đổi số chữ số sau dấu phẩy có sửa được sai đơn vị không?</summary><p>Định dạng chỉ thay cách trình bày. Nếu nguồn vẫn là 2500 mm, hiển thị thêm hai số lẻ chỉ tạo ra 2500,00. Cần chuyển đổi đơn vị ở một nơi đã xác định.</p></details><details><summary>Trên PLCSIM đúng mà lên HMI thật lại sai, vì sao?</summary><p>Hai môi trường có thể đang dùng hai bản dự án khác nhau. So thời điểm biên dịch và tải xuống của cả PLC lẫn HMI. Đổi kiểu dữ liệu trong PLC mà không biên dịch lại HMI cũng gây ra hiện tượng này.</p></details><details><summary>Số trên HMI cập nhật chậm hơn thực tế, có phải lỗi?</summary><p>HMI đọc theo chu kỳ, thường khoảng 1 giây, nên chậm một chút là bình thường. Tag quan trọng có thể giảm chu kỳ, nhưng đừng giảm tất cả vì sẽ làm nặng đường truyền. Tín hiệu cần phản ứng nhanh phải xử lý trong PLC, không xử lý ở HMI.</p></details><h3>Bài tập tự làm</h3>
-<ol><li>Tạo ba biến: mức thô, mức mm, mức m. Hiện cả ba lên một màn hình thử nghiệm và so với nhau.</li><li>Cố ý đặt sai kiểu dữ liệu của tag HMI, chụp lại kết quả để đưa vào phần xử lý lỗi của báo cáo.</li><li>Thêm cảnh báo mức cao ở 4,5 m, có xác nhận và ghi thời điểm.</li></ol>
-<p><b>Nhớ ba ý:</b> ghi giá trị ở cả ba khâu, đổi đơn vị đúng một lần, và số khổng lồ vô lý thường là sai kiểu dữ liệu.</p>
-<div class="kit" data-kit="hmi" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
-<div class="links"><a href="do-an-hmi-scada-wincc.html">Đọc bài thiết kế HMI và SCADA →</a><a href="https://cache.industry.siemens.com/dl/files/204/109794204/att_1069891/v1/WinCCVisualizingProcessesUnifiedenUS_en-US.pdf" rel="noopener" target="_blank">Tài liệu tham khảo ↗</a><a href="#bai-hoc">Mục lục ↑</a></div></article><div class="pills"><a href="plc-thuc-hanh.html">PLC thực hành →</a><a href="truyen-dong-do-an.html">Băng tải, biến tần và servo →</a></div></div></div></main>
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head"><p class="duong"><a href="./#thu-vien">Bài thực hành</a></p><h1>Cảm biến và HMI</h1><p class="lead">6 bài về cảm biến 4–20 mA, đấu PNP và NPN, phát hiện đứt dây, cảnh báo và bố cục màn hình HMI. Mỗi chủ đề đọc lần lượt từ trên xuống.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Chủ đề"><p class="index__ten">Chủ đề</p><a href="#cam-bien">Cảm biến</a><a href="#hmi">HMI và SCADA</a></nav><div><section class="lesson" id="cam-bien"><h2>Cảm biến</h2><p>Tín hiệu 4–20 mA, đấu PNP và NPN, phát hiện đứt dây.</p><ol class="dsbai"><li><a href="bai-cam-bien-4-20ma.html">Cảm biến 4–20 mA báo 12 mA thì bồn cao bao nhiêu?</a><p>Giả sử cảm biến đo mức tuyến tính từ 0 đến 5 m, tương ứng 4 đến 20 mA. Ở 12 mA, mức chất lỏng là 2,5 m.</p></li><li><a href="bai-cam-bien-pnp-npn.html">Cảm biến PNP hay NPN: đấu vào PLC thế nào cho đúng?</a><p>Đèn trên cảm biến sáng mà đèn ngõ vào PLC không sáng. Rất nhiều lần cảm biến không hỏng, chỉ là chân chung đấu ngược kiểu.</p></li><li><a href="bai-cam-bien-dut-day-ne43.html">Cảm biến 4–20 mA đứt dây: phát hiện bằng ngưỡng 3,6 mA và 21 mA</a><p>Dây cảm biến đứt, HMI báo mức nước âm, bơm vẫn chạy. Chỉ cần vài dòng chương trình là PLC phân biệt được bồn cạn với cảm biến hỏng.</p></li></ol></section><section class="lesson" id="hmi"><h2>HMI và SCADA</h2><p>Hiển thị đúng đơn vị, viết cảnh báo và bố cục màn hình.</p><ol class="dsbai"><li><a href="bai-hmi-sai-don-vi.html">PLC báo 2,5 m nhưng HMI hiện 2500</a><p>Theo dõi cùng một giá trị qua ba khâu để tìm chỗ sai đơn vị hoặc sai kiểu dữ liệu.</p></li><li><a href="bai-hmi-canh-bao.html">Cảnh báo HMI: 40 dòng đỏ một lúc thì ai đọc?</a><p>Cảnh báo tốt nói cho người vận hành biết phải làm gì. Cảnh báo tệ chỉ làm họ bấm xác nhận cho hết kêu. Tiêu chuẩn ISA-18.2 có cách phân biệt hai loại.</p></li><li><a href="bai-hmi-bo-cuc-mau-sac.html">Màn hình HMI nền xám, ít màu: vì sao nhà máy lại thích?</a><p>Nhiều màn hình đồ án rực rỡ như trò chơi, tới lúc có lỗi thì dòng đỏ chìm nghỉm. Hướng dẫn thiết kế HMI của ISA đi theo hướng ngược lại.</p></li></ol></section></div></div></main>
 <footer class="footer on-dark">
   <div class="wrap">
     <div class="footer__cols">

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerFlex 525 báo F004, F005, F007, F012, F013: tìm từ đâu? | JR Automation</title>
+<meta name="description" content="Mã lỗi biến tần nói máy bị gì, chưa nói vì sao. Biết lỗi xuất hiện lúc nào, bạn sẽ khoanh được nguyên nhân trước khi tháo dây.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-bien-tan-ma-loi.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="PowerFlex 525 báo F004, F005, F007, F012, F013: tìm từ đâu? | JR Automation">
+<meta property="og:description" content="Mã lỗi biến tần nói máy bị gì, chưa nói vì sao. Biết lỗi xuất hiện lúc nào, bạn sẽ khoanh được nguyên nhân trước khi tháo dây.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-bien-tan-ma-loi.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="truyen-dong-do-an.html#bien-tan">Biến tần</a></p><h1>PowerFlex 525 báo F004, F005, F007, F012, F013: tìm từ đâu?</h1><p class="lead">Mã lỗi biến tần nói máy bị gì, chưa nói vì sao. Biết lỗi xuất hiện lúc nào, bạn sẽ khoanh được nguyên nhân trước khi tháo dây.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">Biến tần, bài 2 trên 3</p><ol><li><a href="bai-bien-tan-bao-0-hz.html">Có lệnh RUN nhưng biến tần vẫn báo 0 Hz</a></li><li><a href="bai-bien-tan-ma-loi.html" aria-current="page">PowerFlex 525 báo F004, F005, F007, F012, F013: tìm từ đâu?</a></li><li><a href="bai-bien-tan-cai-theo-nhan-dong-co.html">Cài biến tần từ nhãn động cơ: tám thông số cần nhập trước</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>Đọc mã lỗi kèm thời điểm</h2>
+<p>Ghi ba thứ trước khi bấm reset: mã lỗi, lúc xảy ra (khởi động, chạy đều, hay đang dừng) và tải lúc đó. Bấm reset rồi mới nhớ ra thì đã mất manh mối.</p>
+<div class="tbw"><table><thead><tr><th scope="col">Mã</th><th scope="col">Tên</th><th scope="col">Hay xảy ra khi</th><th scope="col">Xem trước</th></tr></thead><tbody><tr><td>F004</td><td>UnderVoltage</td><td>Bất kỳ, nhất là khi máy lớn khác khởi động</td><td>Điện nguồn vào, cầu chì, mất pha</td></tr><tr><td>F005</td><td>OverVoltage</td><td>Đang giảm tốc</td><td>Thời gian giảm tốc quá ngắn</td></tr><tr><td>F006</td><td>Motor Stalled</td><td>Khởi động</td><td>Tải quá nặng, tăng tốc quá nhanh</td></tr><tr><td>F007</td><td>Motor Overload</td><td>Chạy một lúc</td><td>Quá tải, dòng cài sai</td></tr><tr><td>F008</td><td>Heatsink OvrTmp</td><td>Chạy lâu, trời nóng</td><td>Quạt, bụi, khoảng hở trong tủ</td></tr><tr><td>F012</td><td>HW OverCurrent</td><td>Vừa chạy</td><td>Kẹt cơ khí, dây motor chạm nhau</td></tr><tr><td>F013</td><td>Ground Fault</td><td>Vừa chạy hoặc trời ẩm</td><td>Dây motor hoặc cuộn dây chạm vỏ</td></tr></tbody></table></div>
+<p>Tên lỗi lấy từ sổ tay PowerFlex 520 của Rockwell. Cột "hay xảy ra khi" là gợi ý để bạn bắt đầu, không thay được việc đo đạc.</p>
+<h2>F005: vì sao dừng mà lại quá áp?</h2>
+<p>Khi giảm tốc, quán tính của tải kéo động cơ quay nhanh hơn tần số biến tần đang phát. Động cơ thành máy phát, đẩy điện ngược về tụ của biến tần. Điện áp tụ tăng quá mức thì biến tần tự ngắt.</p>
+<p>Năng lượng cần tiêu tán là phần động năng của tải. Thời gian giảm tốc gấp đôi thì công suất trả về chỉ còn một nửa.</p>
+<p>Ví dụ một bánh đà có động năng 600 J khi chạy hết tốc độ:</p>
+<div class="tbw"><table><thead><tr><th scope="col">Thời gian giảm tốc</th><th scope="col">Công suất trả về trung bình</th></tr></thead><tbody><tr><td>1 s</td><td>600 W</td></tr><tr><td>2 s</td><td>300 W</td></tr><tr><td>5 s</td><td>120 W</td></tr></tbody></table></div>
+<p>Cách xử lý theo thứ tự nên thử:</p>
+<ol><li>Tăng thời gian giảm tốc (P042 trên PowerFlex 525).</li><li>Nếu phải dừng nhanh, lắp điện trở xả đúng thông số hãng cho phép.</li><li>Nếu lỗi xảy ra cả khi chạy đều, đo điện áp nguồn vào, có thể lưới đang cao.</li></ol>
+<p>Sổ tay của Rockwell cũng khuyên kéo dài thời gian giảm tốc hoặc lắp bộ hãm động năng cho lỗi này.</p>
+<div class="kit" data-sp="vfd,tag" data-cho="giua"><h3>Biến tần để thực hành và ống số đánh dấu dây</h3><p>Nếu dùng hãng khác PowerFlex, mã lỗi sẽ khác nhưng cách suy luận trong bài vẫn áp dụng. Đánh dấu dây trước khi tháo để lắp lại đúng.</p></div>
+<h2>F012: tách biến tần khỏi động cơ</h2>
+<p>Quá dòng phần cứng nghĩa là dòng tăng rất nhanh. Cần biết lỗi nằm phía nào:</p>
+<ol><li>Ngắt điện, chờ tụ xả hết theo thời gian ghi trên nhãn cảnh báo của biến tần, rồi đo xác nhận không còn áp.</li><li>Tháo ba dây U, V, W khỏi biến tần.</li><li>Cấp điện, cho chạy ở tần số thấp khi không nối động cơ. Vẫn báo F012 thì nghi biến tần.</li><li>Không báo nữa thì nghi dây hoặc động cơ. Ngắt điện lại, đo thông mạch giữa các pha và đo cách điện với vỏ bằng dụng cụ phù hợp.</li><li>Quay trục bằng tay khi đã ngắt điện. Nặng tay hoặc kẹt là vấn đề cơ khí.</li></ol>
+<p>Việc này đụng tới điện 220 V hoặc 380 V. Sinh viên chỉ làm khi có thầy hoặc thợ điện đi cùng. Không đo cách điện bằng megomet khi dây còn nối vào biến tần, vì áp thử có thể làm hỏng nó.</p>
+<h2>F007: quá tải thật hay cài sai?</h2>
+<p>Biến tần ước lượng nhiệt của động cơ từ dòng điện. Thông số P033 (Motor OL Current) đặt thấp hơn dòng thật thì nó báo quá tải dù động cơ còn mát. Hãy so ba con số: dòng ghi trên nhãn động cơ, giá trị P033, và dòng đang hiển thị khi chạy.</p>
+<div class="tbw"><table><thead><tr><th scope="col">Dòng nhãn</th><th scope="col">P033</th><th scope="col">Dòng khi chạy</th><th scope="col">Kết luận</th></tr></thead><tbody><tr><td>1,8 A</td><td>1,8 A</td><td>1,4 A</td><td>Bình thường, xem lại chu kỳ làm việc nếu vẫn báo</td></tr><tr><td>1,8 A</td><td>1,0 A</td><td>1,4 A</td><td>Cài sai P033</td></tr><tr><td>1,8 A</td><td>1,8 A</td><td>2,3 A</td><td>Quá tải thật, xem lại cơ khí</td></tr></tbody></table></div>
+<p>Đừng nâng P033 cao hơn dòng nhãn để hết báo lỗi. Làm vậy là tắt lớp bảo vệ động cơ.</p>
+<h2>Reset và tự khởi động lại</h2>
+<p>Reset chỉ xóa mã, không xóa nguyên nhân. Báo lại hai lần với cùng mã thì dừng và tìm nguyên nhân.</p>
+<p>Biến tần có chức năng tự khởi động lại sau lỗi. Trong mô hình và máy có người đứng gần, nên để chức năng này tắt. Động cơ bất ngờ quay lại sau vài giây là rất nguy hiểm.</p>
+<h2>Lập nhật ký lỗi</h2>
+<div class="tbw"><table><thead><tr><th scope="col">Ngày giờ</th><th scope="col">Mã</th><th scope="col">Lúc nào</th><th scope="col">Tải</th><th scope="col">Đã làm gì</th><th scope="col">Kết quả</th></tr></thead><tbody><tr><td>23/12, 9:15</td><td>F005</td><td>Đang dừng</td><td>Đầy</td><td>P042 từ 1 s lên 3 s</td><td>Hết lỗi, thử 20 lần</td></tr><tr><td>23/12, 14:02</td><td>F007</td><td>Chạy 40 phút</td><td>Đầy</td><td>Chỉnh lại căng băng</td><td>Dòng từ 2,3 còn 1,6 A</td></tr></tbody></table></div>
+<p>Bảng trên là ví dụ cách ghi. Sau một tháng, nhật ký thật sẽ chỉ ra máy nào và ca nào hay lỗi.</p>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Báo F004 mỗi sáng khi mở máy thì sao?</summary><p>Có thể nhiều máy cùng khởi động làm sụt áp. Đo áp nguồn đúng lúc đó, thử cho các máy khởi động lệch nhau vài chục giây.</p></details>
+<details><summary>Biến tần INVT, Delta có mã giống vậy không?</summary><p>Không. Mỗi hãng có bảng riêng, nhưng nhóm lỗi thì giống: quá áp, thấp áp, quá dòng, quá tải, quá nhiệt, chạm đất. Tìm trong sổ tay theo tên nhóm.</p></details>
+<details><summary>Dừng tự do có tránh được F005 không?</summary><p>Thường là có, vì biến tần ngừng điều khiển và để tải tự trôi. Đổi lại máy dừng lâu hơn và không biết dừng ở đâu. Chỉ dùng khi điều đó an toàn.</p></details>
+<h2>Bài tập tự làm</h2>
+<ol><li>Tải có động năng 900 J, muốn công suất trả về không quá 150 W. Thời gian giảm tốc tối thiểu là bao nhiêu?</li><li>Lập bảng mã lỗi tương đương cho biến tần bạn đang có, theo sáu nhóm lỗi.</li><li>Viết hướng dẫn một trang cho người vận hành: thấy F005 thì ghi gì, gọi ai.</li></ol>
+<p><b>Nhớ ba ý:</b> ghi lại lúc xảy ra trước khi reset, F005 thì xem thời gian giảm tốc, và không nâng P033 để che lỗi quá tải.</p>
+<div class="kit" data-sp="btn,tb,lan" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+<section class="nguon"><h2>Nguồn tham khảo</h2><ul><li><a href="https://manualslib.com/manual/1225268/Allen-Bradley-Powerflex-525.html?page=135" target="_blank" rel="noopener">Rockwell Automation, PowerFlex 520-Series User Manual, mục Fault Descriptions</a></li><li><a href="https://docs.rs-online.com/30ff/A700000007791236.pdf" target="_blank" rel="noopener">Rockwell Automation, PowerFlex 520-Series Quick Start</a></li></ul></section></article><nav class="tiep" aria-label="Bài tiếp theo"><h2>Bài tiếp theo về Biến tần</h2><a class="tiep__bai" href="bai-bien-tan-cai-theo-nhan-dong-co.html"><b>Cài biến tần từ nhãn động cơ: tám thông số cần nhập trước</b><span>Biến tần không tự biết nó đang nối với động cơ nào. Nhập đúng nhãn động cơ là việc đầu tiên, trước cả khi nối dây lệnh chạy.</span><span class="tiep__nut">Đọc bài 3</span></a><p>Bài còn lại trong chủ đề này: <a href="bai-bien-tan-bao-0-hz.html">Có lệnh RUN nhưng biến tần vẫn báo 0 Hz</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảo vệ đồ án khi mô hình không chạy | JR Automation</title>
+<meta name="description" content="Chuẩn bị một bảng kiểm thử và phương án trình bày phần đã xác minh, kể cả khi mô hình gặp trục trặc.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-do-an-mo-hinh-khong-chay.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="Bảo vệ đồ án khi mô hình không chạy | JR Automation">
+<meta property="og:description" content="Chuẩn bị một bảng kiểm thử và phương án trình bày phần đã xác minh, kể cả khi mô hình gặp trục trặc.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-do-an-mo-hinh-khong-chay.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="truyen-dong-do-an.html#bao-ve">Bảo vệ đồ án</a></p><h1>Bảo vệ đồ án khi mô hình không chạy</h1><p class="lead">Chuẩn bị một bảng kiểm thử và phương án trình bày phần đã xác minh, kể cả khi mô hình gặp trục trặc.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">Bảo vệ đồ án, bài 1 trên 3</p><ol><li><a href="bai-do-an-mo-hinh-khong-chay.html" aria-current="page">Bảo vệ đồ án khi mô hình không chạy</a></li><li><a href="bai-do-an-dung-khan-cap.html">Hội đồng hỏi về nút dừng khẩn cấp: trả lời thế nào?</a></li><li><a href="bai-do-an-trich-dan-tai-lieu.html">Tìm và trích dẫn tài liệu của hãng trong báo cáo đồ án</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>Hội đồng chấm điều gì khi mô hình đứng máy?</h2>
+<p>Mô hình trục trặc ngay lúc bảo vệ là chuyện rất nhiều nhóm gặp: nguồn điện khác ở nhà, dây lỏng sau khi vận chuyển, cảm biến bị ánh đèn hội trường làm lóa. Hội đồng biết điều đó. Thứ họ quan sát là bạn xử lý ra sao: bối rối đổ lỗi, hay bình tĩnh nêu triệu chứng, bằng chứng và bước kiểm tra tiếp theo.</p>
+<p>Nói cách khác, phần chuẩn bị quan trọng nhất không phải là cầu cho máy chạy, mà là có sẵn bằng chứng máy đã từng chạy và bạn hiểu vì sao.</p>
+<h2>Lịch chuẩn bị một tuần</h2><div class="tbw"><table><thead><tr><th scope="col">Thời điểm</th><th scope="col">Việc cần xong</th></tr></thead><tbody><tr><td>Trước 7 ngày</td><td>Khóa phiên bản chương trình, chỉ sửa lỗi, không thêm tính năng</td></tr><tr><td>Trước 5 ngày</td><td>Chạy đủ bảng kiểm thử, quay video liền mạch</td></tr><tr><td>Trước 3 ngày</td><td>Tập trình bày có bấm giờ, mỗi người một phần</td></tr><tr><td>Trước 1 ngày</td><td>Đóng gói mô hình, siết lại cầu đấu, sao lưu ra USB</td></tr><tr><td>Trong ngày</td><td>Đến sớm, cấp nguồn thử, kiểm tra cảm biến với ánh sáng tại phòng</td></tr></tbody></table></div>
+<h2>Cách kiểm tra</h2><ol><li>Trước buổi bảo vệ, lập bảng gồm điều kiện đầu, thao tác, kết quả dự kiến, kết quả thật và bằng chứng. Chọn ba ca có ý nghĩa, chẳng hạn không có hộp, có một hộp và cảm biến bị giữ liên tục.</li>
+<li>Lưu video liền mạch có cả tín hiệu và cơ cấu, bản dự án đúng phiên bản, bảng I/O và ảnh chụp lỗi. Ghi rõ phần nào chạy mô phỏng, phần nào đã thử trên thiết bị thật.</li>
+<li>Nếu trình diễn không thành công, mô tả đúng triệu chứng, nêu dấu hiệu cuối cùng đã kiểm tra được và phép thử tiếp theo. Ví dụ PLC vẫn đếm hộp nhưng HMI không đổi, vì vậy cần đối chiếu tag HMI với bộ đếm.</li></ol>
+<div class="kit" data-sp="usb,lan" data-cho="giua"><h3>USB sao lưu dự án</h3><p>Lưu cả bản nén dự án và bản PDF đọc được trên máy khác. Nếu đã có thiết bị lưu trữ tin cậy, hãy thử mở bản sao trước khi mua thêm.</p></div>
+<h2>Mẫu bảng kiểm thử để đưa vào báo cáo</h2><div class="tbw"><table><thead><tr><th scope="col">Ca thử</th><th scope="col">Điều kiện đầu</th><th scope="col">Kết quả mong đợi</th><th scope="col">Kết quả thật</th><th scope="col">Bằng chứng</th></tr></thead><tbody><tr><td>Không có hộp</td><td>Băng chạy, chưa đặt hộp</td><td>Số đếm giữ nguyên</td><td>Đạt</td><td>Video 1, 0:05</td></tr><tr><td>Một hộp</td><td>Số đếm đang là 4</td><td>Tăng lên 5</td><td>Đạt</td><td>Video 1, 0:18</td></tr><tr><td>Cảm biến bị giữ</td><td>Che cảm biến 5 giây</td><td>Chỉ tăng 1, báo kẹt</td><td>Đạt</td><td>Ảnh 3</td></tr></tbody></table></div><p>Có bảng này, câu "máy em chạy tốt" trở thành thứ kiểm chứng được. Nếu một ca không đạt, cứ ghi "Không đạt" và nguyên nhân. Hội đồng đánh giá sự trung thực cao hơn một bảng toàn chữ "Đạt" mà không ai tin.</p>
+<h2>Nói gì trong 30 giây đầu khi máy không chạy?</h2>
+<p>Bạn có thể theo khung bốn câu:</p>
+<ol><li><b>Triệu chứng:</b> "Dạ, hiện băng tải không chạy sau khi nhấn Start."</li><li><b>Điều đã kiểm tra:</b> "PLC đang ở RUN, đèn ngõ vào Start có sáng."</li><li><b>Hướng nghi ngờ:</b> "Vậy tín hiệu vào vẫn tốt, em nghi phần ngõ ra hoặc nguồn động cơ."</li><li><b>Phương án:</b> "Em xin phép trình bày video đã quay ngày hôm qua với đúng phiên bản này, trong lúc bạn em kiểm tra lại nguồn."</li></ol>
+<p>Câu thứ tư chỉ dùng được nếu bạn đã chuẩn bị video thật. Quay liền một mạch, thấy cả màn hình theo dõi lẫn cơ cấu, có ngày giờ càng tốt.</p>
+<h2>Sáu câu hội đồng hay hỏi</h2>
+<ul><li><b>Vì sao chọn PLC này?</b> Trả lời bằng số ngõ vào ra, loại ngõ ra, ngõ analog và giá, không trả lời "vì phổ biến".</li><li><b>Mất điện rồi có lại thì máy làm gì?</b> Máy phải đứng chờ, không tự chạy.</li><li><b>Cảm biến hỏng thì sao?</b> Nêu phần giám sát thời gian và cảnh báo.</li><li><b>Dừng khẩn cắt cái gì?</b> Nêu rõ cắt nguồn cơ cấu chuyển động, và nút dừng khẩn không chỉ là một biến trong chương trình.</li><li><b>Phần nào em tự làm?</b> Trả lời thật, chỉ đúng phần của mình.</li><li><b>Nếu làm lại em sẽ đổi gì?</b> Chuẩn bị sẵn một cải tiến cụ thể, có lý do.</li></ul>
+<h2>Túi đồ nghề mang theo</h2>
+<ul><li>Đồng hồ đo, tua vít đúng cỡ, kìm cắt, băng keo điện.</li><li>Cầu chì, dây và một cảm biến dự phòng.</li><li>Cáp mạng dự phòng cho máy tính với PLC.</li><li>USB chứa dự án, video, báo cáo PDF và một bản in bảng I/O.</li></ul>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Hội đồng hỏi tại sao không thay PLC ngay, trả lời thế nào?</summary><p>Nêu bằng chứng PLC vẫn cập nhật đúng bộ đếm. Hiện chưa có bằng chứng CPU hỏng, nên bước kiểm tra hợp lý tiếp theo là đường truyền và tag đích.</p></details><details><summary>Chỉ có mô phỏng, không có mô hình thật thì trình bày sao?</summary><p>Nói rõ ngay từ đầu phạm vi là mô phỏng, rồi chứng minh logic bằng bảng kiểm thử trên PLCSIM và giao diện HMI. Nêu thêm những gì mô phỏng chưa kiểm được, như nhiễu tín hiệu hay sai số lắp ráp, và cách bạn sẽ thử nếu có phần cứng.</p></details><details><summary>Gặp câu hỏi không biết thì làm thế nào?</summary><p>Đừng đoán bừa. Nói phần bạn chắc chắn, rồi nói cách bạn sẽ tìm ra phần còn lại, ví dụ tra tài liệu mô-đun hay làm một phép thử cụ thể. Câu trả lời như vậy vẫn cho thấy bạn biết cách làm việc.</p></details><h2>Bài tập tự làm</h2>
+<ol><li>Lập bảng kiểm thử ít nhất năm ca cho đồ án của bạn, trong đó có hai ca lỗi.</li><li>Nhờ một người bạn rút ngẫu nhiên một dây tín hiệu 24 V trên mô hình đã tắt nguồn, cấp điện lại rồi tập nói khung bốn câu.</li><li>Mở bản sao lưu trên một máy tính khác để chắc chắn nó dùng được.</li></ol>
+<p><b>Nhớ ba ý:</b> khóa phiên bản sớm, bằng chứng phải có trước ngày bảo vệ, và nêu triệu chứng trước khi nêu kết luận.</p>
+<div class="kit" data-sp="tag,tb,btn" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+
+<section class="nguon"><h2>Video và nguồn tham khảo</h2><ul><li><a href="https://www.tiktok.com/@jr.automation/video/7717174148514073877" target="_blank" rel="noopener">Video tình huống này trên TikTok</a></li></ul></section></article><nav class="tiep" aria-label="Bài tiếp theo"><h2>Bài tiếp theo về Bảo vệ đồ án</h2><a class="tiep__bai" href="bai-do-an-dung-khan-cap.html"><b>Hội đồng hỏi về nút dừng khẩn cấp: trả lời thế nào?</b><span>"Em nhấn nút này thì chuyện gì xảy ra?" là câu gần như chắc chắn gặp khi có mô hình. Bài này gom những ý chính của ISO 13850 để bạn trả lời gọn và đúng.</span><span class="tiep__nut">Đọc bài 2</span></a><p>Bài còn lại trong chủ đề này: <a href="bai-do-an-trich-dan-tai-lieu.html">Tìm và trích dẫn tài liệu của hãng trong báo cáo đồ án</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

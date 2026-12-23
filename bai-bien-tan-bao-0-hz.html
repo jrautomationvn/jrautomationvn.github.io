@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Có lệnh RUN nhưng biến tần vẫn báo 0 Hz | JR Automation</title>
+<meta name="description" content="Phân biệt nguồn lệnh chạy với nguồn đặt tốc độ qua một ví dụ PowerFlex 525.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-bien-tan-bao-0-hz.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="Có lệnh RUN nhưng biến tần vẫn báo 0 Hz | JR Automation">
+<meta property="og:description" content="Phân biệt nguồn lệnh chạy với nguồn đặt tốc độ qua một ví dụ PowerFlex 525.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-bien-tan-bao-0-hz.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="truyen-dong-do-an.html#bien-tan">Biến tần</a></p><h1>Có lệnh RUN nhưng biến tần vẫn báo 0 Hz</h1><p class="lead">Phân biệt nguồn lệnh chạy với nguồn đặt tốc độ qua một ví dụ PowerFlex 525.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">Biến tần, bài 1 trên 3</p><ol><li><a href="bai-bien-tan-bao-0-hz.html" aria-current="page">Có lệnh RUN nhưng biến tần vẫn báo 0 Hz</a></li><li><a href="bai-bien-tan-ma-loi.html">PowerFlex 525 báo F004, F005, F007, F012, F013: tìm từ đâu?</a></li><li><a href="bai-bien-tan-cai-theo-nhan-dong-co.html">Cài biến tần từ nhãn động cơ: tám thông số cần nhập trước</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>Biến tần cần hai thứ, không phải một</h2>
+<p>Muốn động cơ quay, biến tần phải nhận được hai tín hiệu riêng: <b>lệnh chạy</b> và <b>tần số đặt</b>. Lệnh chạy trả lời câu hỏi "có quay không", tần số đặt trả lời "quay nhanh bao nhiêu". Thiếu một trong hai thì động cơ đứng yên.</p>
+<p>Trường hợp trong bài là có lệnh chạy nhưng tần số đặt bằng 0. Đèn RUN sáng, màn hình báo 0 Hz, động cơ không nhúc nhích. Biến tần không hỏng, nó đang làm đúng những gì được yêu cầu: chạy với tốc độ bằng không.</p>
+<h2>Tần số và tốc độ liên hệ thế nào?</h2>
+<p>Tốc độ đồng bộ của động cơ tính bằng n = 120 × f / p, với f là tần số và p là số cực. Động cơ 4 cực ở 50 Hz có tốc độ đồng bộ 1500 vòng/phút, trên nhãn thường ghi khoảng 1400–1450 vì có độ trượt. Đặt 25 Hz thì tốc độ còn khoảng một nửa.</p>
+<h2>Cách kiểm tra</h2><ol><li>Trên bản cấu hình mẫu, xác định nguồn chạy đang được chọn. Với PowerFlex 525, xem P046 (Start Source 1) nếu thiết bị đang dùng bộ nguồn lệnh thứ nhất. Kiểm tra xem nguồn đó có đúng với nơi đang yêu cầu chạy không.</li>
+<li>Xem riêng P047 (Speed Reference 1) nếu đang dùng nguồn tham chiếu thứ nhất. Nếu lệnh đến từ PLC nhưng tốc độ lấy từ một nguồn khác đang bằng 0 thì việc thay đổi số trên HMI có thể không ảnh hưởng đến tốc độ đặt.</li>
+<li>Lập bảng gồm lệnh nhận được, tần số đặt, tần số đầu ra, trạng thái và mã lỗi. Nếu giá trị đặt đã khác 0 nhưng đầu ra vẫn 0, xem điều kiện cho phép và chẩn đoán của hãng. Không bỏ qua liên động hay tự đổi nguồn điều khiển trên máy thật.</li></ol>
+<div class="kit" data-sp="vfd,btn" data-cho="giua"><h3>Biến tần cho mô hình động cơ</h3><p>Đọc nhãn động cơ và kiểm tra nguồn vào, số pha, điện áp, dòng định mức đầu ra và đặc tính tải. Không chọn chỉ theo con số kW.</p></div>
+<h2>Các nguồn lệnh thường gặp trên PowerFlex 525</h2><div class="tbw"><table><thead><tr><th scope="col">Lệnh từ đâu</th><th scope="col">P046 (nguồn chạy)</th><th scope="col">P047 (nguồn tốc độ)</th></tr></thead><tbody><tr><td>Bàn phím trên biến tần</td><td>1</td><td>1 (núm xoay) hoặc 2 (nhập số)</td></tr><tr><td>Cọc đấu dây</td><td>2</td><td>5 (0–10 V) hoặc 6 (4–20 mA)</td></tr><tr><td>Truyền thông RS485</td><td>3</td><td>3</td></tr><tr><td>EtherNet/IP</td><td>5</td><td>15</td></tr></tbody></table></div><p>Hãy đối chiếu lại với đúng phiên bản tài liệu của máy trước khi cài. Điều cần rút ra là hai thông số này độc lập nhau. Lỗi điển hình: PLC gửi lệnh chạy qua EtherNet/IP, nhưng P047 vẫn để núm xoay, mà núm đang ở vị trí 0.</p>
+<h2>Trình tự dò lỗi 0 Hz</h2>
+<ol><li>Đọc mã lỗi. Có lỗi thì xử lý lỗi trước, chưa bàn chuyện tốc độ.</li><li>Xem lệnh chạy đã tới biến tần chưa.</li><li>Xem tần số đặt mà biến tần đang nhận, không phải số bạn gõ trên HMI.</li><li>Tần số đặt bằng 0: đi ngược về nguồn tốc độ đang chọn.</li><li>Tần số đặt khác 0 mà đầu ra bằng 0: xem tín hiệu cho phép, giới hạn tần số tối đa và trạng thái dừng.</li></ol>
+<h2>Bốn thông số động cơ phải nhập trước khi chạy</h2>
+<p>Dù là hãng nào, biến tần cũng cần biết nó đang kéo động cơ gì. Hãy chép từ nhãn động cơ: điện áp định mức, dòng định mức, tần số định mức và tốc độ định mức. Nhập sai dòng định mức thì chức năng bảo vệ quá tải mất tác dụng, động cơ có thể nóng mà biến tần không báo.</p>
+<h2>Biến tần vào 1 pha 220 V: chú ý cách đấu động cơ</h2>
+<p>Biến tần loại vào 1 pha 220 V thường cho ra 3 pha 220 V, không phải 380 V. Động cơ nhãn ghi 220/380 V (Δ/Y) phải đấu tam giác khi dùng với loại này. Đấu sao thì động cơ chỉ nhận khoảng 58% điện áp cần thiết và rất yếu.</p>
+<p>Việc đấu dây động lực phải do người có chuyên môn làm. Tụ bên trong biến tần còn giữ điện nguy hiểm sau khi ngắt nguồn, nên phải chờ đủ thời gian ghi trên máy và đo xác nhận trước khi chạm vào.</p>
+<h2>Thời gian tăng tốc và giảm tốc</h2>
+<p>Tăng tốc quá nhanh dễ gây lỗi quá dòng. Giảm tốc quá nhanh dễ gây lỗi quá áp vì động cơ phát điện ngược về biến tần. Với mô hình băng tải, bắt đầu ở khoảng 3–5 giây rồi giảm dần nếu cần.</p>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Có thể áp mã P046 và P047 cho mọi biến tần không?</summary><p>Không. Đây là mã dành cho ví dụ PowerFlex 525. Với hãng hoặc dòng máy khác, tra tên chức năng trong đúng tài liệu và xác định nguồn đang được chọn.</p></details><details><summary>Động cơ 1,5 kW dùng biến tần 2,2 kW được không?</summary><p>Thường được, miễn điện áp phù hợp và bạn cài dòng định mức theo đúng nhãn động cơ. Chiều ngược lại thì không nên: biến tần nhỏ hơn động cơ dễ báo quá dòng khi có tải.</p></details><details><summary>Chạy ở 10 Hz lâu có sao không?</summary><p>Quạt làm mát của động cơ thường gắn trên trục, nên quay chậm thì gió yếu và động cơ nóng dần nếu tải nặng. Cần chạy chậm lâu dài thì dùng hộp giảm tốc hoặc quạt làm mát riêng.</p></details><h2>Bài tập tự làm</h2>
+<ol><li>Động cơ 4 cực, muốn tốc độ đồng bộ 900 vòng/phút. Tần số là bao nhiêu? (Đáp số: 30 Hz.)</li><li>Lập bảng năm cột: lệnh chạy, tần số đặt, tần số ra, trạng thái, mã lỗi. Điền cho ba tình huống: bình thường, tần số đặt bằng 0, mất tín hiệu cho phép.</li><li>Tìm tài liệu biến tần bạn đang dùng, ghi mã thông số tương đương với P046 và P047.</li></ol>
+<p><b>Nhớ ba ý:</b> lệnh chạy và tần số đặt là hai nguồn riêng, luôn đọc giá trị biến tần thực sự nhận được, và nhập đúng nhãn động cơ trước khi chạy.</p>
+<div class="kit" data-sp="tb,tag,lan" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+
+<section class="nguon"><h2>Video và nguồn tham khảo</h2><ul><li><a href="https://www.tiktok.com/@jr.automation/video/7713844292095151380" target="_blank" rel="noopener">Video tình huống này trên TikTok</a></li><li><a href="https://literature.rockwellautomation.com/idc/groups/literature/documents/um/520-um001_-en-e.pdf" target="_blank" rel="noopener">Rockwell Automation, tài liệu 520-UM001</a></li></ul></section></article><nav class="tiep" aria-label="Bài tiếp theo"><h2>Bài tiếp theo về Biến tần</h2><a class="tiep__bai" href="bai-bien-tan-ma-loi.html"><b>PowerFlex 525 báo F004, F005, F007, F012, F013: tìm từ đâu?</b><span>Mã lỗi biến tần nói máy bị gì, chưa nói vì sao. Biết lỗi xuất hiện lúc nào, bạn sẽ khoanh được nguyên nhân trước khi tháo dây.</span><span class="tiep__nut">Đọc bài 2</span></a><p>Bài còn lại trong chủ đề này: <a href="bai-bien-tan-cai-theo-nhan-dong-co.html">Cài biến tần từ nhãn động cơ: tám thông số cần nhập trước</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

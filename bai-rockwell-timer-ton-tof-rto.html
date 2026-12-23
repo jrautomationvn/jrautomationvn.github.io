@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TON, TOF, RTO trong Studio 5000: đọc đúng .EN, .TT, .DN, .ACC | JR Automation</title>
+<meta name="description" content="Mỗi timer của Rockwell là một tag có năm thành phần. Dùng nhầm .TT với .DN thì động cơ chạy lúc đáng lẽ phải dừng.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-rockwell-timer-ton-tof-rto.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="TON, TOF, RTO trong Studio 5000: đọc đúng .EN, .TT, .DN, .ACC | JR Automation">
+<meta property="og:description" content="Mỗi timer của Rockwell là một tag có năm thành phần. Dùng nhầm .TT với .DN thì động cơ chạy lúc đáng lẽ phải dừng.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-rockwell-timer-ton-tof-rto.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="plc-thuc-hanh.html#rockwell">Rockwell CompactLogix</a></p><h1>TON, TOF, RTO trong Studio 5000: đọc đúng .EN, .TT, .DN, .ACC</h1><p class="lead">Mỗi timer của Rockwell là một tag có năm thành phần. Dùng nhầm .TT với .DN thì động cơ chạy lúc đáng lẽ phải dừng.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">Rockwell CompactLogix, bài 2 trên 3</p><ol><li><a href="bai-rockwell-pham-vi-tag.html">Chọn phạm vi tag trong Studio 5000</a></li><li><a href="bai-rockwell-timer-ton-tof-rto.html" aria-current="page">TON, TOF, RTO trong Studio 5000: đọc đúng .EN, .TT, .DN, .ACC</a></li><li><a href="bai-rockwell-task-program-routine.html">Task, Program, Routine trong Studio 5000: sắp xếp một dự án cho gọn</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>Một timer gồm những gì?</h2>
+<div class="tbw"><table><thead><tr><th scope="col">Thành phần</th><th scope="col">Kiểu</th><th scope="col">Ý nghĩa</th></tr></thead><tbody><tr><td>.PRE</td><td>DINT</td><td>Thời gian đặt, tính bằng mili giây</td></tr><tr><td>.ACC</td><td>DINT</td><td>Thời gian đã trôi qua</td></tr><tr><td>.EN</td><td>BOOL</td><td>Điều kiện của rung đang đúng</td></tr><tr><td>.TT</td><td>BOOL</td><td>Đang đếm</td></tr><tr><td>.DN</td><td>BOOL</td><td>Đã đếm xong (với TON và RTO)</td></tr></tbody></table></div>
+<p>Đơn vị luôn là 1 ms. Muốn 2 giây thì ghi 2000 vào .PRE. Đây là chỗ dễ chịu hơn nhiều hãng khác vì không phải nhớ hệ số.</p>
+<h2>Ba loại timer khác nhau ra sao?</h2>
+<div class="tbw"><table><thead><tr><th scope="col">Lệnh</th><th scope="col">Đếm khi</th><th scope="col">Khi điều kiện mất</th><th scope="col">Dùng cho</th></tr></thead><tbody><tr><td>TON</td><td>Rung đúng</td><td>.ACC về 0</td><td>Trễ khi bật, lọc, giám sát quá giờ</td></tr><tr><td>TOF</td><td>Rung chuyển sang sai</td><td>Bắt đầu đếm, .DN tắt khi đủ giờ</td><td>Quạt làm mát chạy thêm sau khi dừng</td></tr><tr><td>RTO</td><td>Rung đúng</td><td>.ACC giữ nguyên</td><td>Cộng dồn thời gian chạy</td></tr></tbody></table></div>
+<p>Ví dụ động cơ chạy 5 giây, nghỉ, chạy thêm 4 giây. Ở lần chạy thứ hai, TON chỉ đếm được 4000, RTO đếm được 9000.</p>
+<p>RTO không tự về 0. Bạn phải dùng lệnh RES với đúng tag timer đó. Lệnh này xóa .ACC và các bit trạng thái.</p>
+<h2>Cảnh báo: đừng dùng RES cho TOF</h2>
+<p>Với TOF, .DN bật khi rung đúng. RES xóa luôn .DN và .ACC, nên TOF rơi vào trạng thái không như mong đợi. Tài liệu Rockwell cũng lưu ý rằng xóa TOFR qua đầu vào Reset cho kết quả khác với dùng RES trên TOF. Muốn TOF kết thúc sớm, hãy xử lý bằng điều kiện của ngõ ra thay vì RES.</p>
+<h2>Dùng .TT để làm gì?</h2>
+<p>.TT chỉ bật trong lúc đang đếm. Nó tiện cho những việc kéo dài đúng một khoảng:</p>
+<pre><code>// Còi báo 3 giây trước khi băng chạy
+XIC(LenhChay)   TON(T_Coi, 3000, 0)
+XIC(T_Coi.TT)   OTE(CoiBao)        // kêu trong lúc đếm
+XIC(T_Coi.DN)   OTE(BangTai)       // hết 3 giây mới chạy</code></pre>
+<p>Nếu viết nhầm .EN cho còi, còi sẽ kêu suốt cả khi băng đang chạy. Nếu viết nhầm .TT cho băng tải, băng chạy trong lúc báo còi rồi dừng, ngược hẳn ý định.</p>
+<div class="kit" data-sp="btn,sensor" data-cho="giua"><h3>Nút nhấn và cảm biến để thử timer</h3><p>Nút nhấn thử TON và TOF. Cảm biến thử RTO vì tín hiệu ngắt quãng nhiều lần.</p></div>
+<h2>Viết bằng Structured Text</h2>
+<p>TON trong ladder không dùng được trong Structured Text. Bạn dùng TONR với kiểu dữ liệu FBD_TIMER:</p>
+<pre><code>T_Loc.PRE         := 100;              // 100 ms
+T_Loc.TimerEnable := CamBienTho;
+T_Loc.Reset       := XoaLoi;
+TONR(T_Loc);
+
+CoHop := T_Loc.DN;</code></pre>
+<p>Tên là TONR nhưng nó không phải timer cộng dồn. Chữ R ở đây là có đầu vào Reset. Bản cộng dồn tương ứng là RTOR.</p>
+<h2>Giới hạn của .ACC</h2>
+<p>.ACC là số DINT, lớn nhất 2 147 483 647 ms. Chia cho 86 400 000 ms mỗi ngày được khoảng 24,8 ngày. Vì vậy đừng dùng một RTO để đếm giờ chạy cả năm. Cách thường làm:</p>
+<ol><li>RTO đặt .PRE = 60000, tức 1 phút.</li><li>Khi .DN bật, cộng 1 vào tag SoPhutChay.</li><li>RES RTO ngay sau đó để đếm phút tiếp theo.</li></ol>
+<p>SoPhutChay kiểu DINT đủ đếm hàng nghìn năm. Khi hiển thị thì chia 60 ra giờ.</p>
+<h2>Khi PLC chuyển sang RUN</h2>
+<p>Lúc bộ điều khiển chuyển sang chạy, nó quét trước chương trình (prescan). Theo tài liệu Rockwell, prescan đưa .ACC của TON về 0, còn với RTO chỉ xóa .EN và .TT. Vì thế số phút chạy tích lũy trong RTO không bị mất ở bước này. Hãy thử thật bằng cách chuyển Program sang Run rồi xem .ACC.</p>
+<h2>Các bước thử</h2>
+<ol><li>Tạo ba timer T_On, T_Off, T_Cong cùng .PRE = 5000 và cùng điều kiện một tag BOOL.</li><li>Bật tag 3 giây rồi tắt. Ghi .ACC và .DN của từng timer.</li><li>Bật lại 3 giây. T_Cong phải đủ 5000 và bật .DN, T_On thì chưa.</li><li>Kết quả đúng được ghi vào bảng, chụp màn hình Data Monitor làm bằng chứng.</li></ol>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Có thể thay đổi .PRE khi máy đang chạy không?</summary><p>Được, ghi giá trị mới vào Tag.PRE từ HMI hoặc bằng lệnh MOV. Nhớ giới hạn khoảng cho phép và không để giá trị âm, vì PRE âm không hợp lệ.</p></details>
+<details><summary>Dùng một timer ở hai rung được không?</summary><p>Không nên. Hai rung cùng ghi vào một tag sẽ xóa kết quả của nhau, timer có thể không bao giờ đếm xong.</p></details>
+<details><summary>Khác gì với TON của Siemens?</summary><p>Ý tưởng giống nhau. Bên Siemens thời gian đặt là kiểu Time như T#2s và ngõ ra là Q, bên Rockwell là số mili giây và bit .DN. Bản Studio 5000 mới có thêm kiểu timer dùng dữ liệu TIME cho một số bộ điều khiển.</p></details>
+<h2>Bài tập tự làm</h2>
+<ol><li>Viết mạch quạt chạy thêm 30 giây sau khi động cơ dừng, dùng TOF.</li><li>Viết mạch báo kẹt: cảm biến che liên tục 2 giây thì dừng băng.</li><li>Viết bộ đếm giờ chạy bằng RTO và SoPhutChay, thử với .PRE = 1000 để khỏi chờ lâu.</li></ol>
+<p><b>Nhớ ba ý:</b> .TT là đang đếm, .DN là đếm xong; RTO phải tự xóa bằng RES; và không dùng RES cho TOF.</p>
+<div class="kit" data-sp="lan,psu,usb" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+<section class="nguon"><h2>Nguồn tham khảo</h2><ul><li><a href="https://www.rockwellautomation.com/en-us/docs/studio-5000-logix-designer/38-01/contents-ditamap/instruction-set/timer-and-counter-instructions/timer-on-delay--ton-.html" target="_blank" rel="noopener">Rockwell Automation, Timer On Delay (TON)</a></li><li><a href="https://www.rockwellautomation.com/en-pl/docs/studio-5000-logix-designer/37-00/contents-ditamap/instruction-set/timer-and-counter-instructions/retentive-timer-on--rto-.html" target="_blank" rel="noopener">Rockwell Automation, Retentive Timer On (RTO)</a></li><li><a href="https://www.rockwellautomation.com/en-au/docs/studio-5000-logix-designer/37-00/contents-ditamap/instruction-set/timer-and-counter-instructions.html" target="_blank" rel="noopener">Rockwell Automation, Timer and Counter Instructions</a></li></ul></section></article><nav class="tiep" aria-label="Bài tiếp theo"><h2>Bài tiếp theo về Rockwell CompactLogix</h2><a class="tiep__bai" href="bai-rockwell-task-program-routine.html"><b>Task, Program, Routine trong Studio 5000: sắp xếp một dự án cho gọn</b><span>Dự án mới luôn có sẵn MainTask, MainProgram, MainRoutine. Hiểu ba tầng này, bạn biết đặt chương trình ở đâu và đặt chu kỳ bao nhiêu.</span><span class="tiep__nut">Đọc bài 3</span></a><p>Bài còn lại trong chủ đề này: <a href="bai-rockwell-pham-vi-tag.html">Chọn phạm vi tag trong Studio 5000</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

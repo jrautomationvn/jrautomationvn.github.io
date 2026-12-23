@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mười quy tắc viết code PLC để người khác đọc được | JR Automation</title>
+<meta name="description" content="Chương trình chạy đúng hôm nay nhưng tháng sau chính bạn mở ra cũng không hiểu. Vài quy tắc đặt tên và ghi chú sẽ cứu bạn, nhất là khi nhờ AI viết hộ.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-kiem-thu-quy-tac-viet-code.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="Mười quy tắc viết code PLC để người khác đọc được | JR Automation">
+<meta property="og:description" content="Chương trình chạy đúng hôm nay nhưng tháng sau chính bạn mở ra cũng không hiểu. Vài quy tắc đặt tên và ghi chú sẽ cứu bạn, nhất là khi nhờ AI viết hộ.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-kiem-thu-quy-tac-viet-code.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="plc-thuc-hanh.html#kiem-thu">Kiểm thử chương trình PLC</a></p><h1>Mười quy tắc viết code PLC để người khác đọc được</h1><p class="lead">Chương trình chạy đúng hôm nay nhưng tháng sau chính bạn mở ra cũng không hiểu. Vài quy tắc đặt tên và ghi chú sẽ cứu bạn, nhất là khi nhờ AI viết hộ.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">Kiểm thử chương trình PLC, bài 3 trên 3</p><ol><li><a href="bai-kiem-thu-code-plc-ai.html">Code PLC do AI viết có bỏ sót tình huống nào?</a></li><li><a href="bai-kiem-thu-may-trang-thai.html">Viết trình tự máy theo từng bước để dễ kiểm thử</a></li><li><a href="bai-kiem-thu-quy-tac-viet-code.html" aria-current="page">Mười quy tắc viết code PLC để người khác đọc được</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>Có chuẩn nào cho việc này không?</h2>
+<p>Có. PLCopen, tổ chức gắn với chuẩn IEC 61131-3, phát hành tài liệu Coding Guidelines từ năm 2016 với 63 quy tắc, chia thành các nhóm như đặt tên, ghi chú, thói quen lập trình và phần riêng cho từng ngôn ngữ. Siemens cũng có Programming Styleguide cho S7-1200 và S7-1500.</p>
+<p>Đồ án không cần theo hết. Mười quy tắc dưới đây do mình chọn và viết lại cho hợp với chương trình nhỏ, bạn dùng được ngay. Khi cần đầy đủ, hãy đọc bản gốc ở cuối bài.</p>
+<h2>Nhóm đặt tên</h2>
+<p><b>1. Tên nói lên ý nghĩa.</b> CB_HopVao tốt hơn CamBien1, và tốt hơn hẳn I0.3.</p>
+<p><b>2. Tên kèm đơn vị khi là số đo.</b> TocDo_mm_s, MucNuoc_m, ThoiGian_ms. Nhìn tên là biết có cần đổi đơn vị hay không.</p>
+<p><b>3. Tên bit là câu trả lời đúng hoặc sai.</b> DaDuoi, CoHop, DangChay. Tránh những tên như TrangThai cho một bit, vì không biết 1 nghĩa là gì.</p>
+<p><b>4. Một kiểu đặt tên cho cả dự án.</b> Đừng lúc BangTai, lúc bang_tai, lúc conveyor.</p>
+<h2>Nhóm ghi chú</h2>
+<p><b>5. Ghi chú lý do, không ghi lại câu lệnh.</b></p>
+<pre><code>// Kém: đặt PT bằng 200 ms
+// Tốt: hộp ngắn nhất che cảm biến 250 ms, nhiễu dài nhất 60 ms
+#TonLoc(IN := "CB_HopVao", PT := T#200ms);</code></pre>
+<p>Câu thứ hai cho người sau biết được phép chỉnh trong khoảng nào.</p>
+<p><b>6. Mỗi khối có phần đầu.</b> Ghi khối làm gì, ai viết, ngày sửa gần nhất, đầu vào nào là tiếp điểm thường đóng.</p>
+<h2>Nhóm cấu trúc</h2>
+<p><b>7. Mỗi ngõ ra gán đúng một chỗ.</b> Muốn nhiều điều kiện thì gộp lại bằng OR.</p>
+<p><b>8. Không để số trần trong chương trình.</b> Số 27648 xuất hiện sáu lần thì khi đổi mô-đun bạn phải sửa sáu chỗ. Khai báo hằng ANALOG_MAX rồi dùng tên.</p>
+<p><b>9. Khối ngắn, làm một việc.</b> Nếu phải dùng chữ "và" ba lần để mô tả khối, hãy tách ra.</p>
+<p><b>10. Tình huống lạ phải có chỗ xử lý.</b> CASE luôn có ELSE, phép chia luôn kiểm tra mẫu số khác 0, đọc mảng luôn kiểm tra chỉ số.</p>
+<div class="kit" data-sp="usb,lan" data-cho="giua"><h3>USB và cáp mạng cho việc lưu phiên bản</h3><p>Mỗi lần chạy đúng, lưu một bản có ngày tháng ra USB hoặc ổ khác. Đó là cách quay lại nhanh nhất khi sửa hỏng.</p></div>
+<h2>Sửa thử một đoạn code</h2>
+<p>Trước khi sửa:</p>
+<pre><code>IF M1 AND I0.3 THEN
+    MD20 := INT_TO_REAL(IW64) / 27648.0 * 5.0;
+END_IF;
+IF MD20 &gt; 4.5 THEN Q0.2 := FALSE; END_IF;</code></pre>
+<p>Sau khi sửa:</p>
+<pre><code>// Mức bồn A, cảm biến 4-20 mA, dải 0-5 m
+"MucBonA_m" := INT_TO_REAL("BonA_Tho") / #ANALOG_MAX * #BON_CAO_M;
+
+// Dừng bơm khi gần đầy, chừa 0,5 m chống tràn
+#CoTheBom := "MucBonA_m" &lt; #MUC_DUNG_BOM_M;
+
+"BomA" := #LenhBom AND #CoTheBom;</code></pre>
+<p>Hai đoạn dùng cùng phép tính, nhưng đoạn sau tìm được lỗi ngay khi đọc. Trong đoạn đầu, Q0.2 bị tắt mà không rõ nơi nào bật nó. Phép tính mức cũng chỉ chạy khi M1 bật, nên có lúc MD20 giữ giá trị cũ và bơm không dừng.</p>
+<h2>Giao quy tắc cho AI</h2>
+<p>Khi nhờ ChatGPT hay Claude viết code, dán luôn quy tắc vào yêu cầu. Ví dụ:</p>
+<ul><li>"Viết SCL cho S7-1200, TIA Portal V17. Dùng tên biến tiếng Việt không dấu, số đo kèm đơn vị."</li><li>"Mỗi ngõ ra chỉ gán một lần ở cuối khối. CASE phải có ELSE."</li><li>"Liệt kê các giả định của bạn về tiếp điểm NO hay NC trước khi viết."</li><li>"Sau đoạn code, đưa bảng ca kiểm thử gồm cả ca mất điện và ca đứt dây."</li></ul>
+<p>Yêu cầu thứ ba rất đáng tiền. AI hay tự đoán nút Stop là thường mở, trong khi nút của bạn là thường đóng.</p>
+<h2>Danh sách tự kiểm trước khi nộp</h2>
+<ol><li>Mở cross-reference, lọc các ngõ ra Q. Mỗi ngõ ra đúng một dòng ghi?</li><li>Còn tag nào tên Tag_1, Tag_2 không?</li><li>Biên dịch lại toàn bộ, đọc cả cảnh báo chứ không chỉ lỗi.</li><li>Nhờ một bạn khác nhóm đọc một khối bất kỳ trong 5 phút rồi kể lại khối đó làm gì. Kể sai chỗ nào, sửa tên hoặc ghi chú chỗ đó.</li><li>Lưu bản nộp với tên có ngày, ví dụ TramDayHop_2026-12-23_v3.</li></ol>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Đặt tên tiếng Việt hay tiếng Anh?</summary><p>Cả hai đều được nếu thống nhất. Tiếng Việt không dấu dễ cho nhóm sinh viên. Nếu định đi làm ở công ty nước ngoài thì tập dùng tiếng Anh sớm.</p></details>
+<details><summary>Ghi chú nhiều có làm PLC chậm đi không?</summary><p>Không. Ghi chú không được thực thi. Nó chỉ làm dự án to hơn một chút.</p></details>
+<details><summary>Sửa tên biến khi chương trình đã chạy có nguy hiểm không?</summary><p>Dùng chức năng đổi tên của phần mềm thì các chỗ dùng được cập nhật theo. Riêng tag trên HMI phải kiểm tra lại liên kết, rồi chạy lại các ca kiểm thử.</p></details>
+<h2>Bài tập tự làm</h2>
+<ol><li>Chọn một khối cũ của bạn, áp dụng quy tắc 1, 5, 7 và 8. Chụp trước và sau.</li><li>Tìm trong dự án mọi số trần, đổi thành hằng có tên.</li><li>Gửi AI cùng một yêu cầu hai lần, một lần không kèm quy tắc, một lần có. So sánh hai kết quả.</li></ol>
+<p><b>Nhớ ba ý:</b> tên nói lên ý nghĩa, ghi chú nói lên lý do, và mỗi ngõ ra chỉ có một nơi ghi.</p>
+<div class="kit" data-sp="btn,tag,tb" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+<section class="nguon"><h2>Nguồn tham khảo</h2><ul><li><a href="https://plcopen.org/node/175" target="_blank" rel="noopener">PLCopen, trang Software Construction Guidelines</a></li><li><a href="https://www.controldesign.com/motion/motion-software/news/11322384/plcopen-software-construction-guidelines-released" target="_blank" rel="noopener">Control Design, PLCopen Software Construction Guidelines released</a></li><li><a href="https://cache.industry.siemens.com/dl/files/084/109478084/att_851379/v1/81318674_Programming_Styleguide_DOCU_v11_en.pdf" target="_blank" rel="noopener">Siemens, Programming Styleguide for S7-1200/S7-1500</a></li></ul></section></article><nav class="tiep" aria-label="Học tiếp"><h2>Bạn đã tới bài cuối về Kiểm thử chương trình PLC</h2><p>Xem lại: <a href="bai-kiem-thu-code-plc-ai.html">Code PLC do AI viết có bỏ sót tình huống nào?</a>, <a href="bai-kiem-thu-may-trang-thai.html">Viết trình tự máy theo từng bước để dễ kiểm thử</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

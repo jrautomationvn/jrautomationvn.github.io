@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Màn hình HMI nền xám, ít màu: vì sao nhà máy lại thích? | JR Automation</title>
+<meta name="description" content="Nhiều màn hình đồ án rực rỡ như trò chơi, tới lúc có lỗi thì dòng đỏ chìm nghỉm. Hướng dẫn thiết kế HMI của ISA đi theo hướng ngược lại.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-hmi-bo-cuc-mau-sac.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="Màn hình HMI nền xám, ít màu: vì sao nhà máy lại thích? | JR Automation">
+<meta property="og:description" content="Nhiều màn hình đồ án rực rỡ như trò chơi, tới lúc có lỗi thì dòng đỏ chìm nghỉm. Hướng dẫn thiết kế HMI của ISA đi theo hướng ngược lại.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-hmi-bo-cuc-mau-sac.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="cam-bien-hmi.html#hmi">HMI và SCADA</a></p><h1>Màn hình HMI nền xám, ít màu: vì sao nhà máy lại thích?</h1><p class="lead">Nhiều màn hình đồ án rực rỡ như trò chơi, tới lúc có lỗi thì dòng đỏ chìm nghỉm. Hướng dẫn thiết kế HMI của ISA đi theo hướng ngược lại.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">HMI và SCADA, bài 3 trên 3</p><ol><li><a href="bai-hmi-sai-don-vi.html">PLC báo 2,5 m nhưng HMI hiện 2500</a></li><li><a href="bai-hmi-canh-bao.html">Cảnh báo HMI: 40 dòng đỏ một lúc thì ai đọc?</a></li><li><a href="bai-hmi-bo-cuc-mau-sac.html" aria-current="page">Màn hình HMI nền xám, ít màu: vì sao nhà máy lại thích?</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>Màu là để báo chuyện bất thường</h2>
+<p>Bài viết về "high performance HMI" đăng trên trang của ISA nêu mấy ý chính: nền xám, màu dịu để đỡ chói; màu sáng chỉ dành cho tình trạng bất thường; và màu của cảnh báo không được dùng cho việc khác. ISA cũng có tiêu chuẩn riêng cho HMI là ANSI/ISA-101.01-2015.</p>
+<p>Lý do rất đơn giản. Mắt người bị hút về chỗ khác biệt. Màn hình có 30 màu thì không có gì khác biệt. Màn hình xám mà có một ô đỏ thì nhìn thấy ngay từ cách ba mét.</p>
+<div class="tbw"><table><thead><tr><th scope="col">Yếu tố</th><th scope="col">Nên</th><th scope="col">Tránh</th></tr></thead><tbody><tr><td>Nền</td><td>Xám nhạt</td><td>Đen, xanh đậm, ảnh nhà máy</td></tr><tr><td>Ống, bồn, băng tải</td><td>Xám đậm, nét mảnh</td><td>Hình 3D bóng bẩy, nước chảy động</td></tr><tr><td>Động cơ đang chạy</td><td>Đổi độ đậm và kèm chữ "Chạy"</td><td>Chỉ dựa vào xanh và đỏ</td></tr><tr><td>Đỏ, vàng, cam</td><td>Chỉ cho cảnh báo</td><td>Trang trí tiêu đề, nút bấm</td></tr></tbody></table></div>
+<h2>Đừng chỉ dựa vào màu</h2>
+<p>Có người khó phân biệt đỏ với xanh lá. Màn hình cũ hoặc đặt ngược sáng cũng làm màu nhạt đi. Mỗi trạng thái nên có thêm một dấu hiệu khác: chữ, hình dạng hoặc vị trí. Ví dụ cảnh báo mức cao là ô vuông có số 1, mức trung bình là tam giác có số 2.</p>
+<h2>Số trần không nói lên điều gì</h2>
+<p>Màn hình ghi "Nhiệt độ 78,4". Vậy tốt hay xấu? Người mới không trả lời được. Hãy vẽ thêm một thanh dọc có vùng làm việc bình thường, ví dụ 70 đến 85, và một vạch chỉ vị trí hiện tại. Nhìn vào biết ngay đang ở giữa hay sắp chạm ngưỡng.</p>
+<pre><code> 95 ┤
+ 85 ┤▒▒  giới hạn trên
+    │▒▒ ◄ 78,4 °C
+ 70 ┤▒▒  giới hạn dưới
+ 60 ┤</code></pre>
+<p>Thêm một đồ thị nhỏ 10 phút gần nhất càng tốt. Số 78,4 đang tăng nhanh khác hẳn 78,4 đứng yên cả giờ.</p>
+<div class="kit" data-sp="hmi,lan" data-cho="giua"><h3>HMI 7 inch và cáp mạng để thử bố cục</h3><p>Thiết kế trên máy tính rồi xem trên màn hình thật. Chữ đọc tốt trên màn hình 24 inch có thể quá nhỏ trên HMI 7 inch.</p></div>
+<h2>Chia trang theo tầng</h2>
+<p>Tài liệu HMI của ISA sắp xếp màn hình thành nhiều cấp. Với mô hình nhỏ, ba cấp là đủ:</p>
+<div class="tbw"><table><thead><tr><th scope="col">Cấp</th><th scope="col">Trang</th><th scope="col">Trả lời câu hỏi</th></tr></thead><tbody><tr><td>1</td><td>Tổng quan</td><td>Máy có ổn không? Đã làm được bao nhiêu?</td></tr><tr><td>2</td><td>Từng trạm</td><td>Trạm này đang ở bước nào, chờ gì?</td></tr><tr><td>3</td><td>Chi tiết, cài đặt, chạy tay</td><td>Chỉnh thông số, thử từng cơ cấu</td></tr></tbody></table></div>
+<p>Trang tổng quan nên có đúng những thứ này: trạng thái máy, số bước hiện tại kèm chữ, sản lượng so với mục tiêu, cảnh báo mới nhất và nút sang các trang khác. Đừng nhét nút chạy tay từng xi lanh vào đây.</p>
+<h2>Kích thước nút và chữ</h2>
+<ul><li>Nút bấm cho ngón tay đeo găng: cạnh tối thiểu khoảng 15 mm, cách nhau vài mm. Đo bằng thước trên màn hình thật.</li><li>Màn hình 7 inch 800 × 480 có bề ngang khoảng 152 mm, vậy 1 mm ứng với khoảng 5,25 điểm ảnh. Nút 15 mm là khoảng 79 điểm ảnh.</li><li>Chữ chính nên đọc được ở khoảng cách một cánh tay. In thử một ảnh màn hình ra đúng cỡ rồi dán lên tủ để xem.</li><li>Nút nguy hiểm như "Xóa công thức" đặt xa nút hay dùng và có bước hỏi lại.</li></ul>
+<p>Phép tính điểm ảnh ở trên dùng cho màn hình tỷ lệ 5:3 với đường chéo 7 inch. Màn hình của bạn khác thì tính lại.</p>
+<h2>Quy ước màu phải thống nhất</h2>
+<p>Ở nhiều nhà máy, xanh là chạy và đỏ là dừng. Nơi khác quy ước đỏ là nguy hiểm vì thiết bị đang có điện. Hãy hỏi nơi sẽ dùng máy, chọn một quy ước, ghi vào một ô chú thích trên HMI và giữ nguyên trong mọi trang.</p>
+<h2>Hội đồng thấy màn hình xám có chê không?</h2>
+<p>Có thể. Bạn nên chuẩn bị một câu giải thích: màn hình ít màu để cảnh báo nổi bật, theo hướng của ISA-101. Đưa hai ảnh cạnh nhau, một lúc bình thường và một lúc có lỗi. Người xem sẽ tự thấy lý do.</p>
+<p>Nếu vẫn muốn đẹp, hãy làm đẹp bằng căn lề thẳng hàng, khoảng cách đều và một cỡ chữ thống nhất.</p>
+<h2>Tự kiểm tra màn hình của bạn</h2>
+<ol><li>Chụp màn hình, chuyển sang ảnh đen trắng. Còn đọc được trạng thái không?</li><li>Nhờ người chưa biết máy nhìn 5 giây rồi hỏi: máy đang chạy hay dừng?</li><li>Tạo một lỗi, đứng cách 3 mét, có thấy ngay không?</li><li>Đếm số màu đang dùng ngoài màu cảnh báo. Quá ba màu thì bớt.</li><li>Từ trang tổng quan đến trang xử lý lỗi mất mấy lần bấm? Nên là một hoặc hai.</li></ol>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Phần mềm có sẵn thư viện hình 3D, có nên dùng?</summary><p>Dùng hình phẳng trong thư viện nếu có. Hình 3D chiếm chỗ và che mất số liệu, mà không cho thêm thông tin nào.</p></details>
+<details><summary>Hiệu ứng nước chảy, băng tải chạy thì sao?</summary><p>Tốt cho video giới thiệu. Trên màn hình vận hành, chuyển động liên tục làm mất tập trung. Có thể giữ hiệu ứng ở một trang demo riêng.</p></details>
+<details><summary>Weintek và WinCC có làm được nền xám không?</summary><p>Được, chỉ là chọn màu nền và màu đối tượng. Nên tạo sẵn một trang mẫu rồi chép ra các trang khác để đồng bộ.</p></details>
+<h2>Bài tập tự làm</h2>
+<ol><li>Vẽ lại trang tổng quan của bạn trên giấy, chỉ dùng xám và một màu cảnh báo.</li><li>Thay ba con số trần bằng thanh có vùng bình thường.</li><li>Làm đủ 5 mục tự kiểm tra ở trên, ghi kết quả trước và sau khi sửa.</li></ol>
+<p><b>Nhớ ba ý:</b> màu mạnh chỉ dành cho bất thường, số phải đi kèm vùng tốt, và trang đầu chỉ trả lời máy có ổn không.</p>
+<div class="kit" data-sp="btn,box,psu" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+<section class="nguon"><h2>Nguồn tham khảo</h2><ul><li><a href="https://www.isa.org/web/acom/article/the-high-performance-hmi" target="_blank" rel="noopener">ISA, The high performance HMI</a></li><li><a href="https://www.isa.org/documents/d/isa-public/isa-101-01-toc" target="_blank" rel="noopener">ISA, mục lục tiêu chuẩn ANSI/ISA-101.01-2015</a></li><li><a href="https://control.com/technical-articles/going-gray/" target="_blank" rel="noopener">Control.com, Going gray: a new HMI standard</a></li></ul></section></article><nav class="tiep" aria-label="Học tiếp"><h2>Bạn đã tới bài cuối về HMI và SCADA</h2><a class="tiep__bai" href="do-an-hmi-scada-wincc.html"><b>Làm đồ án HMI và SCADA WinCC</b><span>Bài viết dài hơn, cùng chủ đề HMI và SCADA.</span><span class="tiep__nut">Đọc bài này</span></a><p>Xem lại: <a href="bai-hmi-sai-don-vi.html">PLC báo 2,5 m nhưng HMI hiện 2500</a>, <a href="bai-hmi-canh-bao.html">Cảnh báo HMI: 40 dòng đỏ một lúc thì ai đọc?</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servo chạy đủ lệnh nhưng cơ cấu đi thiếu hành trình | JR Automation</title>
+<meta name="description" content="So sánh vị trí đặt, vị trí phản hồi và quãng đường đo độc lập để khoanh vùng sai số.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-servo-sai-hanh-trinh.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="Servo chạy đủ lệnh nhưng cơ cấu đi thiếu hành trình | JR Automation">
+<meta property="og:description" content="So sánh vị trí đặt, vị trí phản hồi và quãng đường đo độc lập để khoanh vùng sai số.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-servo-sai-hanh-trinh.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="truyen-dong-do-an.html#servo">Servo và định vị</a></p><h1>Servo chạy đủ lệnh nhưng cơ cấu đi thiếu hành trình</h1><p class="lead">So sánh vị trí đặt, vị trí phản hồi và quãng đường đo độc lập để khoanh vùng sai số.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">Servo và định vị, bài 1 trên 3</p><ol><li><a href="bai-servo-sai-hanh-trinh.html" aria-current="page">Servo chạy đủ lệnh nhưng cơ cấu đi thiếu hành trình</a></li><li><a href="bai-servo-ve-goc.html">Về gốc (homing) với S7-1200: chọn Mode nào cho MC_Home?</a></li><li><a href="bai-servo-gioi-han-hanh-trinh.html">Giới hạn cứng, giới hạn mềm: để bàn trượt không đâm vào đầu trục</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>Ba con số "vị trí" khác nhau</h2>
+<p>Khi nói servo sai vị trí, trước hết phải hỏi: sai so với cái gì? Có ba giá trị thường bị gộp làm một:</p>
+<ul><li><b>Vị trí lệnh:</b> nơi bộ điều khiển muốn trục tới.</li><li><b>Vị trí phản hồi:</b> nơi encoder nói trục động cơ đang ở.</li><li><b>Vị trí thật:</b> nơi bàn trượt đang đứng, đo bằng thước hoặc đồng hồ so.</li></ul>
+<p>Lệnh và phản hồi lệch nhau là chuyện của vòng điều khiển. Phản hồi và vị trí thật lệch nhau là chuyện của cơ khí hoặc của hệ số quy đổi. Biết lệch ở cặp nào là đã loại được một nửa nguyên nhân.</p>
+<h2>Tính số xung cho một milimét</h2>
+<p>Ví dụ vít me bước 10 mm, nối thẳng với động cơ, driver cài 10 000 xung cho một vòng. Một vòng đi 10 mm, vậy 1 mm cần 1000 xung và mỗi xung ứng với 0,001 mm. Đi 100 mm cần 100 000 xung.</p>
+<h2>Cách kiểm tra</h2><ol><li>Ví dụ mô phỏng đặt 100 mm. Ghi vị trí lệnh và vị trí phản hồi ở cùng thời điểm, cùng gốc và cùng đơn vị. So sánh cả khi tăng tốc lẫn sau khi trục đã ổn định.</li>
+<li>Nếu lệnh là 100 mm và phản hồi còn 98 mm, chênh lệch tại mẫu đó là 2 mm theo quy ước lệnh trừ phản hồi. Một mẫu đang tăng tốc chưa đủ để kết luận sai số cuối hành trình.</li>
+<li>Nếu cả hai cùng báo 100 mm nhưng số đo cơ khí chỉ là 90 mm, xem lại tỷ số truyền, bước vít và vị trí encoder. Thử tính với lệnh 50 mm. Kết quả 45 mm gợi ý sai tỷ lệ, còn độ lệch cố định cần kiểm tra lại mốc đo.</li></ol>
+<div class="kit" data-sp="cp,sensor" data-cho="giua"><h3>Khớp nối trục servo</h3><p>Chỉ chọn sau khi kiểm tra đường kính hai đầu trục, tải, tốc độ và độ rơ cho phép. Nếu lỗi nằm ở hệ số chuyển đổi thì thay khớp nối không giải quyết được.</p></div>
+<h2>Chạy hai quãng đường để nhận ra loại sai số</h2><div class="tbw"><table><thead><tr><th scope="col">Lệnh 50 mm</th><th scope="col">Lệnh 100 mm</th><th scope="col">Kiểu sai</th><th scope="col">Kiểm tra</th></tr></thead><tbody><tr><td>45 mm</td><td>90 mm</td><td>Sai theo tỷ lệ</td><td>Số xung mỗi vòng, bước vít, tỷ số truyền</td></tr><tr><td>48 mm</td><td>98 mm</td><td>Lệch cố định 2 mm</td><td>Mốc đo, điểm gốc, độ rơ</td></tr><tr><td>50 mm</td><td>97 mm</td><td>Sai không đều</td><td>Trượt khớp nối, mất xung khi chạy nhanh</td></tr><tr><td>50 mm</td><td>100 mm</td><td>Đúng</td><td>Thử tiếp chiều ngược lại</td></tr></tbody></table></div><p>Trường hợp 45 và 90 rất hay gặp trong đồ án: phần mềm cài 9000 xung một vòng còn driver thật cần 10 000. Tỷ số 0,9 lộ ra ngay khi có hai phép đo.</p>
+<h2>Thử độ rơ bằng cách đi hai chiều</h2>
+<p>Cho trục tới vị trí 50 mm từ phía 0, ghi số đo. Sau đó cho trục vượt lên 60 mm rồi quay về 50 mm, ghi lại lần nữa. Hai số khác nhau thì phần chênh lệch chính là độ rơ của vít me, đai ốc hoặc khớp nối. Chỉnh thông số điều khiển không làm mất được độ rơ cơ khí.</p>
+<h2>Giới hạn tần số phát xung của PLC</h2>
+<p>Ngõ ra trên phần lớn CPU S7-1200 phát được tối đa 100 kHz. Với hệ 1000 xung một milimét, tốc độ cao nhất là 100 000 / 1000 = 100 mm/s. Muốn nhanh hơn mà giữ nguyên PLC, bạn giảm số xung mỗi vòng trong driver, chấp nhận độ phân giải thô hơn. Hãy tính bước này trước khi viết tốc độ mong muốn vào đề cương.</p>
+<p>Cũng vì tần số cao, CPU phải là loại ngõ ra transistor (DC/DC/DC). Ngõ ra rơ le không phát xung nhanh được và sẽ hỏng sớm.</p>
+<h2>Khớp nối: chi tiết nhỏ gây lỗi lớn</h2>
+<ul><li><b>Khớp nối cứng</b> truyền chính xác nhưng đòi hỏi hai trục thẳng tâm, lệch một chút là hại ổ đỡ.</li><li><b>Khớp nối hoa mai</b> bù lệch tâm, giảm giật, phù hợp với phần lớn mô hình.</li><li><b>Khớp nối màng</b> gần như không có độ rơ, hợp với trục servo cần chính xác.</li></ul>
+<p>Mẹo kiểm tra trượt: khi máy đã dừng và cô lập nguồn, kẻ một vạch bút lông ngang qua trục và khớp nối. Chạy thử xong mà vạch lệch thì vít kẹp đang trượt.</p>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Vì sao encoder trên động cơ có thể không phản ánh vị trí bàn trượt?</summary><p>Encoder này phản hồi góc trục động cơ. Độ rơ hoặc trượt ở khớp nối phía sau có thể không xuất hiện trực tiếp trong giá trị phản hồi đó. Không tự tăng gain khi chưa xác định nguyên nhân.</p></details><details><summary>Servo rung và kêu khi đứng yên, có nên tăng gain?</summary><p>Thường là ngược lại. Rung lúc đứng yên hay do gain đang quá cao so với độ cứng cơ khí. Kiểm tra khớp nối và bệ máy trước, sau đó giảm gain hoặc chạy chức năng tự chỉnh của driver theo hướng dẫn của hãng.</p></details><details><summary>Đồ án nên dùng servo hay động cơ bước?</summary><p>Động cơ bước rẻ, dễ dùng, đủ cho tải nhẹ và tốc độ thấp, nhưng loại thường không biết mình bị mất bước. Servo có encoder phản hồi, giữ mô men tốt ở tốc độ cao nhưng đắt và phải chỉnh thông số. Bước lai có phản hồi (closed loop) là lựa chọn ở giữa.</p></details><h2>Bài tập tự làm</h2>
+<ol><li>Vít me bước 5 mm, driver 4000 xung một vòng. Đi 80 mm cần bao nhiêu xung? (Đáp số: 64 000.)</li><li>Với hệ trên và PLC phát tối đa 100 kHz, tốc độ cao nhất là bao nhiêu? (Đáp số: 125 mm/s.)</li><li>Lập bảng đo ở 25, 50, 75 và 100 mm theo cả hai chiều rồi kết luận loại sai số.</li></ol>
+<p><b>Nhớ ba ý:</b> tách lệnh, phản hồi và vị trí thật; đo ít nhất hai quãng đường; và thử cả hai chiều để thấy độ rơ.</p>
+<div class="kit" data-sp="psu,tb,tag" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+
+<section class="nguon"><h2>Video và nguồn tham khảo</h2><ul><li><a href="https://literature.rockwellautomation.com/idc/groups/literature/documents/rm/motion-rm002_-en-p.pdf" target="_blank" rel="noopener">Rockwell Automation, tài liệu MOTION-RM002</a></li></ul></section></article><nav class="tiep" aria-label="Bài tiếp theo"><h2>Bài tiếp theo về Servo và định vị</h2><a class="tiep__bai" href="bai-servo-ve-goc.html"><b>Về gốc (homing) với S7-1200: chọn Mode nào cho MC_Home?</b><span>Bật nguồn xong, PLC không biết bàn trượt đang ở đâu. Về gốc là bước nối con số trong chương trình với vị trí thật của máy.</span><span class="tiep__nut">Đọc bài 2</span></a><p>Bài còn lại trong chủ đề này: <a href="bai-servo-gioi-han-hanh-trinh.html">Giới hạn cứng, giới hạn mềm: để bàn trượt không đâm vào đầu trục</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

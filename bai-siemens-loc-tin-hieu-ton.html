@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lọc tín hiệu cảm biến bằng TON trong TIA Portal | JR Automation</title>
+<meta name="description" content="Hộp đi qua trong 300 ms nhưng đôi lúc có xung nhiễu 30 ms. Thử đặt thời gian xác nhận 100 ms trên mô phỏng.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-siemens-loc-tin-hieu-ton.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="Lọc tín hiệu cảm biến bằng TON trong TIA Portal | JR Automation">
+<meta property="og:description" content="Hộp đi qua trong 300 ms nhưng đôi lúc có xung nhiễu 30 ms. Thử đặt thời gian xác nhận 100 ms trên mô phỏng.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-siemens-loc-tin-hieu-ton.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="plc-thuc-hanh.html#siemens">Siemens S7-1200</a></p><h1>Lọc tín hiệu cảm biến bằng TON trong TIA Portal</h1><p class="lead">Hộp đi qua trong 300 ms nhưng đôi lúc có xung nhiễu 30 ms. Thử đặt thời gian xác nhận 100 ms trên mô phỏng.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">Siemens S7-1200, bài 1 trên 3</p><ol><li><a href="bai-siemens-loc-tin-hieu-ton.html" aria-current="page">Lọc tín hiệu cảm biến bằng TON trong TIA Portal</a></li><li><a href="bai-siemens-ob-fc-fb-db.html">OB, FC, FB, DB trong TIA Portal: khi nào dùng khối nào?</a></li><li><a href="bai-siemens-vong-quet-retain.html">Vòng quét S7-1200 và dữ liệu giữ khi mất điện</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>Vì sao tín hiệu cảm biến cần lọc?</h2>
+<p>Cảm biến quang trên băng tải chỉ báo có hoặc không có vật. Trên máy thật, tín hiệu đó hiếm khi sạch. Mép hộp rung, băng dính bóng phản xạ ánh sáng, dây tín hiệu chạy sát dây động cơ đều có thể tạo ra những xung rất ngắn mà không có hộp nào đi qua.</p>
+<p>PLC quét rất nhanh, thường chỉ vài mili giây một vòng. Xung 30 ms vì thế đủ dài để chương trình nhìn thấy và đếm nhầm. Người vận hành sẽ thấy số đếm trên màn hình nhiều hơn số hộp trong thùng, và rất dễ nghi oan cho cảm biến.</p>
+<h2>Tính trước độ dài xung hợp lệ</h2>
+<p>Đừng chọn thời gian lọc theo cảm giác. Hãy tính thời gian hộp che cảm biến: lấy chiều dài hộp chia cho tốc độ băng. Hộp dài 150 mm chạy trên băng 0,5 m/s sẽ che cảm biến 0,15 / 0,5 = 0,3 giây, tức 300 ms. Đó là con số dùng trong bài này.</p><div class="tbw"><table><thead><tr><th scope="col">Hộp dài</th><th scope="col">Tốc độ băng</th><th scope="col">Thời gian che</th><th scope="col">TON 100 ms</th></tr></thead><tbody><tr><td>150 mm</td><td>0,5 m/s</td><td>300 ms</td><td>Nhận đúng</td></tr><tr><td>150 mm</td><td>1 m/s</td><td>150 ms</td><td>Nhận, còn dư ít</td></tr><tr><td>60 mm</td><td>0,75 m/s</td><td>80 ms</td><td>Bỏ sót hộp</td></tr></tbody></table></div>
+<h2>Cách kiểm tra</h2><ol><li>Tạo hai biến kiểu Bool là BoxRaw và BoxOK. Gọi TON với IN nối BoxRaw, PT đặt T#100ms. Gán Q của bộ định thời cho BoxOK. Theo dõi thêm ET để biết thời gian đã trôi qua.</li>
+<li>Mô phỏng xung 30 ms, sau đó xung 300 ms. Dùng chuỗi tín hiệu có thời gian xác định và chu kỳ quét đủ ngắn. Xung đầu không được xác nhận. Với xung sau, BoxOK bật ở lần xử lý đầu tiên khi đủ 100 ms.</li>
+<li>Để đếm hộp, lấy cạnh lên của BoxOK. Nếu cộng 1 mỗi vòng quét trong khi BoxOK đang bật, một hộp sẽ bị đếm nhiều lần. Giữ tín hiệu bật thêm một giây để kiểm chứng.</li></ol>
+<div class="kit" data-sp="sensor,psu" data-cho="giua"><h3>Cảm biến quang 24 V DC</h3><p>Kiểm tra khoảng cách phát hiện, vật liệu hộp, thời gian đáp ứng và kiểu ngõ ra PNP/NPN có phù hợp ngõ vào PLC. Khi học trên PLCSIM chưa cần mua cảm biến.</p></div>
+<h2>Viết đoạn chương trình bằng SCL</h2>
+<p>Đoạn dưới đây đặt trong một khối FB. Bộ định thời và khối bắt cạnh khai báo trong vùng Static của chính FB đó, để mỗi băng tải có bộ nhớ riêng.</p>
+<pre><code>// Lọc: chỉ nhận khi có hộp liên tục 100 ms
+#TonLoc(IN := "BoxRaw", PT := T#100ms);
+"BoxOK" := #TonLoc.Q;
+
+// Đếm đúng một lần cho mỗi hộp
+#CanhLen(CLK := "BoxOK");        // kiểu R_TRIG
+IF #CanhLen.Q THEN
+    "BoxCount" := "BoxCount" + 1;
+END_IF;</code></pre>
+<p>Thứ tự các dòng có ý nghĩa. Lọc trước, bắt cạnh sau. Nếu bắt cạnh ngay trên BoxRaw rồi mới lọc, xung nhiễu 30 ms đã kịp tạo ra một cạnh lên.</p>
+<h2>Bộ lọc có sẵn ở ngõ vào S7-1200</h2>
+<p>Ngõ vào số của S7-1200 có bộ lọc phần cứng, mặc định 6,4 ms, chỉnh được trong thuộc tính của CPU. Bộ lọc này chặn được nhiễu rất ngắn, nhưng xung 30 ms vẫn lọt qua. Vì vậy hai lớp lọc bổ sung cho nhau: phần cứng lo nhiễu điện, TON lo nhiễu do cách vật chuyển động.</p>
+<p>Khi cần đếm xung rất nhanh, chẳng hạn xung encoder, đừng dùng TON. Trường hợp đó phải dùng bộ đếm tốc độ cao (HSC) và giảm thời gian lọc của đúng ngõ vào đang dùng.</p>
+<h2>Lọc cả lúc hộp rời đi</h2>
+<p>TON chỉ lọc lúc tín hiệu bật. Nếu giữa thân hộp có khe hở, BoxRaw sẽ rơi xuống 0 trong chốc lát rồi lên lại, và một hộp thành hai lần đếm. Khi gặp ca này, thêm một TOF để giữ BoxOK qua khe hở. Thời gian TOF phải ngắn hơn khoảng trống giữa hai hộp liên tiếp, nếu không hai hộp sẽ bị gộp làm một.</p>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Nếu hộp đi nhanh hơn và chỉ che cảm biến 80 ms thì sao?</summary><p>TON 100 ms sẽ bỏ sót hộp. Đo lại độ dài xung hợp lệ ngắn nhất và nhiễu dài nhất trước khi chọn thời gian lọc. Nếu hai dải chồng lấn, cần xem lại vị trí hoặc cách phát hiện.</p></details><details><summary>Nên đấu cảm biến NPN hay PNP vào S7-1200?</summary><p>Nhóm ngõ vào trên CPU S7-1200 dùng được cả hai kiểu, tùy cách đấu chân chung 1M. Các cảm biến dùng chung một chân 1M phải cùng kiểu. Ở nhiều nhà máy tại Việt Nam, PNP phổ biến hơn với PLC Siemens, còn đồ án sinh viên hay gặp NPN vì dễ mua.</p></details><details><summary>PLCSIM có thử được xung 30 ms không?</summary><p>Bấm tay thì không đủ nhanh. Hãy tạo xung bằng một TP trong chương trình thử, rồi đưa ngõ ra của TP vào BoxRaw. Như vậy độ dài xung ổn định và lặp lại được.</p></details><h2>Bài tập tự làm</h2>
+<ol><li>Đổi PT thành 50 ms, thử lại hai xung 30 ms và 80 ms. Ghi số đếm trước và sau.</li><li>Thêm TOF 60 ms, mô phỏng một hộp có khe hở 40 ms ở giữa. Số đếm phải tăng đúng 1.</li><li>Đưa PT ra thành thông số trên HMI, giới hạn từ 10 đến 500 ms để người vận hành không nhập nhầm.</li></ol>
+<p><b>Nhớ ba ý:</b> đo xung ngắn nhất trước khi chọn thời gian lọc, lọc trước rồi mới bắt cạnh, và thử cả lúc hộp đến lẫn lúc hộp rời đi.</p>
+<div class="kit" data-sp="btn,tb,lan" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+
+<section class="nguon"><h2>Video và nguồn tham khảo</h2><ul><li><a href="https://www.tiktok.com/@jr.automation/video/7717547507370249473" target="_blank" rel="noopener">Video tình huống này trên TikTok</a></li><li><a href="https://support.industry.siemens.com/cs/attachments/39644875/s71200_getting_started_en-US_en-US.pdf" target="_blank" rel="noopener">Siemens, S7-1200 Getting Started</a></li></ul></section></article><nav class="tiep" aria-label="Bài tiếp theo"><h2>Bài tiếp theo về Siemens S7-1200</h2><a class="tiep__bai" href="bai-siemens-ob-fc-fb-db.html"><b>OB, FC, FB, DB trong TIA Portal: khi nào dùng khối nào?</b><span>Bốn loại khối nhìn giống nhau trên cây dự án nhưng nhớ dữ liệu theo cách khác nhau. Chọn sai khối là lý do nhiều chương trình đồ án chạy một động cơ thì đúng, chép sang động cơ thứ hai thì loạn.</span><span class="tiep__nut">Đọc bài 2</span></a><p>Bài còn lại trong chủ đề này: <a href="bai-siemens-vong-quet-retain.html">Vòng quét S7-1200 và dữ liệu giữ khi mất điện</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tín hiệu vào có đổi, vì sao biến Omron vẫn đứng yên? | JR Automation</title>
+<meta name="description" content="Kiểm tra ba điểm trên Sysmac Studio trước khi kết luận cảm biến hoặc PLC bị hỏng.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-omron-kiem-tra-tin-hieu-vao.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="Tín hiệu vào có đổi, vì sao biến Omron vẫn đứng yên? | JR Automation">
+<meta property="og:description" content="Kiểm tra ba điểm trên Sysmac Studio trước khi kết luận cảm biến hoặc PLC bị hỏng.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-omron-kiem-tra-tin-hieu-vao.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / <a href="plc-thuc-hanh.html#omron">Omron NX1P2</a></p><h1>Tín hiệu vào có đổi, vì sao biến Omron vẫn đứng yên?</h1><p class="lead">Kiểm tra ba điểm trên Sysmac Studio trước khi kết luận cảm biến hoặc PLC bị hỏng.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Các bài cùng chủ đề"><p class="index__ten">Omron NX1P2, bài 1 trên 3</p><ol><li><a href="bai-omron-kiem-tra-tin-hieu-vao.html" aria-current="page">Tín hiệu vào có đổi, vì sao biến Omron vẫn đứng yên?</a></li><li><a href="bai-omron-task-chu-ky.html">Task trên Omron NJ/NX: việc nào chạy 2 ms, việc nào chạy chậm hơn?</a></li><li><a href="bai-omron-thoi-gian-dap-ung.html">Từ cảm biến đến xi lanh mất bao lâu trên NX1P2?</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai"><h2>Đường đi của một tín hiệu trong NX1P2</h2>
+<p>Từ lúc cảm biến sáng đèn đến lúc chương trình phản ứng, tín hiệu đi qua năm chặng: cảm biến, dây và cầu đấu, kênh ngõ vào, biến I/O, rồi biến nội bộ trong chương trình. Hỏng ở bất kỳ chặng nào thì triệu chứng cũng giống nhau: biến đứng yên.</p>
+<p>Vì vậy đừng thay cảm biến hay PLC ngay. Hãy đi lần lượt từng chặng và ghi lại chặng cuối cùng còn thấy tín hiệu. Lỗi nằm ở đoạn ngay sau đó.</p><div class="tbw"><table><thead><tr><th scope="col">Chặng</th><th scope="col">Nhìn vào đâu</th><th scope="col">Nếu không đổi thì nghi gì</th></tr></thead><tbody><tr><td>Cảm biến</td><td>Đèn trên thân cảm biến</td><td>Nguồn, khoảng cách, độ nhạy</td></tr><tr><td>Dây, cầu đấu</td><td>Điện áp tại cọc vào</td><td>Lỏng dây, nhầm cọc</td></tr><tr><td>Kênh ngõ vào</td><td>Đèn IN trên PLC</td><td>Sai kiểu NPN/PNP, sai chân chung</td></tr><tr><td>Biến I/O</td><td>I/O Map khi online</td><td>Gán nhầm kênh, sai cấu hình</td></tr><tr><td>Biến nội bộ</td><td>Bảng theo dõi</td><td>Điều kiện, bộ định thời, bị ghi đè</td></tr></tbody></table></div>
+<h2>Cách kiểm tra</h2><ol><li>Trong bản sao dự án, xác định đúng mã CPU NX1P2 và danh sách mô-đun. Đối chiếu vị trí đầu vào trong bản vẽ với kênh thực tế được khai báo trong I/O Map.</li>
+<li>Tìm biến được gán cho cổng đầu vào đó. Phân biệt biến I/O với biến nội bộ mà chương trình dùng sau bước lọc, ví dụ BoxInput và BoxReady. Hai tên gần nhau không có nghĩa là hai giá trị tự đồng bộ.</li>
+<li>Trong mô phỏng logic, dùng biến thử thay cho tín hiệu vật lý. Theo dõi đồng thời biến thử, điều kiện cho phép và BoxReady. Chỉ kiểm tra từng thay đổi một để tìm nơi tín hiệu bị chặn.</li></ol>
+<div class="kit" data-sp="tag,tb" data-cho="giua"><h3>Nhãn đánh số dây và cầu đấu</h3><p>Đối chiếu tiết diện dây, kiểu cầu đấu và khổ nhãn. Đánh cùng mã trên bản vẽ và bảng I/O để tránh nhầm kênh.</p></div>
+<h2>Biến toàn cục và biến ngoài: chỗ hay vướng của Sysmac Studio</h2>
+<p>Khi gán tên cho một kênh trong I/O Map, Sysmac Studio tạo ra một biến toàn cục. Muốn dùng biến đó trong một chương trình, bạn khai báo nó ở phần biến ngoài (External) với đúng tên và đúng kiểu.</p>
+<p>Nếu lỡ khai báo một biến nội bộ trùng tên, chương trình sẽ dùng biến nội bộ. Trên màn hình, tên y hệt nhau nhưng một cái đổi theo cảm biến, cái kia nằm yên mãi. Gặp hiện tượng "I/O Map đổi mà chương trình không đổi", hãy kiểm tra phần khai báo biến trước tiên.</p>
+<h2>Đặt tên để không lẫn hai loại biến</h2>
+<ul><li>Dùng tiền tố cho biến gắn với phần cứng, ví dụ <b>I_BoxSensor</b> và <b>Q_ConveyorRun</b>.</li><li>Biến sau khi lọc để tên không tiền tố, ví dụ <b>BoxReady</b>.</li><li>Ghi mã dây trong phần chú thích, ví dụ "X12, cầu đấu 2, dây 105". Người đi dò lỗi sau này sẽ cảm ơn bạn.</li></ul>
+<h2>Chỉ ghi một biến ở một nơi</h2>
+<p>Một nguyên nhân khác khiến BoxReady đứng yên là có hai đoạn cùng ghi vào nó. Đoạn đầu bật lên, đoạn sau tắt ngay trong cùng vòng chạy. Trên bảng theo dõi, bạn chỉ thấy giá trị cuối cùng nên tưởng nó chưa bao giờ bật. Dùng chức năng tham chiếu chéo (Cross Reference) để tìm mọi nơi ghi vào biến, rồi gom về một chỗ.</p>
+<h2>Mô phỏng chứng minh được gì?</h2>
+<p>Bộ mô phỏng của Sysmac Studio chạy logic trên máy tính. Nó cho biết chương trình đúng với những giá trị bạn đưa vào. Nó không biết gì về dây ngoài tủ, kiểu cảm biến hay kênh bị cháy. Khi viết báo cáo, hãy tách hai phần: kết quả mô phỏng logic và kết quả thử trên phần cứng.</p>
+<h2>Câu hỏi thêm</h2>
+<details><summary>Nếu BoxInput đã bật nhưng BoxReady vẫn tắt, cần xem gì?</summary><p>Xem điều kiện cho phép, bộ định thời và nơi ghi BoxReady trong chương trình. Mô phỏng biến nội bộ kiểm tra được logic nhưng chưa chứng minh dây và kênh vật lý đúng.</p></details><details><summary>Đèn IN trên PLC sáng nhưng biến I/O không đổi, nghi gì?</summary><p>Tín hiệu đã tới phần cứng, nên khả năng cao là gán nhầm kênh trong I/O Map, chưa tải cấu hình mới xuống, hoặc bạn đang xem một dự án khác với chương trình đang chạy. So sánh dự án trên máy tính với bộ điều khiển trước khi sửa.</p></details><details><summary>Có nên ép giá trị (force) ngõ vào để thử?</summary><p>Trong mô phỏng thì được. Trên máy thật, ép tín hiệu có thể làm cơ cấu chuyển động bất ngờ, nên chỉ người phụ trách mới được làm, có biện pháp an toàn, và phải gỡ hết sau khi thử.</p></details><h2>Bài tập tự làm</h2>
+<ol><li>Lập bảng năm chặng cho một cảm biến trong đồ án của bạn, điền cột "nhìn vào đâu".</li><li>Cố ý khai báo một biến nội bộ trùng tên biến I/O, quan sát hiện tượng rồi sửa lại.</li><li>Đánh số dây trên bản vẽ và ghi cùng mã đó vào chú thích của biến.</li></ol>
+<p><b>Nhớ ba ý:</b> dò từng chặng từ ngoài vào trong, phân biệt biến I/O với biến nội bộ, và mỗi biến chỉ có một nơi ghi.</p>
+<div class="kit" data-sp="sensor,psu,lan" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
+
+<section class="nguon"><h2>Video và nguồn tham khảo</h2><ul><li><a href="https://www.ia.omron.com/sysmac/data/pdf/p122-e1-02_nx1p2_sysmac-se20.pdf" target="_blank" rel="noopener">Omron, catalogue NX1P2</a></li></ul></section></article><nav class="tiep" aria-label="Bài tiếp theo"><h2>Bài tiếp theo về Omron NX1P2</h2><a class="tiep__bai" href="bai-omron-task-chu-ky.html"><b>Task trên Omron NJ/NX: việc nào chạy 2 ms, việc nào chạy chậm hơn?</b><span>PLC Omron dòng NJ/NX chạy chương trình theo chu kỳ cố định. Đặt đúng việc vào đúng task thì máy chạy đều, dồn hết vào một chỗ thì trục giật và báo quá chu kỳ.</span><span class="tiep__nut">Đọc bài 2</span></a><p>Bài còn lại trong chủ đề này: <a href="bai-omron-thoi-gian-dap-ung.html">Từ cảm biến đến xi lanh mất bao lâu trên NX1P2?</a></p></nav></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>
