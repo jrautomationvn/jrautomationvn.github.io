@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLC Siemens, Mitsubishi, Omron và Rockwell | JR Automation</title>
+<meta name="description" content="Cùng một bài toán đếm hộp trên băng tải, bạn sẽ theo dõi tín hiệu thế nào trên bốn dòng PLC? Hãy thử trên mô phỏng trước khi chọn phần cứng.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/plc-thuc-hanh.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="PLC Siemens, Mitsubishi, Omron và Rockwell | JR Automation">
+<meta property="og:description" content="Cùng một bài toán đếm hộp trên băng tải, bạn sẽ theo dõi tín hiệu thế nào trên bốn dòng PLC? Hãy thử trên mô phỏng trước khi chọn phần cứng.">
+<meta property="og:url" content="https://jrautomationvn.github.io/plc-thuc-hanh.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=1">
+<script defer src="hoc.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head"><span class="ey">JR Automation · Thực hành</span><h1>PLC thực hành</h1><p class="lead">Cùng một bài toán đếm hộp trên băng tải, bạn sẽ theo dõi tín hiệu thế nào trên bốn dòng PLC? Hãy thử trên mô phỏng trước khi chọn phần cứng.</p><a href="./#thu-vien">← Tất cả bài thực hành</a></div></div><div class="wrap layout"><nav class="index" id="bai-hoc" aria-label="Mục lục"><span class="ey">Trong chuyên mục</span><a href="#siemens">Siemens · S7-1200</a><a href="#mitsubishi">Mitsubishi · FX5U</a><a href="#omron">Omron · NX1P2</a><a href="#rockwell">Rockwell · CompactLogix</a><a href="#kiem-thu">PLC · Kiểm thử</a><a href="kien-thuc.html">Bài viết chuyên sâu →</a></nav><div><article class="lesson" id="siemens"><span class="ey">Siemens · S7-1200</span><h2>Lọc tín hiệu cảm biến bằng TON trong TIA Portal</h2><p>Hộp đi qua trong 300 ms nhưng đôi lúc có xung nhiễu 30 ms. Thử đặt thời gian xác nhận 100 ms trên mô phỏng.</p><h3>Cách kiểm tra</h3><ol><li>Tạo hai biến kiểu Bool là BoxRaw và BoxOK. Gọi TON với IN nối BoxRaw, PT đặt T#100ms. Gán Q của bộ định thời cho BoxOK. Theo dõi thêm ET để biết thời gian đã trôi qua.</li>
+<li>Mô phỏng xung 30 ms, sau đó xung 300 ms. Dùng chuỗi tín hiệu có thời gian xác định và chu kỳ quét đủ ngắn. Xung đầu không được xác nhận. Với xung sau, BoxOK bật ở lần xử lý đầu tiên khi đủ 100 ms.</li>
+<li>Để đếm hộp, lấy cạnh lên của BoxOK. Nếu cộng 1 mỗi vòng quét trong khi BoxOK đang bật, một hộp sẽ bị đếm nhiều lần. Giữ tín hiệu bật thêm một giây để kiểm chứng.</li></ol><details><summary>Nếu hộp đi nhanh hơn và chỉ che cảm biến 80 ms thì sao?</summary><p>TON 100 ms sẽ bỏ sót hộp. Đo lại độ dài xung hợp lệ ngắn nhất và nhiễu dài nhất trước khi chọn thời gian lọc. Nếu hai dải chồng lấn, cần xem lại vị trí hoặc cách phát hiện.</p></details>
+<aside data-kit="siemens"><h3>Cảm biến quang 24 V DC</h3><p>Kiểm tra khoảng cách phát hiện, vật liệu hộp, thời gian đáp ứng và kiểu ngõ ra PNP/NPN có phù hợp ngõ vào PLC. Khi học trên PLCSIM chưa cần mua cảm biến.</p></aside>
+<div class="links"><a href="https://www.tiktok.com/@jr.automation/video/7717547507370249473" target="_blank" rel="noopener">Xem trên TikTok ↗</a><a href="do-an-plc-s7-1200.html">Quy trình làm đồ án S7-1200 →</a><a href="https://support.industry.siemens.com/cs/attachments/39644875/s71200_getting_started_en-US_en-US.pdf" rel="noopener" target="_blank">Tài liệu tham khảo ↗</a><a href="#bai-hoc">Mục lục ↑</a></div></article>
+<article class="lesson" id="mitsubishi"><span class="ey">Mitsubishi · FX5U</span><h2>Một hộp, một lần đếm trong GX Works3</h2><p>So sánh số đếm khi giữ tín hiệu cảm biến ở mức 1 trong nhiều vòng quét trên PLC Mitsubishi FX5U.</p><h3>Cách kiểm tra</h3><ol><li>Tạo dự án FX5U trong GX Works3 và dùng biến nội bộ kiểu bit để mô phỏng cảm biến. Gán tên dễ đọc như BoxPresent. Dùng biến số nguyên cho bộ đếm và đặt giá trị ban đầu bằng 0.</li>
+<li>Trong chương trình chạy theo chu kỳ, chỉ tăng bộ đếm khi BoxPresent chuyển từ 0 sang 1. Dùng tiếp điểm bắt cạnh lên hoặc khối phát hiện cạnh và gọi đều ở mỗi vòng quét.</li>
+<li>Trong mô phỏng, đưa vào chuỗi 0, 1, 1, 1, 0, 1. Theo dõi giá trị sau mỗi bước. Kết quả phải lần lượt là 0, 1, 1, 1, 1, 2. Ghi lại trạng thái đầu vào nếu kết quả khác.</li></ol><details><summary>Vì sao một hộp vẫn có thể bị đếm hai lần?</summary><p>Nếu hộp rung làm tín hiệu rơi xuống 0 rồi trở lại 1, sẽ có hai cạnh lên. Kiểm tra tín hiệu thô trước khi thêm điều kiện xác nhận hộp đã rời vùng đo.</p></details>
+<aside data-kit="mitsubishi"><h3>Bộ nút nhấn nhả 22 mm</h3><p>Khi dựng mô hình, chọn tiếp điểm theo sơ đồ và kiểm tra kích thước lỗ lắp. Có thể dùng biến mô phỏng thay nút nhấn để học bắt cạnh.</p></aside>
+<div class="links"><a href="https://www.tiktok.com/@jr.automation/video/7713475626467986708" target="_blank" rel="noopener">Xem trên TikTok ↗</a><a href="https://fa-faq.mitsubishielectric.com/faq/show/22327" rel="noopener" target="_blank">Tài liệu tham khảo ↗</a><a href="#bai-hoc">Mục lục ↑</a></div></article>
+<article class="lesson" id="omron"><span class="ey">Omron · NX1P2</span><h2>Tín hiệu vào có đổi, vì sao biến Omron vẫn đứng yên?</h2><p>Kiểm tra ba điểm trên Sysmac Studio trước khi kết luận cảm biến hoặc PLC bị hỏng.</p><h3>Cách kiểm tra</h3><ol><li>Trong bản sao dự án, xác định đúng mã CPU NX1P2 và danh sách mô-đun. Đối chiếu vị trí đầu vào trong bản vẽ với kênh thực tế được khai báo trong I/O Map.</li>
+<li>Tìm biến được gán cho cổng đầu vào đó. Phân biệt biến I/O với biến nội bộ mà chương trình dùng sau bước lọc, ví dụ BoxInput và BoxReady. Hai tên gần nhau không có nghĩa là hai giá trị tự đồng bộ.</li>
+<li>Trong mô phỏng logic, dùng biến thử thay cho tín hiệu vật lý. Theo dõi đồng thời biến thử, điều kiện cho phép và BoxReady. Chỉ kiểm tra từng thay đổi một để tìm nơi tín hiệu bị chặn.</li></ol><details><summary>Nếu BoxInput đã bật nhưng BoxReady vẫn tắt, cần xem gì?</summary><p>Xem điều kiện cho phép, bộ định thời và nơi ghi BoxReady trong chương trình. Mô phỏng biến nội bộ kiểm tra được logic nhưng chưa chứng minh dây và kênh vật lý đúng.</p></details>
+<aside data-kit="omron"><h3>Nhãn đánh số dây và cầu đấu</h3><p>Đối chiếu tiết diện dây, kiểu cầu đấu và khổ nhãn. Đánh cùng mã trên bản vẽ và bảng I/O để tránh nhầm kênh.</p></aside>
+<div class="links"><a href="https://www.ia.omron.com/sysmac/data/pdf/p122-e1-02_nx1p2_sysmac-se20.pdf" rel="noopener" target="_blank">Tài liệu tham khảo ↗</a><a href="#bai-hoc">Mục lục ↑</a></div></article>
+<article class="lesson" id="rockwell"><span class="ey">Rockwell · CompactLogix</span><h2>Chọn phạm vi tag trong Studio 5000</h2><p>Hai băng tải cùng dùng tên BoxCount. Khi nào chúng cần hai bộ đếm riêng, khi nào cần chia sẻ dữ liệu?</p><h3>Cách kiểm tra</h3><ol><li>Vẽ hai chương trình giả định LineA và LineB. Mỗi chương trình có tag BoxCount ở phạm vi chương trình (Program). Tên giống nhau ở hai phạm vi không làm chúng dùng chung dữ liệu.</li>
+<li>Nếu nhiều chương trình cần cùng đọc tốc độ đặt của cả dây chuyền, có thể dùng một tag ở phạm vi bộ điều khiển (Controller). Xác định rõ một nơi chịu trách nhiệm ghi giá trị đó.</li>
+<li>Thử trên bảng trạng thái. Ban đầu A = 4 và B = 2. Một hộp đi qua A, giá trị phải là 5 và 2. Nếu HMI hiển thị cả hai bằng 5, kiểm tra đường dẫn tag của từng ô và nơi ghi trong logic.</li></ol><details><summary>Có nên đặt mọi tag ở phạm vi Controller cho dễ tìm?</summary><p>Nên giới hạn theo nơi sử dụng. Dữ liệu dùng chung có thể đặt ở Controller, còn các trạng thái trung gian riêng của mỗi chương trình nên tách biệt để dễ kiểm thử.</p></details>
+<aside data-kit="rockwell"><h3>Cáp Ethernet RJ45</h3><p>Bài tập phạm vi tag làm được trên giấy. Nếu cần kết nối trong bộ thực hành, đối chiếu cổng, chiều dài và môi trường lắp trước khi chọn cáp.</p></aside>
+<div class="links"><a href="https://www.tiktok.com/@jr.automation/video/7721997608171883796" target="_blank" rel="noopener">Xem trên TikTok ↗</a><a href="https://literature.rockwellautomation.com/idc/groups/literature/documents/rm/1756-rm094_-en-p.pdf" rel="noopener" target="_blank">Tài liệu tham khảo ↗</a><a href="#bai-hoc">Mục lục ↑</a></div></article>
+<article class="lesson" id="kiem-thu"><span class="ey">PLC · Kiểm thử</span><h2>Code PLC do AI viết có bỏ sót tình huống nào?</h2><p>Dùng năm ca kiểm thử cho mô hình đèn RUN trước khi tin một đoạn chương trình tự giữ.</p><h3>Cách kiểm tra</h3><ol><li>Viết yêu cầu trước khi xem code. Với mô hình này, Stop có ưu tiên, lệnh Start phải có cạnh mới và trạng thái Run không được tự khôi phục sau khi mất điều kiện cho phép.</li>
+<li>Kiểm tra ba ca cơ bản trên mô phỏng. Khi mới mở, Run phải tắt. Nhấn rồi nhả Start khi đủ điều kiện, Run phải duy trì. Nhấn đồng thời Start và Stop, Run phải tắt.</li>
+<li>Thử thêm hai ca hay bị bỏ quên. Giữ Start khi nhả Stop và giữ Start khi điều kiện cho phép được phục hồi. Cả hai ca đều cần Run tắt cho đến khi nhả rồi nhấn lại Start. Ghi kết quả từng ca và ảnh bảng theo dõi. Đây là bài logic đèn mô phỏng, không phải mạch an toàn máy.</li></ol><details><summary>Đặt bắt cạnh sau điều kiện cho phép có rủi ro gì?</summary><p>Nếu bắt cạnh của tổ hợp Start và Permit, khi Permit trở lại trong lúc Start vẫn được giữ, tổ hợp có thể tạo cạnh lên giả. Với yêu cầu này, hãy theo dõi cạnh Start độc lập và xét Permit khi quyết định chấp nhận lệnh.</p></details>
+<aside data-kit="kiem-thu"><h3>Bộ nút nhấn Start/Stop thực hành</h3><p>Mô phỏng trước bằng biến Bool. Chỉ chọn nút cho mô hình sau khi xác định kiểu tiếp điểm. Nút nhấn thông thường không thay thế hệ thống dừng khẩn cấp.</p></aside>
+<div class="links"><a href="https://www.tiktok.com/@jr.automation/video/7714576943106034964" target="_blank" rel="noopener">Xem trên TikTok ↗</a><a href="https://www.youtube.com/shorts/XFQFod6u8gA">Xem tình huống trên YouTube →</a><a href="https://support.industry.siemens.com/cs/attachments/39644875/s71200_getting_started_en-US_en-US.pdf" rel="noopener" target="_blank">Tài liệu tham khảo ↗</a><a href="#bai-hoc">Mục lục ↑</a></div></article><div class="pills"><a href="cam-bien-hmi.html">Cảm biến 4–20 mA và HMI →</a><a href="truyen-dong-do-an.html">Băng tải, biến tần và servo →</a></div></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>
