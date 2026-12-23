@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cảm biến 4–20 mA và HMI WinCC | JR Automation</title>
+<meta name="description" content="Theo dấu một tín hiệu từ cảm biến mức đến màn hình WinCC. Kéo thanh dòng điện để tự kiểm tra kết quả.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/cam-bien-hmi.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="Cảm biến 4–20 mA và HMI WinCC | JR Automation">
+<meta property="og:description" content="Theo dấu một tín hiệu từ cảm biến mức đến màn hình WinCC. Kéo thanh dòng điện để tự kiểm tra kết quả.">
+<meta property="og:url" content="https://jrautomationvn.github.io/cam-bien-hmi.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=1">
+<script defer src="hoc.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head"><span class="ey">JR Automation · Thực hành</span><h1>Cảm biến 4–20 mA và HMI</h1><p class="lead">Theo dấu một tín hiệu từ cảm biến mức đến màn hình WinCC. Kéo thanh dòng điện để tự kiểm tra kết quả.</p><a href="./#thu-vien">← Tất cả bài thực hành</a></div></div><div class="wrap layout"><nav class="index" id="bai-hoc" aria-label="Mục lục"><span class="ey">Trong chuyên mục</span><a href="#cam-bien">Cảm biến · Analog</a><a href="#hmi">HMI · WinCC</a><a href="kien-thuc.html">Bài viết chuyên sâu →</a></nav><div><article class="lesson" id="cam-bien"><span class="ey">Cảm biến · Analog</span><h2>Cảm biến 4–20 mA báo 12 mA thì bồn cao bao nhiêu?</h2><p>Giả sử cảm biến đo mức tuyến tính từ 0 đến 5 m, tương ứng 4 đến 20 mA. Ở 12 mA, mức chất lỏng là 2,5 m.</p><div class="lab"><span class="ey">Mô phỏng · Bồn nước 5 m</span><div class="meter"><div class="tank" aria-hidden="true"><span id="jr-fill" style="height:50%"></span></div><div><p>Mức nước</p><output id="jr-level" for="jr-ma">50 %</output><strong id="jr-meters">2,5 m</strong> / 5 m</div></div><label for="jr-ma">Kéo để đổi dòng điện <b id="jr-reading">12 mA</b></label><input id="jr-ma" type="range" min="4" max="20" step="0.1" value="12"><div class="bar"><span>4 mA</span><span>20 mA</span></div><p>Dải tuyến tính 0–5 m. Đây là giá trị mô phỏng.</p></div><h3>Cách kiểm tra</h3><ol><li>Trừ điểm đầu 4 mA để lấy phần dòng điện biểu diễn mức. Với 12 mA, phần này là 8 mA. Khoảng đo hữu ích rộng 20 − 4 = 16 mA.</li>
+<li>Tính tỷ lệ bằng (I − 4) / 16. Đổi sang đơn vị kỹ thuật bằng công thức Mức = Min + (Max − Min) × (I − 4) / 16. Với bồn này, 8 mA tương ứng 1,25 m và 16 mA tương ứng 3,75 m.</li>
+<li>Nếu PLC trả về số đếm thô, tra bảng của mô-đun cho đúng chế độ dòng điện trước khi quy đổi. Không nhập trực tiếp số đếm thô vào công thức dùng mA. Khi giá trị ngoài dải, kiểm tra chẩn đoán trước khi kết luận bồn cạn.</li></ol><details><summary>Nếu dải đo là 2 đến 10 m, 12 mA có còn là 2,5 m?</summary><p>Không. Tỷ lệ vẫn là 50%, nên mức mới là 2 + (10 − 2) × 0,5 = 6 m. Phần trăm mức cũng không nhất thiết bằng phần trăm thể tích nếu tiết diện bồn thay đổi.</p></details>
+<aside data-kit="cam-bien"><h3>Bộ mô phỏng dòng 4–20 mA</h3><p>Phân biệt chế độ phát dòng và giả lập bộ truyền hai dây. Đối chiếu đầu vào chủ động hay thụ động trong tài liệu mô-đun. Chỉ cần kiểm tra phép tính thì dùng thanh kéo trong bài.</p></aside>
+<div class="links"><a href="https://www.tiktok.com/@jr.automation/video/7716059208738688262" target="_blank" rel="noopener">Xem trên TikTok ↗</a><a href="cam-bien-hmi.html#hmi">Đưa giá trị lên HMI →</a><a href="https://knowledge.ni.com/KnowledgeArticleDetails?id=kA00Z000000PASfSAO" rel="noopener" target="_blank">Tài liệu tham khảo ↗</a><a href="#bai-hoc">Mục lục ↑</a></div></article>
+<article class="lesson" id="hmi"><span class="ey">HMI · WinCC</span><h2>PLC báo 2,5 m nhưng HMI hiện 2500</h2><p>Theo dõi cùng một giá trị qua ba khâu để tìm chỗ sai đơn vị hoặc sai kiểu dữ liệu.</p><h3>Cách kiểm tra</h3><ol><li>Đặt tên tag kèm đơn vị. Ví dụ Level_mm = 2500 là số milimét, còn Level_m = 2,5 là số mét. Kiểm tra tên, kiểu dữ liệu và giá trị online của đúng tag trong PLC.</li>
+<li>Mở bảng HMI tags và kiểm tra kết nối, biến PLC được liên kết và hệ số chuyển đổi. Chỉ thực hiện phép đổi từ mm sang m một lần. Nếu PLC đã chia cho 1000, HMI chỉ cần định dạng số và ghi đơn vị m.</li>
+<li>Dùng ba giá trị mô phỏng 0, 2500 và 5000 mm. Kết quả đúng phải là 0,00 m, 2,50 m và 5,00 m. Nếu số đứng yên ở cả ba bước, kiểm tra trạng thái kết nối và chất lượng tag trước khi sửa thang đo.</li></ol><details><summary>Đổi số chữ số sau dấu phẩy có sửa được sai đơn vị không?</summary><p>Định dạng chỉ thay cách trình bày. Nếu nguồn vẫn là 2500 mm, hiển thị thêm hai số lẻ chỉ tạo ra 2500,00. Cần chuyển đổi đơn vị ở một nơi đã xác định.</p></details>
+<aside data-kit="hmi"><h3>Màn hình HMI có cổng Ethernet</h3><p>Đối chiếu đúng model PLC, trình điều khiển giao tiếp, phần mềm cấu hình, nguồn cấp và kích thước khoét tủ. Có cổng RJ45 chưa đủ để khẳng định tương thích.</p></aside>
+<div class="links"><a href="do-an-hmi-scada-wincc.html">Đọc bài thiết kế HMI và SCADA →</a><a href="https://cache.industry.siemens.com/dl/files/204/109794204/att_1069891/v1/WinCCVisualizingProcessesUnifiedenUS_en-US.pdf" rel="noopener" target="_blank">Tài liệu tham khảo ↗</a><a href="#bai-hoc">Mục lục ↑</a></div></article><div class="pills"><a href="plc-thuc-hanh.html">PLC thực hành →</a><a href="truyen-dong-do-an.html">Băng tải, biến tần và servo →</a></div></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://web.facebook.com/cong.idol.773?locale=vi_VN" target="_blank" rel="noopener">Facebook Tuan Cong</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261215a" defer></script>
+</body>
+</html>
