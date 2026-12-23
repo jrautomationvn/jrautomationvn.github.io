@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="assets/css/style.css?v=20261215c">
 
 
-<link rel="stylesheet" href="hoc.css?v=3">
+<link rel="stylesheet" href="hoc.css?v=4">
 <script defer src="hoc.js?v=3"></script>
 </head>
 <body>
@@ -50,7 +50,7 @@
   </div>
 </header>
 
-<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head"><span class="ey">JR Automation · Thực hành</span><h1>Băng tải, biến tần và servo</h1><p class="lead">Dùng số liệu mô phỏng để phân biệt lỗi điều khiển với lỗi cơ khí, rồi chuẩn bị bằng chứng cho buổi bảo vệ.</p><a href="./#thu-vien">← Tất cả bài thực hành</a></div></div><div class="wrap layout"><nav class="index" id="bai-hoc" aria-label="Mục lục"><span class="ey">Trong chuyên mục</span><a href="#bang-tai">Băng tải · Chẩn đoán</a><a href="#bien-tan">Biến tần · PowerFlex</a><a href="#servo">Servo · Điều khiển vị trí</a><a href="#bao-ve">Đồ án · Phản biện</a><a href="kien-thuc.html">Bài viết chuyên sâu →</a></nav><div><article class="lesson" id="bang-tai"><span class="ey">Băng tải · Chẩn đoán</span><h2>Băng tải chạy không tải, đặt hộp lên lại đứng</h2><p class="phut">Đọc khoảng 5 phút</p><p>Từ video chạy thử hoặc dữ liệu mô phỏng, tách ba trường hợp trước khi quyết định thay động cơ.</p><h3>Chạy không tải chưa nói lên điều gì nhiều</h3>
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head"><span class="ey">JR Automation · Thực hành</span><h1>Băng tải, biến tần và servo</h1><p class="lead">Dùng số liệu mô phỏng để phân biệt lỗi điều khiển với lỗi cơ khí, rồi chuẩn bị bằng chứng cho buổi bảo vệ.</p><a href="./#thu-vien">← Tất cả bài thực hành</a></div></div><div class="wrap layout"><nav class="index" id="bai-hoc" aria-label="Mục lục"><span class="ey">Trong chuyên mục</span><a href="#bang-tai">Băng tải · Chẩn đoán</a><a href="#bien-tan">Biến tần · PowerFlex</a><a href="#servo">Servo · Điều khiển vị trí</a><a href="#bao-ve">Đồ án · Phản biện</a><a href="kien-thuc.html">Bài viết chuyên sâu →</a></nav><div><article class="lesson" id="bang-tai"><span class="ey">Băng tải · Chẩn đoán</span><h2>Băng tải chạy không tải, đặt hộp lên lại đứng</h2><p>Từ video chạy thử hoặc dữ liệu mô phỏng, tách ba trường hợp trước khi quyết định thay động cơ.</p><h3>Chạy không tải chưa nói lên điều gì nhiều</h3>
 <p>Băng tải quay trơn tru khi trống rồi đứng ngay khi đặt hộp là lỗi kinh điển của đồ án. Phản ứng đầu tiên của nhiều nhóm là mua động cơ to hơn. Có khi đúng, có khi tốn tiền mà lỗi vẫn còn, vì hộp vừa tạo thêm tải, vừa làm cảm biến tác động. Hai chuyện xảy ra cùng một lúc nên rất dễ đổ nhầm.</p>
 <h3>Tính nhanh mô men cần thiết</h3>
 <p>Lấy một ví dụ: hộp 5 kg, hệ số ma sát giữa băng và mặt đỡ khoảng 0,4, con lăn chủ động đường kính 50 mm.</p>
@@ -78,7 +78,7 @@ END_IF;</code></pre>
 <p><b>Nhớ ba ý:</b> tách lỗi chương trình khỏi lỗi tải trước, tính mô men trước khi mua động cơ, và để PLC tự báo kẹt.</p>
 <div class="kit" data-kit="bang-tai" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
 <div class="links"><a href="https://www.tiktok.com/@jr.automation/video/7719035898087722261" target="_blank" rel="noopener">Xem trên TikTok ↗</a><a href="truyen-dong-do-an.html#bien-tan">Kiểm tra nguồn lệnh biến tần →</a><a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1917/1917.48" rel="noopener" target="_blank">An toàn băng tải ↗</a><a href="#bai-hoc">Mục lục ↑</a></div></article>
-<article class="lesson" id="bien-tan"><span class="ey">Biến tần · PowerFlex</span><h2>Có lệnh RUN nhưng biến tần vẫn báo 0 Hz</h2><p class="phut">Đọc khoảng 5 phút</p><p>Phân biệt nguồn lệnh chạy với nguồn đặt tốc độ qua một ví dụ PowerFlex 525.</p><h3>Biến tần cần hai thứ, không phải một</h3>
+<article class="lesson" id="bien-tan"><span class="ey">Biến tần · PowerFlex</span><h2>Có lệnh RUN nhưng biến tần vẫn báo 0 Hz</h2><p>Phân biệt nguồn lệnh chạy với nguồn đặt tốc độ qua một ví dụ PowerFlex 525.</p><h3>Biến tần cần hai thứ, không phải một</h3>
 <p>Muốn động cơ quay, biến tần phải nhận được hai tín hiệu riêng: <b>lệnh chạy</b> và <b>tần số đặt</b>. Lệnh chạy trả lời câu hỏi "có quay không", tần số đặt trả lời "quay nhanh bao nhiêu". Thiếu một trong hai thì động cơ đứng yên.</p>
 <p>Trường hợp trong bài là có lệnh chạy nhưng tần số đặt bằng 0. Đèn RUN sáng, màn hình báo 0 Hz, động cơ không nhúc nhích. Biến tần không hỏng, nó đang làm đúng những gì được yêu cầu: chạy với tốc độ bằng không.</p>
 <h3>Tần số và tốc độ liên hệ thế nào?</h3>
@@ -103,7 +103,7 @@ END_IF;</code></pre>
 <p><b>Nhớ ba ý:</b> lệnh chạy và tần số đặt là hai nguồn riêng, luôn đọc giá trị biến tần thực sự nhận được, và nhập đúng nhãn động cơ trước khi chạy.</p>
 <div class="kit" data-kit="bien-tan" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
 <div class="links"><a href="https://www.tiktok.com/@jr.automation/video/7713844292095151380" target="_blank" rel="noopener">Xem trên TikTok ↗</a><a href="https://literature.rockwellautomation.com/idc/groups/literature/documents/um/520-um001_-en-e.pdf" rel="noopener" target="_blank">Tài liệu tham khảo ↗</a><a href="#bai-hoc">Mục lục ↑</a></div></article>
-<article class="lesson" id="servo"><span class="ey">Servo · Điều khiển vị trí</span><h2>Servo chạy đủ lệnh nhưng cơ cấu đi thiếu hành trình</h2><p class="phut">Đọc khoảng 5 phút</p><p>So sánh vị trí đặt, vị trí phản hồi và quãng đường đo độc lập để khoanh vùng sai số.</p><h3>Ba con số "vị trí" khác nhau</h3>
+<article class="lesson" id="servo"><span class="ey">Servo · Điều khiển vị trí</span><h2>Servo chạy đủ lệnh nhưng cơ cấu đi thiếu hành trình</h2><p>So sánh vị trí đặt, vị trí phản hồi và quãng đường đo độc lập để khoanh vùng sai số.</p><h3>Ba con số "vị trí" khác nhau</h3>
 <p>Khi nói servo sai vị trí, trước hết phải hỏi: sai so với cái gì? Có ba giá trị thường bị gộp làm một:</p>
 <ul><li><b>Vị trí lệnh:</b> nơi bộ điều khiển muốn trục tới.</li><li><b>Vị trí phản hồi:</b> nơi encoder nói trục động cơ đang ở.</li><li><b>Vị trí thật:</b> nơi bàn trượt đang đứng, đo bằng thước hoặc đồng hồ so.</li></ul>
 <p>Lệnh và phản hồi lệch nhau là chuyện của vòng điều khiển. Phản hồi và vị trí thật lệch nhau là chuyện của cơ khí hoặc của hệ số quy đổi. Biết lệch ở cặp nào là đã loại được một nửa nguyên nhân.</p>
@@ -128,7 +128,7 @@ END_IF;</code></pre>
 <p><b>Nhớ ba ý:</b> tách lệnh, phản hồi và vị trí thật; đo ít nhất hai quãng đường; và thử cả hai chiều để thấy độ rơ.</p>
 <div class="kit" data-kit="servo" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
 <div class="links"><a href="https://literature.rockwellautomation.com/idc/groups/literature/documents/rm/motion-rm002_-en-p.pdf" rel="noopener" target="_blank">Tài liệu tham khảo ↗</a><a href="#bai-hoc">Mục lục ↑</a></div></article>
-<article class="lesson" id="bao-ve"><span class="ey">Đồ án · Phản biện</span><h2>Bảo vệ đồ án khi mô hình không chạy</h2><p class="phut">Đọc khoảng 5 phút</p><p>Chuẩn bị một bảng kiểm thử và phương án trình bày phần đã xác minh, kể cả khi mô hình gặp trục trặc.</p><h3>Hội đồng chấm điều gì khi mô hình đứng máy?</h3>
+<article class="lesson" id="bao-ve"><span class="ey">Đồ án · Phản biện</span><h2>Bảo vệ đồ án khi mô hình không chạy</h2><p>Chuẩn bị một bảng kiểm thử và phương án trình bày phần đã xác minh, kể cả khi mô hình gặp trục trặc.</p><h3>Hội đồng chấm điều gì khi mô hình đứng máy?</h3>
 <p>Mô hình trục trặc ngay lúc bảo vệ là chuyện rất nhiều nhóm gặp: nguồn điện khác ở nhà, dây lỏng sau khi vận chuyển, cảm biến bị ánh đèn hội trường làm lóa. Hội đồng biết điều đó. Thứ họ quan sát là bạn xử lý ra sao: bối rối đổ lỗi, hay bình tĩnh nêu triệu chứng, bằng chứng và bước kiểm tra tiếp theo.</p>
 <p>Nói cách khác, phần chuẩn bị quan trọng nhất không phải là cầu cho máy chạy, mà là có sẵn bằng chứng máy đã từng chạy và bạn hiểu vì sao.</p>
 <h3>Lịch chuẩn bị một tuần</h3><div class="tbw"><table><thead><tr><th scope="col">Thời điểm</th><th scope="col">Việc cần xong</th></tr></thead><tbody><tr><td>Trước 7 ngày</td><td>Khóa phiên bản chương trình, chỉ sửa lỗi, không thêm tính năng</td></tr><tr><td>Trước 5 ngày</td><td>Chạy đủ bảng kiểm thử, quay video liền mạch</td></tr><tr><td>Trước 3 ngày</td><td>Tập trình bày có bấm giờ, mỗi người một phần</td></tr><tr><td>Trước 1 ngày</td><td>Đóng gói mô hình, siết lại cầu đấu, sao lưu ra USB</td></tr><tr><td>Trong ngày</td><td>Đến sớm, cấp nguồn thử, kiểm tra cảm biến với ánh sáng tại phòng</td></tr></tbody></table></div>

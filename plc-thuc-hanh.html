@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="assets/css/style.css?v=20261215c">
 
 
-<link rel="stylesheet" href="hoc.css?v=3">
+<link rel="stylesheet" href="hoc.css?v=4">
 <script defer src="hoc.js?v=3"></script>
 </head>
 <body>
@@ -50,7 +50,7 @@
   </div>
 </header>
 
-<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head"><span class="ey">JR Automation · Thực hành</span><h1>PLC thực hành</h1><p class="lead">Cùng một bài toán đếm hộp trên băng tải, bạn sẽ theo dõi tín hiệu thế nào trên bốn dòng PLC? Hãy thử trên mô phỏng trước khi chọn phần cứng.</p><a href="./#thu-vien">← Tất cả bài thực hành</a></div></div><div class="wrap layout"><nav class="index" id="bai-hoc" aria-label="Mục lục"><span class="ey">Trong chuyên mục</span><a href="#siemens">Siemens · S7-1200</a><a href="#mitsubishi">Mitsubishi · FX5U</a><a href="#omron">Omron · NX1P2</a><a href="#rockwell">Rockwell · CompactLogix</a><a href="#kiem-thu">PLC · Kiểm thử</a><a href="kien-thuc.html">Bài viết chuyên sâu →</a></nav><div><article class="lesson" id="siemens"><span class="ey">Siemens · S7-1200</span><h2>Lọc tín hiệu cảm biến bằng TON trong TIA Portal</h2><p class="phut">Đọc khoảng 5 phút</p><p>Hộp đi qua trong 300 ms nhưng đôi lúc có xung nhiễu 30 ms. Thử đặt thời gian xác nhận 100 ms trên mô phỏng.</p><h3>Vì sao tín hiệu cảm biến cần lọc?</h3>
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head"><span class="ey">JR Automation · Thực hành</span><h1>PLC thực hành</h1><p class="lead">Cùng một bài toán đếm hộp trên băng tải, bạn sẽ theo dõi tín hiệu thế nào trên bốn dòng PLC? Hãy thử trên mô phỏng trước khi chọn phần cứng.</p><a href="./#thu-vien">← Tất cả bài thực hành</a></div></div><div class="wrap layout"><nav class="index" id="bai-hoc" aria-label="Mục lục"><span class="ey">Trong chuyên mục</span><a href="#siemens">Siemens · S7-1200</a><a href="#mitsubishi">Mitsubishi · FX5U</a><a href="#omron">Omron · NX1P2</a><a href="#rockwell">Rockwell · CompactLogix</a><a href="#kiem-thu">PLC · Kiểm thử</a><a href="kien-thuc.html">Bài viết chuyên sâu →</a></nav><div><article class="lesson" id="siemens"><span class="ey">Siemens · S7-1200</span><h2>Lọc tín hiệu cảm biến bằng TON trong TIA Portal</h2><p>Hộp đi qua trong 300 ms nhưng đôi lúc có xung nhiễu 30 ms. Thử đặt thời gian xác nhận 100 ms trên mô phỏng.</p><h3>Vì sao tín hiệu cảm biến cần lọc?</h3>
 <p>Cảm biến quang trên băng tải chỉ báo có hoặc không có vật. Trên máy thật, tín hiệu đó hiếm khi sạch. Mép hộp rung, băng dính bóng phản xạ ánh sáng, dây tín hiệu chạy sát dây động cơ đều có thể tạo ra những xung rất ngắn mà không có hộp nào đi qua.</p>
 <p>PLC quét rất nhanh, thường chỉ vài mili giây một vòng. Xung 30 ms vì thế đủ dài để chương trình nhìn thấy và đếm nhầm. Người vận hành sẽ thấy số đếm trên màn hình nhiều hơn số hộp trong thùng, và rất dễ nghi oan cho cảm biến.</p>
 <h3>Tính trước độ dài xung hợp lệ</h3>
@@ -82,7 +82,7 @@ END_IF;</code></pre>
 <p><b>Nhớ ba ý:</b> đo xung ngắn nhất trước khi chọn thời gian lọc, lọc trước rồi mới bắt cạnh, và thử cả lúc hộp đến lẫn lúc hộp rời đi.</p>
 <div class="kit" data-kit="siemens" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
 <div class="links"><a href="https://www.tiktok.com/@jr.automation/video/7717547507370249473" target="_blank" rel="noopener">Xem trên TikTok ↗</a><a href="do-an-plc-s7-1200.html">Quy trình làm đồ án S7-1200 →</a><a href="https://support.industry.siemens.com/cs/attachments/39644875/s71200_getting_started_en-US_en-US.pdf" rel="noopener" target="_blank">Tài liệu tham khảo ↗</a><a href="#bai-hoc">Mục lục ↑</a></div></article>
-<article class="lesson" id="mitsubishi"><span class="ey">Mitsubishi · FX5U</span><h2>Một hộp, một lần đếm trong GX Works3</h2><p class="phut">Đọc khoảng 5 phút</p><p>So sánh số đếm khi giữ tín hiệu cảm biến ở mức 1 trong nhiều vòng quét trên PLC Mitsubishi FX5U.</p><h3>Vì sao giữ tín hiệu lại bị đếm nhiều lần?</h3>
+<article class="lesson" id="mitsubishi"><span class="ey">Mitsubishi · FX5U</span><h2>Một hộp, một lần đếm trong GX Works3</h2><p>So sánh số đếm khi giữ tín hiệu cảm biến ở mức 1 trong nhiều vòng quét trên PLC Mitsubishi FX5U.</p><h3>Vì sao giữ tín hiệu lại bị đếm nhiều lần?</h3>
 <p>PLC không chạy chương trình một lần rồi dừng. Nó lặp lại ba việc: đọc ngõ vào, chạy chương trình, ghi ngõ ra. Mỗi vòng như vậy gọi là một vòng quét.</p>
 <p>Giả sử một vòng quét mất 2 ms và hộp che cảm biến 300 ms. Trong lúc đó chương trình chạy khoảng 150 vòng. Nếu bạn viết "cảm biến bật thì cộng 1", bộ đếm sẽ tăng khoảng 150 cho một hộp duy nhất. Lỗi này gặp ở mọi hãng PLC, không riêng Mitsubishi.</p>
 <h3>Cạnh lên là gì?</h3>
@@ -112,7 +112,7 @@ END_IF;</code></pre>
 <p><b>Nhớ ba ý:</b> PLC chạy lặp theo vòng quét, mỗi hộp chỉ có một cạnh lên, và giá trị cũ phải được lưu sau khi so sánh.</p>
 <div class="kit" data-kit="mitsubishi" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
 <div class="links"><a href="https://www.tiktok.com/@jr.automation/video/7713475626467986708" target="_blank" rel="noopener">Xem trên TikTok ↗</a><a href="https://fa-faq.mitsubishielectric.com/faq/show/22327" rel="noopener" target="_blank">Tài liệu tham khảo ↗</a><a href="#bai-hoc">Mục lục ↑</a></div></article>
-<article class="lesson" id="omron"><span class="ey">Omron · NX1P2</span><h2>Tín hiệu vào có đổi, vì sao biến Omron vẫn đứng yên?</h2><p class="phut">Đọc khoảng 5 phút</p><p>Kiểm tra ba điểm trên Sysmac Studio trước khi kết luận cảm biến hoặc PLC bị hỏng.</p><h3>Đường đi của một tín hiệu trong NX1P2</h3>
+<article class="lesson" id="omron"><span class="ey">Omron · NX1P2</span><h2>Tín hiệu vào có đổi, vì sao biến Omron vẫn đứng yên?</h2><p>Kiểm tra ba điểm trên Sysmac Studio trước khi kết luận cảm biến hoặc PLC bị hỏng.</p><h3>Đường đi của một tín hiệu trong NX1P2</h3>
 <p>Từ lúc cảm biến sáng đèn đến lúc chương trình phản ứng, tín hiệu đi qua năm chặng: cảm biến, dây và cầu đấu, kênh ngõ vào, biến I/O, rồi biến nội bộ trong chương trình. Hỏng ở bất kỳ chặng nào thì triệu chứng cũng giống nhau: biến đứng yên.</p>
 <p>Vì vậy đừng thay cảm biến hay PLC ngay. Hãy đi lần lượt từng chặng và ghi lại chặng cuối cùng còn thấy tín hiệu. Lỗi nằm ở đoạn ngay sau đó.</p><div class="tbw"><table><thead><tr><th scope="col">Chặng</th><th scope="col">Nhìn vào đâu</th><th scope="col">Nếu không đổi thì nghi gì</th></tr></thead><tbody><tr><td>Cảm biến</td><td>Đèn trên thân cảm biến</td><td>Nguồn, khoảng cách, độ nhạy</td></tr><tr><td>Dây, cầu đấu</td><td>Điện áp tại cọc vào</td><td>Lỏng dây, nhầm cọc</td></tr><tr><td>Kênh ngõ vào</td><td>Đèn IN trên PLC</td><td>Sai kiểu NPN/PNP, sai chân chung</td></tr><tr><td>Biến I/O</td><td>I/O Map khi online</td><td>Gán nhầm kênh, sai cấu hình</td></tr><tr><td>Biến nội bộ</td><td>Bảng theo dõi</td><td>Điều kiện, bộ định thời, bị ghi đè</td></tr></tbody></table></div>
 <h3>Cách kiểm tra</h3><ol><li>Trong bản sao dự án, xác định đúng mã CPU NX1P2 và danh sách mô-đun. Đối chiếu vị trí đầu vào trong bản vẽ với kênh thực tế được khai báo trong I/O Map.</li>
@@ -134,7 +134,7 @@ END_IF;</code></pre>
 <p><b>Nhớ ba ý:</b> dò từng chặng từ ngoài vào trong, phân biệt biến I/O với biến nội bộ, và mỗi biến chỉ có một nơi ghi.</p>
 <div class="kit" data-kit="omron" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
 <div class="links"><a href="https://www.ia.omron.com/sysmac/data/pdf/p122-e1-02_nx1p2_sysmac-se20.pdf" rel="noopener" target="_blank">Tài liệu tham khảo ↗</a><a href="#bai-hoc">Mục lục ↑</a></div></article>
-<article class="lesson" id="rockwell"><span class="ey">Rockwell · CompactLogix</span><h2>Chọn phạm vi tag trong Studio 5000</h2><p class="phut">Đọc khoảng 5 phút</p><p>Hai băng tải cùng dùng tên BoxCount. Khi nào chúng cần hai bộ đếm riêng, khi nào cần chia sẻ dữ liệu?</p><h3>Phạm vi tag là gì?</h3>
+<article class="lesson" id="rockwell"><span class="ey">Rockwell · CompactLogix</span><h2>Chọn phạm vi tag trong Studio 5000</h2><p>Hai băng tải cùng dùng tên BoxCount. Khi nào chúng cần hai bộ đếm riêng, khi nào cần chia sẻ dữ liệu?</p><h3>Phạm vi tag là gì?</h3>
 <p>Trong Studio 5000, dữ liệu được lưu trong các tag có tên thay vì địa chỉ số. Mỗi tag nằm trong một phạm vi, và phạm vi quyết định ai nhìn thấy nó.</p>
 <ul><li><b>Phạm vi Controller:</b> mọi chương trình trong bộ điều khiển đều đọc và ghi được.</li><li><b>Phạm vi Program:</b> chỉ các routine trong đúng chương trình đó dùng trực tiếp được.</li></ul>
 <p>Hãy hình dung Controller là bảng thông báo ngoài sảnh, còn Program là sổ tay riêng của từng phòng. Hai phòng cùng có trang ghi "BoxCount" cũng không sao, vì đó là hai cuốn sổ khác nhau.</p>
@@ -158,7 +158,7 @@ END_IF;</code></pre>
 <p><b>Nhớ ba ý:</b> dữ liệu riêng để ở Program, dữ liệu chung để ở Controller, và mỗi tag chung chỉ có một nơi ghi.</p>
 <div class="kit" data-kit="rockwell" data-cho="cuoi"><h3>Đồ dùng hợp với bài này</h3></div>
 <div class="links"><a href="https://www.tiktok.com/@jr.automation/video/7721997608171883796" target="_blank" rel="noopener">Xem trên TikTok ↗</a><a href="https://literature.rockwellautomation.com/idc/groups/literature/documents/rm/1756-rm094_-en-p.pdf" rel="noopener" target="_blank">Tài liệu tham khảo ↗</a><a href="#bai-hoc">Mục lục ↑</a></div></article>
-<article class="lesson" id="kiem-thu"><span class="ey">PLC · Kiểm thử</span><h2>Code PLC do AI viết có bỏ sót tình huống nào?</h2><p class="phut">Đọc khoảng 5 phút</p><p>Dùng năm ca kiểm thử cho mô hình đèn RUN trước khi tin một đoạn chương trình tự giữ.</p><h3>AI viết code PLC nhanh, vậy phần việc của bạn là gì?</h3>
+<article class="lesson" id="kiem-thu"><span class="ey">PLC · Kiểm thử</span><h2>Code PLC do AI viết có bỏ sót tình huống nào?</h2><p>Dùng năm ca kiểm thử cho mô hình đèn RUN trước khi tin một đoạn chương trình tự giữ.</p><h3>AI viết code PLC nhanh, vậy phần việc của bạn là gì?</h3>
 <p>Công cụ AI có thể viết một mạch tự giữ trong vài giây. Đoạn code thường biên dịch được và chạy đúng ở tình huống dễ nhất. Vấn đề là AI chỉ biết những gì bạn viết trong yêu cầu. Bạn không nói đến lúc mất điện, lúc nút bị kẹt, lúc hai nút cùng bấm, thì nó cũng hiếm khi nhắc.</p>
 <p>Trong nhà máy, máy hỏng hay gây nguy hiểm thường rơi vào đúng những tình huống đó. Vì vậy phần việc của kỹ sư là viết yêu cầu rõ ràng và kiểm thử, chứ không chỉ là gõ code.</p>
 <h3>Viết yêu cầu thành câu kiểm tra được</h3>
