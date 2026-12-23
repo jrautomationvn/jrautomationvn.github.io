@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://jrautomationvn.github.io/kien-thuc.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -55,4 +55,7 @@
   </url>
   <url><loc>https://jrautomationvn.github.io/khoa-hoc.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://jrautomationvn.github.io/khoa-hoc-plc-s7-1200.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://jrautomationvn.github.io/plc-thuc-hanh.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://jrautomationvn.github.io/cam-bien-hmi.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://jrautomationvn.github.io/truyen-dong-do-an.html</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>
