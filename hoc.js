@@ -1,93 +1,67 @@
-// JR Automation. Link tiếp thị (affiliate) theo từng bài học.
-// Mỗi sản phẩm: ['Tên hiện trên nút', 'link do sàn cấp']. Muốn thêm thì chép một dòng, để [] nếu chưa có.
-// Chỉ dùng liên kết công khai, không lưu khóa, cookie hay thông tin đăng nhập.
-const jrOffers = {
-  'siemens': {
-    shopee: [
-      ['Cảm biến quang E3F (chọn bản NPN hoặc PNP)', 'https://s.shopee.vn/6VQQCG0HJv'],
-      ['Nguồn tổ ong 24 V (chọn bản 5 A)', 'https://s.shopee.vn/6q3GaveyBQ']
-    ],
-    lazada: []
-  },
-  'mitsubishi': {
-    shopee: [
-      ['Combo 10 nút nhấn nhả 22 mm, 1NO + 1NC', 'https://s.shopee.vn/AAJiZ17di2']
-    ],
-    lazada: []
-  },
-  'omron': {
-    shopee: [
-      ['Ống số đánh dấu dây 1,5 mm²', 'https://s.shopee.vn/5qAjP3bTMT'],
-      ['Cầu đấu domino nhiều cực 15–45 A', 'https://s.shopee.vn/907lAshhgW']
-    ],
-    lazada: []
-  },
-  'rockwell': {
-    shopee: [
-      ['Cáp mạng Cat6 đúc sẵn 1,5–5 m', 'https://s.shopee.vn/3VmocmFDpj']
-    ],
-    lazada: []
-  },
-  'kiem-thu': {
-    shopee: [
-      ['Combo 10 nút nhấn nhả 22 mm, 1NO + 1NC', 'https://s.shopee.vn/AAJiZ17di2'],
-      ['Hộp 2 lỗ phi 22 (chưa kèm nút nhấn)', 'https://s.shopee.vn/6q3GauKkYl']
-    ],
-    lazada: []
-  },
-  'cam-bien': {
-    shopee: [
-      ['Bộ phát tín hiệu 0/4–20 mA, nguồn 12–24 V', 'https://s.shopee.vn/9KkbZVNwzx'],
-      ['Nguồn tổ ong 24 V (chọn bản 5 A)', 'https://s.shopee.vn/6q3GaveyBQ']
-    ],
-    lazada: []
-  },
-  'hmi': {
-    shopee: [
-      ['HMI Weintek MT8071iP (hỏi shop hàng mới hay đã dùng)', 'https://s.shopee.vn/4qICDErru5'],
-      ['Cáp mạng Cat6 đúc sẵn 1,5–5 m', 'https://s.shopee.vn/3VmocmFDpj']
-    ],
-    lazada: []
-  },
-  'bang-tai': {
-    shopee: [
-      ['Cảm biến quang E3F (chọn bản NPN hoặc PNP)', 'https://s.shopee.vn/6VQQCG0HJv'],
-      ['Nguồn tổ ong 24 V (chọn bản 5 A)', 'https://s.shopee.vn/6q3GaveyBQ']
-    ],
-    lazada: []
-  },
-  'bien-tan': {
-    shopee: [
-      ['Biến tần INVT GD20, bản vào 1 pha 220 V', 'https://s.shopee.vn/4VfLod6XiQ']
-    ],
-    lazada: []
-  },
-  'servo': {
-    shopee: [
-      ['Khớp nối màng kép D26 L35 (chọn đúng cỡ trục)', 'https://s.shopee.vn/gSdFac31N']
-    ],
-    lazada: []
-  },
-  'bao-ve': {
-    shopee: [
-      ['USB Kingston 3.0, 32–128 GB', 'https://s.shopee.vn/3B9yEBgD7X']
-    ],
-    lazada: []
-  }
+// JR Automation. Sản phẩm tiếp thị (affiliate) trong bài học.
+// Mỗi sản phẩm: ten, mota, link do sàn cấp, anh (ảnh của sàn). Chỉ dùng link công khai, không lưu khóa hay cookie.
+const jrSanPham = {
+  sensor: {ten: 'Cảm biến quang E3F', mota: 'Phát hiện hộp trên băng tải, có bản NPN và PNP',
+    link: 'https://s.shopee.vn/6VQQCG0HJv', anh: 'https://down-aka-vn.img.susercontent.com/vn-11134207-820l4-me8jgwzdspac51_tn.webp'},
+  psu: {ten: 'Nguồn tổ ong 24 V', mota: 'Nuôi cảm biến, rơ le, động cơ nhỏ; chọn bản 5 A trở lên',
+    link: 'https://s.shopee.vn/6q3GaveyBQ', anh: 'https://down-aka-vn.img.susercontent.com/vn-11134207-7r98o-lxs16bnltbyxe4_tn.webp'},
+  btn: {ten: 'Combo 10 nút nhấn nhả 22 mm', mota: 'Mỗi nút có 1 tiếp điểm NO và 1 NC, đủ cho cả tủ',
+    link: 'https://s.shopee.vn/AAJiZ17di2', anh: 'https://down-aka-vn.img.susercontent.com/vn-11134201-7ras8-m1fi8lg4qkwj92_tn.webp'},
+  box: {ten: 'Hộp 2 lỗ phi 22', mota: 'Lắp Start/Stop cho mô hình; hộp chưa kèm nút',
+    link: 'https://s.shopee.vn/6q3GauKkYl', anh: 'https://down-aka-vn.img.susercontent.com/sg-11134201-7rd6y-lvifkixrdpc185_tn.webp'},
+  tag: {ten: 'Ống số đánh dấu dây 1,5 mm²', mota: 'Đánh cùng mã với bản vẽ để dò dây nhanh',
+    link: 'https://s.shopee.vn/5qAjP3bTMT', anh: 'https://down-aka-vn.img.susercontent.com/sg-11134201-823rf-mpbvv85pm9sb01_tn.webp'},
+  tb: {ten: 'Cầu đấu domino 15–45 A', mota: 'Gom dây gọn, tháo lắp mô hình dễ hơn',
+    link: 'https://s.shopee.vn/907lAshhgW', anh: 'https://down-aka-vn.img.susercontent.com/vn-11134207-81ztc-mlyq2nrwnf2cd2_tn.webp'},
+  lan: {ten: 'Cáp mạng Cat6 đúc sẵn', mota: 'Nối máy tính, PLC và HMI; có 1,5 đến 5 m',
+    link: 'https://s.shopee.vn/3VmocmFDpj', anh: 'https://down-aka-vn.img.susercontent.com/vn-11134207-81ztc-msw3bcd8a2o7be_tn.webp'},
+  ma: {ten: 'Bộ phát tín hiệu 4–20 mA', mota: 'Giả lập cảm biến để thử ngõ analog trên bàn',
+    link: 'https://s.shopee.vn/9KkbZVNwzx', anh: 'https://down-aka-vn.img.susercontent.com/sg-11134201-7rfi5-m9s91sqcjedr89_tn.webp'},
+  hmi: {ten: 'HMI Weintek MT8071iP', mota: 'Màn hình 7 inch có Ethernet; hỏi shop hàng mới hay đã dùng',
+    link: 'https://s.shopee.vn/4qICDErru5', anh: 'https://down-aka-vn.img.susercontent.com/sg-11134201-22110-2pfotqa69hkv71_tn.webp'},
+  vfd: {ten: 'Biến tần INVT GD20', mota: 'Chọn đúng bản vào 1 pha 220 V hoặc 3 pha 380 V',
+    link: 'https://s.shopee.vn/4VfLod6XiQ', anh: 'https://down-aka-vn.img.susercontent.com/vn-11134211-81ztc-mqyh4expwoao88_tn.webp'},
+  cp: {ten: 'Khớp nối màng kép D26 L35', mota: 'Gần như không rơ; đo hai đầu trục trước khi chọn',
+    link: 'https://s.shopee.vn/gSdFac31N', anh: 'https://down-aka-vn.img.susercontent.com/sg-11134201-22100-xpz82pl2gxiv7e_tn.webp'},
+  usb: {ten: 'USB Kingston 3.0', mota: 'Sao lưu dự án, video và báo cáo trước ngày bảo vệ',
+    link: 'https://s.shopee.vn/3B9yEBgD7X', anh: 'https://down-aka-vn.img.susercontent.com/vn-11134207-820l4-mffdvdmt1jwqcb_tn.webp'}
+};
+// Mỗi bài có hai chỗ hiện sản phẩm: giữa bài và cuối bài.
+const jrBai = {
+  'siemens': {giua: ['sensor', 'psu'], cuoi: ['btn', 'tb', 'lan']},
+  'mitsubishi': {giua: ['btn', 'sensor'], cuoi: ['box', 'psu', 'lan']},
+  'omron': {giua: ['tag', 'tb'], cuoi: ['sensor', 'psu', 'lan']},
+  'rockwell': {giua: ['lan', 'sensor'], cuoi: ['hmi', 'psu', 'usb']},
+  'kiem-thu': {giua: ['btn', 'box'], cuoi: ['sensor', 'psu', 'usb']},
+  'cam-bien': {giua: ['ma', 'psu'], cuoi: ['hmi', 'tb', 'tag']},
+  'hmi': {giua: ['hmi', 'lan'], cuoi: ['ma', 'psu', 'btn']},
+  'bang-tai': {giua: ['sensor', 'vfd'], cuoi: ['cp', 'psu', 'btn']},
+  'bien-tan': {giua: ['vfd', 'btn'], cuoi: ['tb', 'tag', 'lan']},
+  'servo': {giua: ['cp', 'sensor'], cuoi: ['psu', 'tb', 'tag']},
+  'bao-ve': {giua: ['usb', 'lan'], cuoi: ['tag', 'tb', 'btn']}
 };
 (function(){
 'use strict';
 const $ = s=>document.querySelector(s);
+const san = {'shopee.vn':'Shopee','shope.ee':'Shopee','shp.ee':'Shopee','lazada.vn':'Lazada','lazada.com':'Lazada','lzd.co':'Lazada'};
 for (const box of document.querySelectorAll('[data-kit]')) {
- const offers=jrOffers[box.dataset.kit]; if(!offers)continue;
- for(const [platform,items] of Object.entries(offers)) for(const [name,link] of items){
-  if(!link)continue;
-  let url;try{url=new URL(link)}catch{continue}
-  const hosts=platform==='shopee'?['shopee.vn','shope.ee','shp.ee']:['lazada.vn','lazada.com','lzd.co'];
-  if(url.protocol!=='https:' || !hosts.some(h=>url.hostname===h||url.hostname.endsWith('.'+h)))continue;
-  if(!box.querySelector('small')){let note=document.createElement('small');note.textContent='Liên kết tiếp thị. JR Automation có thể nhận hoa hồng khi bạn mua qua liên kết dưới đây.';box.append(note)}
-  const a=document.createElement('a');a.textContent=name+(platform==='shopee'?' · Shopee ↗':' · Lazada ↗');a.href=url.href;a.target='_blank';a.rel='sponsored nofollow noopener';box.append(a);
+ const ds=(jrBai[box.dataset.kit]||{})[box.dataset.cho]||[];
+ const luoi=document.createElement('div');luoi.className='kit__luoi';
+ for(const ma of ds){
+  const sp=jrSanPham[ma];if(!sp)continue;
+  let url;try{url=new URL(sp.link)}catch{continue}
+  const h=Object.keys(san).find(h=>url.hostname===h||url.hostname.endsWith('.'+h));
+  if(url.protocol!=='https:'||!h)continue;
+  const a=document.createElement('a');a.className='sp sp--'+ma;a.href=url.href;a.target='_blank';a.rel='sponsored nofollow noopener';
+  const khung=document.createElement('span');khung.className='sp__anh';
+  const img=document.createElement('img');img.src=sp.anh;img.alt=sp.ten;img.width=320;img.height=320;img.loading='lazy';img.referrerPolicy='no-referrer';
+  img.addEventListener('error',()=>khung.remove());khung.append(img);
+  const chu=document.createElement('span');chu.className='sp__chu';
+  for(const [lop,noidung] of [['sp__ten',sp.ten],['sp__mota',sp.mota],['sp__nut','Xem giá trên '+san[h]]]){const e=document.createElement('span');e.className=lop;e.textContent=noidung;chu.append(e)}
+  a.append(khung,chu);luoi.append(a);
  }
+ if(luoi.children.length){const n=document.createElement('span');n.className='kit__nhan';n.textContent='Quảng cáo';box.prepend(n);box.append(luoi)}
+ else if(box.dataset.cho==='cuoi')box.remove();
 }
 const q=$('#jr-query');
 if(q){
