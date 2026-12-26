@@ -16,6 +16,7 @@
     tel: "tel:+84336341050",
     zalo: "https://zalo.me/0336341050",
     fb: "https://www.facebook.com/jrautomationvn",
+    ig: "https://www.instagram.com/jrautomationvn/",
     yt: "https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w",
     tt: "https://www.tiktok.com/@jr.automation",
     mail: "tuancongjr10@gmail.com",
@@ -126,10 +127,10 @@
       a: "Dạ, anh/chị yên tâm ạ:<ul><li>Bên em báo giá rõ ràng trước khi làm, không thanh toán trên web.</li><li>Chạy thử cùng anh/chị rồi mới bàn giao.</li><li>Robot bảo hành 6 tháng, sửa chữa 6 tháng, phần mềm 3 tháng.</li><li>Đổi trả trong 24 giờ nếu có hư hỏng khi nhận hàng.</li></ul>Anh/chị xem thêm video thực tế trên kênh YouTube Jr. Automation ạ.",
       act: ["policy", "yt", "zalo"], chips: ["warranty", "process", "contact"] },
     { id: "contact", q: "Liên hệ trực tiếp",
-      k: ["lien he", "lien he o dau", "lien he qua", "lien he shop", "zalo", "so dien thoai", "facebook", "email", "gmail", "nhan tin", "inbox", "hotline", "lien lac", "so zalo", "zalo la", "zalo bao nhieu", "so dien thoai bao nhieu", "xin so", "thong tin shop", "xin thong tin", "ket ban", "nhan tin cho shop"],
-      ex: ["cho xin số điện thoại", "zalo shop là gì", "liên hệ bằng cách nào", "có facebook không", "email của shop", "sdt bn", "inbox ở đâu", "số zalo là bao nhiêu", "ib shop được không", "xin thông tin liên hệ shop", "liên hệ shop ở đâu", "liên hệ qua đâu"],
-      a: "Dạ, anh/chị liên hệ anh Tuan Cong Jr qua:<ul><li>Zalo và điện thoại: <b>" + C.phone + "</b></li><li>Email: " + C.mail + "</li><li>Facebook: Jr. Automation</li><li>TikTok: @jr.automation</li><li>Địa chỉ: " + C.addr + "</li></ul>Nhắn Zalo thường nhanh nhất ạ.",
-      act: ["zalo", "call", "fb", "mail"] },
+      k: ["lien he", "lien he o dau", "lien he qua", "lien he shop", "zalo", "so dien thoai", "facebook", "instagram", "email", "gmail", "nhan tin", "inbox", "hotline", "lien lac", "so zalo", "zalo la", "zalo bao nhieu", "so dien thoai bao nhieu", "xin so", "thong tin shop", "xin thong tin", "ket ban", "nhan tin cho shop"],
+      ex: ["cho xin số điện thoại", "zalo shop là gì", "liên hệ bằng cách nào", "có facebook không", "có instagram không", "instagram của shop là gì", "cho xin link instagram", "email của shop", "sdt bn", "inbox ở đâu", "số zalo là bao nhiêu", "ib shop được không", "xin thông tin liên hệ shop", "liên hệ shop ở đâu", "liên hệ qua đâu"],
+      a: "Dạ, anh/chị liên hệ anh Tuan Cong Jr qua:<ul><li>Zalo và điện thoại: <b>" + C.phone + "</b></li><li>Email: " + C.mail + "</li><li>Facebook: Jr. Automation</li><li>Instagram: @jrautomationvn</li><li>TikTok: @jr.automation</li><li>Địa chỉ: " + C.addr + "</li></ul>Nhắn Zalo thường nhanh nhất ạ.",
+      act: ["zalo", "call", "fb", "ig", "mail"] },
     { id: "address", q: "Địa chỉ ở đâu?",
       k: ["dia chi", "cho nao", "chi duong", "ghe", "den xem", "toi xem", "cua hang o", "tan thoi hiep", "hiep thanh", "quan 12", "vi tri", "maps", "xem truc tiep", "tan noi", "qua xem", "ghe xem", "cua hang nam o"],
       ex: ["địa chỉ cửa hàng ở đâu", "shop ở quận mấy", "mình ghé xem trực tiếp được không", "chỉ đường giúp mình", "có cửa hàng không", "muốn qua xem robot tận nơi", "shop ở đâu"],
@@ -152,8 +153,8 @@
     { id: "youtube", q: "Kênh YouTube, TikTok",
       k: ["youtube", "tiktok", "tik tok", "kenh tiktok", "mang xa hoi", "video", "kenh", "kien thuc", "tai lieu", "xem demo", "clip", "xem video", "video o dau", "clip robot", "video robot"],
       ex: ["có video demo không", "kênh youtube của shop", "xem robot hoạt động ở đâu", "có tài liệu hướng dẫn không", "có clip robot chạy thử không", "xem video ở đâu", "shop có tiktok không", "tiktok của shop là gì", "có kênh mạng xã hội nào không", "follow shop ở đâu"],
-      a: "Dạ, bên em đăng video trên <b>YouTube Jr. Automation</b> và <b>TikTok @jr.automation</b>, về robot, phần mềm AI và PLC. Trang Kiến thức có giải thích ngắn về Vector, server riêng, Xiaozhi, model AI, PLC và HMI ạ.",
-      act: ["yt", "tt", "learn"] },
+      a: "Dạ, bên em đăng video trên <b>YouTube Jr. Automation</b>, <b>TikTok @jr.automation</b>, <b>Facebook Jr. Automation</b> và <b>Instagram @jrautomationvn</b>, về robot, phần mềm AI và PLC. Trang Kiến thức có giải thích ngắn về Vector, server riêng, Xiaozhi, model AI, PLC và HMI ạ.",
+      act: ["yt", "tt", "fb", "ig", "learn"] },
 
     /* ---------- Cửa hàng Vector ---------- */
     { id: "vectorwhat", q: "Vector là robot gì?", topic: "store",
@@ -594,7 +595,7 @@
     /* mua bán */ sp: "san pham", tv: "tu van", ck: "chuyen khoan", stk: "so tai khoan", sip: "ship", freeship: "mien phi ship", fs: "mien phi ship",
     free: "mien phi", bn: "bao nhieu", bnh: "bao nhieu", bnhieu: "bao nhieu", bnhiu: "bao nhieu", baonhieu: "bao nhieu", bhanh: "bao hanh", xai: "dung",
     /* liên hệ, shop, địa chỉ */ lh: "lien he", lhe: "lien he", sop: "shop", shp: "shop", sh0p: "shop", dchi: "dia chi", dcchi: "dia chi",
-    sdt: "so dien thoai", dt: "dien thoai", dthoai: "dien thoai", zl: "zalo", fb: "facebook", face: "facebook", tiktoc: "tiktok", tictok: "tiktok", tictoc: "tiktok", tikok: "tiktok", yt: "youtube", ytb: "youtube", youtobe: "youtube",
+    sdt: "so dien thoai", dt: "dien thoai", dthoai: "dien thoai", zl: "zalo", fb: "facebook", face: "facebook", ig: "instagram", insta: "instagram", ins: "instagram", intagram: "instagram", instagam: "instagram", instargram: "instagram", intargram: "instagram", tiktoc: "tiktok", tictok: "tiktok", tictoc: "tiktok", tikok: "tiktok", yt: "youtube", ytb: "youtube", youtobe: "youtube",
     /* robot */ vecto: "vector", vectorr: "vector", victor: "vector", vecter: "vector", vt: "vector", rb: "robot", rbt: "robot", robo: "robot",
     wf: "wifi", wiffi: "wifi", wifii: "wifi", gpt4: "gpt", sever: "server", sevrer: "server",
     /* cảm ơn */ tks: "cam on", thks: "cam on", thx: "cam on", camon: "cam on"
@@ -816,7 +817,7 @@
   var script = document.currentScript;
   var BASE = script ? script.src.replace(/assets\/js\/chatbot\.js.*$/, "") : "";
   /* Đổi BOT_VERSION mỗi lần sửa câu trả lời → khung chat tự xoá tin nhắn cũ của bản trước */
-  var BOT_VERSION = "20261215a";
+  var BOT_VERSION = "20261226a";
   var STORE_KEY = "jrbot." + BOT_VERSION;
   try { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf("jrbot.") === 0 && k !== STORE_KEY) sessionStorage.removeItem(k); }); } catch (e) {}
 
@@ -824,6 +825,7 @@
     zalo: { t: "Nhắn Zalo " + C.phone, h: C.zalo, ext: 1, main: 1 },
     call: { t: "Gọi " + C.phone, h: C.tel },
     fb: { t: "Facebook Jr. Automation", h: C.fb, ext: 1 },
+    ig: { t: "Instagram @jrautomationvn", h: C.ig, ext: 1 },
     mail: { t: "Gửi email", h: "mailto:" + C.mail },
     form: { t: "Gửi yêu cầu qua form", h: "lien-he.html#form", in: 1 },
     maps: { t: "Xem trên Google Maps", h: C.maps, ext: 1 },
