@@ -1,0 +1,8 @@
+﻿ID,Dieu kien,Ket qua mong doi,Ket qua thuc te,Pass/Fail
+01,Start va StopOK,Bang tai chay,,
+02,StopOK mat,Lenh chay tat,,
+03,NG tai vi tri day,Chi day khi dieu kien hop le,,
+04,Khong co san pham,Khong day,,
+05,Mat chai khi chiet,"Tat lenh van, bao loi",,
+06,SensorOut giu muc 1,Chi dem mot lan,,
+07,Reset khi loi con,Khong tu khoi dong,,

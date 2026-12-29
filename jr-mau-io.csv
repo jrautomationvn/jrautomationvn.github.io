@@ -1,0 +1,10 @@
+﻿Dia chi,Tag,Mo ta,Loai,Ghi chu
+I0.0,Start,Nut khoi dong,DI,NO
+I0.1,StopOK,Cho phep van hanh thuong,DI,Khong phai E-stop
+I0.2,SensorIn,Phat hien san pham,DI,
+I0.3,Reject,Yeu cau loai NG,DI,
+I0.4,SensorOut,Cam bien ra,DI,Dem canh len
+Q0.0,Conveyor,Lenh bang tai,DO,
+Q0.1,Pusher,Lenh day san pham,DO,
+Q0.2,RunLamp,Den RUN,DO,
+Q0.3,FaultLamp,Den loi,DO,

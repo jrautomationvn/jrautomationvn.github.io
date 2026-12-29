@@ -1,0 +1,8 @@
+JR AUTOMATION | MẪU STATE MACHINE
+WAIT -> POSITION -> FILL -> CAP -> EXIT -> WAIT
+Mỗi trạng thái có điều kiện vào, điều kiện ra và timeout phù hợp.
+Không có chai: WAIT. Mất chai khi POSITION/FILL/CAP: FAULT và tất cả lệnh chấp hành về trạng thái đã định nghĩa trong mô phỏng.
+Van = FILL AND BottlePresent AND Permit.
+FAULT -> WAIT chỉ khi hết nguyên nhân và người vận hành reset; không tự khởi động.
+Đếm tại cạnh chuyển sang EXIT; reset bộ đếm theo yêu cầu riêng.
+Đây là đặc tả logic tham khảo, không phải project TIA Portal hoặc chương trình an toàn.

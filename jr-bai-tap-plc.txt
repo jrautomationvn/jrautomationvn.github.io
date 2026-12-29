@@ -1,0 +1,8 @@
+JR AUTOMATION | BÀI TẬP TỰ LUYỆN PLC
+1. Tự giữ RUN bằng Start/StopOK thông thường. Viết logic rung và mô phỏng.
+2. Dùng TON 3 s để bật đèn khi cảm biến ON liên tục. Reset thời gian khi cảm biến OFF.
+3. Đếm 10 sản phẩm bằng cạnh lên, tránh đếm nhiều khi cảm biến giữ mức 1.
+4. Trục stepper 200 bước/vòng, microstep 16, vitme 8 mm/vòng: tính xung cho 50 mm.
+5. Mô phỏng chiết rót: nếu mất chai thì đóng van ngay, chuyển lỗi; chỉ cho reset khi nguyên nhân được loại bỏ.
+Đáp án: 2 TON Q sau 3 s; 3 R_TRIG kết hợp CTU; 4: 20.000 xung; 5: ValveCmd = FillState AND BottlePresent AND Permit.
+Chỉ dùng mô phỏng. Không thay thế thiết kế an toàn, không nối thiết bị thật theo mẫu.
