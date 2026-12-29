@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6 thiết bị tự động hóa: PLC, HMI, biến tần, step driver, aptomat và rơ le nhiệt | JR Automation</title>
+<meta name="description" content="Cách đọc thông số và chọn thiết bị phù hợp cho mô hình tự động hóa, kèm ví dụ tính xung động cơ bước và kiểm tra bảo vệ động cơ.">
+<meta name="author" content="Tuan Cong Jr">
+<meta name="theme-color" content="#0B2A55">
+<link rel="canonical" href="https://jrautomationvn.github.io/bai-chon-thiet-bi-tu-dong-hoa.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="JR Automation">
+<meta property="og:title" content="6 thiết bị tự động hóa: PLC, HMI, biến tần, step driver, aptomat và rơ le nhiệt | JR Automation">
+<meta property="og:description" content="Cách đọc thông số và chọn thiết bị phù hợp cho mô hình tự động hóa, kèm ví dụ tính xung động cơ bước và kiểm tra bảo vệ động cơ.">
+<meta property="og:url" content="https://jrautomationvn.github.io/bai-chon-thiet-bi-tu-dong-hoa.html">
+<meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-vietnamese-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261215c">
+
+
+<link rel="stylesheet" href="hoc.css?v=5">
+<script defer src="hoc.js?v=20261229"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Chuyển đến nội dung</a>
+
+<header class="header on-dark">
+  <div class="wrap header__row">
+    <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+      <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+      <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu chính">
+      <ul class="nav__list">
+<li><a href="./#thu-vien">Bài thực hành</a></li><li><a href="kien-thuc.html">Kiến thức</a></li><li><a href="khoa-hoc.html">Khóa học</a></li><li><a href="./#dich-vu">Dịch vụ</a></li><li><a href="vector-store.html">Robot Vector</a></li><li><a class="btn btn--amber btn--sm" href="lien-he.html">Liên hệ</a></li></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="jr" id="noi-dung"><div class="banner on-dark"><div class="wrap course-head course-head--bai"><p class="duong"><a href="./#thu-vien">Bài thực hành</a> / Điện công nghiệp và truyền động</p><h1>6 thiết bị tự động hóa: PLC, HMI, biến tần, step driver, aptomat và rơ le nhiệt</h1><p class="lead">Cách đọc thông số và chọn thiết bị phù hợp cho mô hình tự động hóa, kèm ví dụ tính xung động cơ bước và kiểm tra bảo vệ động cơ.</p></div></div><div class="wrap layout"><nav class="index" aria-label="Nội dung bài"><p class="index__ten">6 nhóm thiết bị</p><ol><li><a href="#plc">Chọn PLC</a></li><li><a href="#hmi">Chọn HMI</a></li><li><a href="#vfd">Chọn biến tần</a></li><li><a href="#step">Step driver</a></li><li><a href="#cb">Aptomat</a></li><li><a href="#ol">Rơ le nhiệt</a></li></ol><a class="index__het" href="./#thu-vien">Tất cả chủ đề</a></nav><div><article class="lesson bai">
+<h2>Tình huống: mua thiết bị cho mô hình băng tải</h2><p>Bạn có băng tải phân loại, cảm biến quang, xi lanh, HMI và một bàn trượt định vị. Mua đúng công suất chưa đủ: nguồn cấp, kiểu ngõ vào/ra, giao thức truyền thông và chức năng bảo vệ phải phù hợp với sơ đồ của hệ thống.</p><p>Trong bài này, mỗi thiết bị có một vai trò riêng. Các liên kết sản phẩm là tiếp thị liên kết, chỉ để tham khảo thiết bị; không bắt buộc phải mua. Giá, tồn kho và thông số theo từng phân loại có thể thay đổi.</p>
+<h2 id="plc">1. PLC Siemens S7-1200: chọn CPU theo I/O</h2><p>Liệt kê số cảm biến, nút nhấn, tín hiệu phản hồi và cơ cấu chấp hành trước. Kiểm tra điện áp cấp, số DI/DO, AI/AO, loại ngõ ra transistor hoặc relay, giao thức truyền thông, khả năng mở rộng và phiên bản firmware tương thích TIA Portal. Nếu phải phát xung PTO cho driver bước, chọn phần cứng có hỗ trợ ngõ ra tốc độ cao; relay cơ khí không dùng để phát xung tần số cao.</p><p>Ví dụ: 10 tín hiệu vào và 8 tín hiệu ra không có nghĩa CPU 10 DI/8 DO luôn đủ; cần dự phòng I/O và xét riêng các tín hiệu analog, tốc độ cao và an toàn. Học logic trước bằng PLCSIM khi chưa có thiết bị.</p><div class="kit" data-sp="plc" data-cho="giua"><h3>PLC dùng cho bàn thực hành</h3><p>Kiểm tra mã đầy đủ, tình trạng, bảo hành và firmware; không đánh đồng thế hệ S7-1200 với S7-1200 G2.</p></div>
+<h2 id="hmi">2. HMI: kiểm tra truyền thông trước kích thước</h2><p>HMI là giao diện vận hành, PLC vẫn thực thi logic máy. Kiểm tra driver kết nối PLC, cổng Ethernet hoặc RS-485, giao thức, phần mềm thiết kế, điện áp nguồn và độ phân giải. Đặt tag với đúng kiểu dữ liệu, scale và đơn vị; thử đọc/ghi tag ở mô phỏng trước khi nối máy. Không dùng nút trên màn hình thay cho thiết bị dừng khẩn cấp đạt yêu cầu an toàn.</p><div class="kit" data-sp="hmi" data-cho="giua"><h3>HMI Weintek</h3><p>Phân biệt các mã màn hình trong cùng listing, kiểm tra Ethernet và driver PLC.</p></div>
+<h2 id="vfd">3. Biến tần: không chỉ chọn theo kW</h2><p>Biến tần thay đổi tần số và điện áp cấp động cơ để điều khiển tốc độ. Đọc điện áp nguồn vào, điện áp ra, dòng định mức động cơ, tải và chế độ điều khiển. Bản vào 1 pha 220 V và bản vào 3 pha 380 V không thay thế tùy ý cho nhau. Đối chiếu sơ đồ đấu sao/tam giác trên nhãn động cơ với điện áp đầu ra của biến tần.</p><p>Trong quá trình chạy thử, kiểm tra nguồn lệnh RUN và nguồn đặt tốc độ, giới hạn tần số, thời gian tăng/giảm tốc và chế độ dừng. Dây dẫn, cầu chì/CB, nối đất và bảo vệ phải chọn theo tài liệu hãng và thiết kế thực tế; không đóng cắt đầu ra biến tần khi đang chạy trừ khi hãng cho phép.</p><div class="kit" data-sp="vfd" data-cho="giua"><h3>Biến tần công nghiệp tham khảo</h3><p>Đọc mã chính xác, điện áp nguồn vào và dòng ra; hàng tháo máy cần xác nhận kỹ trước khi mua.</p></div>
+<h2 id="step">4. Step driver DM542: xung, hướng và vi bước</h2><p>Driver bước nhận tín hiệu PULSE/DIR và cấp dòng cho động cơ bước. Kiểm tra số pha, dòng cuộn dây, điện áp nguồn, kiểu tín hiệu vào và mức logic tương thích PLC. Tần số xung quyết định tốc độ, tổng số xung quyết định vị trí lý thuyết. Động cơ vòng hở có thể mất bước khi quá tải hoặc tăng tốc quá nhanh.</p><p>Ví dụ lý tưởng: động cơ bước 1,8° có 200 bước/vòng; ở chế độ 1/8 vi bước cần 1.600 xung/vòng. Với vít me bước 5 mm/vòng, cần 320 xung/mm. Muốn đi 100 mm thì lệnh cần 32.000 xung. Kiểm tra hành trình thực, giới hạn, độ rơ và tham số tăng tốc thay vì chỉ tin số xung.</p><div class="kit" data-sp="step" data-cho="giua"><h3>Driver động cơ bước</h3><p>Chọn theo dòng và điện áp của động cơ; xem datasheet của đúng model trước khi đấu.</p></div>
+<h2 id="cb">5. Aptomat (MCB/MCCB): bảo vệ mạch điện</h2><p>MCB hoặc MCCB bảo vệ quá dòng theo đặc tính của thiết bị. Không chỉ dựa vào công suất động cơ để mua CB: phải xác định dòng tải, tiết diện và khả năng tải của dây, dòng ngắn mạch dự kiến, đặc tính bảo vệ, số cực, điện áp và phối hợp với thiết bị phía sau. Không tăng trị số CB chỉ để tránh nhảy khi khởi động.</p><p>RCCB phát hiện dòng rò; MCB thông thường không có chức năng đó. RCBO tích hợp hai nhóm chức năng. Chọn loại bảo vệ dựa theo thiết kế và quy chuẩn áp dụng.</p><div class="kit" data-sp="mcb" data-cho="giua"><h3>Aptomat 3 cực</h3><p>Chọn dòng định mức và khả năng cắt đúng tính toán, không mặc định một cỡ cho mọi tủ.</p></div>
+<h2 id="ol">6. Rơ le nhiệt: bảo vệ quá tải động cơ</h2><p>Rơ le nhiệt thường phối hợp với contactor trong mạch khởi động động cơ; phát hiện quá tải kéo dài và tác động tiếp điểm điều khiển để ngắt contactor. Rơ le nhiệt không thay được thiết bị bảo vệ ngắn mạch. Chọn dải chỉnh có chứa dòng cần bảo vệ và chỉnh theo nhãn động cơ, sơ đồ lắp đặt, hướng dẫn hãng; không tùy tiện lấy dòng định mức CB để cài rơ le.</p><p>Ví dụ về đọc dải: nếu dòng cần bảo vệ là 15 A và relay đặt ở đường dây cấp trực tiếp, dải 12–18 A chứa giá trị 15 A. Đây chỉ là bước chọn dải, chưa phải thiết kế bảo vệ hoàn chỉnh; vị trí lắp trong mạch sao–tam giác và yêu cầu phối hợp có thể làm thay đổi cách chọn.</p><div class="kit" data-sp="ol" data-cho="giua"><h3>Rơ le nhiệt nhiều dải</h3><p>Kiểm tra khả năng tương thích contactor và dòng đặt trước khi mua.</p></div>
+<h2>Bài tập tự làm</h2><ol><li>Lập bảng I/O và chọn PLC cho mô hình có 10 DI, 8 DO, 2 AI và một trục bước.</li><li>Động cơ bước 200 bước/vòng, chế độ 1/16 vi bước, vít me 8 mm/vòng: tính xung cho hành trình 50 mm. Đáp án lý tưởng: 20.000 xung.</li><li>Giải thích vì sao chọn CB và rơ le nhiệt là hai việc khác nhau; nêu ba thông số còn thiếu trước khi thiết kế bảo vệ.</li></ol><p><b>An toàn:</b> chỉ thử logic và xung ở môi trường mô phỏng hoặc mô hình điện áp thấp có giám sát. Thiết kế, đấu nối và thử nghiệm mạch điện công nghiệp phải do người có chuyên môn thực hiện khi đã cô lập nguồn, kiểm tra không còn điện áp và theo tài liệu kỹ thuật đúng mã thiết bị.</p><section class="nguon"><h2>Đọc tiếp</h2><ul><li><a href="plc-thuc-hanh.html#siemens">Các bài Siemens S7-1200</a></li><li><a href="bai-bien-tan-cai-theo-nhan-dong-co.html">Cài biến tần từ nhãn động cơ</a></li><li><a href="bai-hmi-sai-don-vi.html">Kiểm tra đơn vị trên HMI</a></li><li><a href="bai-bang-tai-an-toan.html">Băng tải an toàn</a></li></ul></section></article></div></div></main>
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        <a class="brand" href="./" aria-label="JR Automation, về trang chủ">
+          <img class="brand__mark" src="assets/img/logo-mark.png" width="33" height="44" alt="">
+          <img class="brand__word" src="assets/img/logo-wordmark.png" width="190" height="16" alt="JR Automation">
+        </a>
+        <p class="footer__tag">Thực hành PLC, HMI, cảm biến và truyền động cùng Tuan Cong Jr.</p>
+      </div>
+      <div>
+        <h2>Dịch vụ</h2>
+        <ul>
+          <li><a href="plc-hmi-do-an.html">PLC &amp; HMI cho đồ án</a></li>
+          <li><a href="co-khi-do-an.html">Cơ khí &amp; chế tạo máy cho đồ án</a></li>
+          <li><a href="khoa-hoc.html">Khóa học PLC online</a></li>
+          <li class="footer__grp">Robot Vector &amp; AI
+            <ul>
+              <li><a href="vector-store.html">Cửa hàng Vector</a></li>
+              <li><a href="vector-server.html">Sửa chữa &amp; máy chủ</a></li>
+              <li><a href="lap-trinh-ai.html">Lập trình AI</a></li>
+            </ul>
+          </li>
+          <li><a href="kien-thuc.html">Kiến thức &amp; YouTube</a></li>
+          <li><a href="chinh-sach.html">Chính sách bảo hành, đổi trả</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <ul>
+          <li><a href="https://zalo.me/0336341050" target="_blank" rel="noopener">Zalo 0336 341 050</a></li>
+          <li><a href="mailto:tuancongjr10@gmail.com">tuancongjr10@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/channel/UCqWKhlzt7eQtGVNYoNAj-9w" target="_blank" rel="noopener">YouTube JR Automation – Tuan Cong Jr</a></li>
+          <li><a href="https://www.tiktok.com/@jr.automation" target="_blank" rel="noopener">TikTok @jr.automation</a></li>
+          <li><a href="https://www.facebook.com/jrautomationvn" target="_blank" rel="noopener">Facebook Jr. Automation</a></li>
+          <li><a href="https://www.instagram.com/jrautomationvn/" target="_blank" rel="noopener">Instagram @jrautomationvn</a></li>
+          <li><a href="lien-he.html">Gửi yêu cầu</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 JR Automation Việt Nam · Tuan Cong Jr. PLC, HMI/SCADA, thiết kế cơ khí và robot Vector tại TP Hồ Chí Minh. Zalo và điện thoại 0336 341 050, email tuancongjr10@gmail.com.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/chatbot.js?v=20261229a" defer></script>
+</body>
+</html>
