@@ -69,7 +69,7 @@
   "inLanguage": "vi"
 }
 </script>
-<link rel="stylesheet" href="hoc.css?v=20261229b">
+<link rel="stylesheet" href="hoc.css?v=20261229c">
 <script defer src="hoc.js?v=20261229"></script>
 </head>
 <body>
@@ -103,7 +103,7 @@
       <div class="action"><a class="btn btn--amber" href="#thu-vien">Khám phá bài thực hành</a><a class="btn btn--ghost" href="#cong-cu">Thử công cụ kỹ thuật</a></div>
       <div class="portal-stats" aria-label="Nội dung học tập"><div><b>34</b><span>Bài thực hành</span></div><div><b>4</b><span>Hãng PLC</span></div><div><b>6</b><span>Nhóm thiết bị</span></div></div>
     </div>
-    <a class="portal-showcase" href="do-an-hmi-scada-wincc.html" aria-label="Xem học theo dự án HMI và SCADA"><img src="assets/img/hero-scada.jpg" alt="Màn hình SCADA điều khiển hệ thống trộn sữa, chiết rót và đóng nắp chai" width="1100" height="894" fetchpriority="high"><div><strong>Học theo dự án · Hệ thống chiết rót và đóng nắp</strong><span aria-hidden="true">↗</span></div></a>
+    <a class="portal-showcase" href="do-an-hmi-scada-wincc.html" aria-label="Xem học theo dự án HMI và SCADA"><img src="assets/img/hero-scada.jpg" alt="Màn hình SCADA điều khiển hệ thống trộn sữa, chiết rót và đóng nắp chai" width="1100" height="894" style="height:auto;max-height:440px;object-fit:contain" fetchpriority="high"><div><strong>Học theo dự án · Hệ thống chiết rót và đóng nắp</strong><span aria-hidden="true">↗</span></div></a>
   </div>
 </section>
 <section class="portal-access" aria-label="Khám phá Jr. Automation"><div class="wrap portal-quick">
@@ -138,8 +138,8 @@
   <section class="tool-card" aria-labelledby="belt-title"><h3 id="belt-title">Tính tốc độ băng tải</h3><p>Tốc độ bề mặt con lăn chủ động, giả thiết không trượt.</p><div class="tool-fields"><label>Đường kính con lăn (mm)<input id="b-dia" type="number" value="80" min="1" max="10000" step="any" inputmode="decimal"></label><label>Tốc độ động cơ (rpm)<input id="b-rpm" type="number" value="1450" min="0" max="100000" step="any" inputmode="decimal"></label><label>Tỷ số truyền i<input id="b-ratio" type="number" value="30" min="0.01" max="10000" step="any" inputmode="decimal"></label></div><div class="tool-result" aria-live="polite">Tốc độ băng tải lý thuyết<output id="b-result">12,15 m/phút</output><span id="b-detail">48,33 vòng/phút tại con lăn</span></div></section>
 </div><p class="portal-tools-note">Các phép tính chỉ phục vụ học tập, chưa xét độ trượt, sai số cơ khí, tải, gia tốc và các giới hạn thiết bị. Không dùng trực tiếp để thay thế thiết kế, kiểm tra và chạy thử an toàn.</p></section>
 <section id="khoa-hoc-noi-bat" class="portal-section portal-courses" aria-labelledby="portal-courses-title"><div class="wrap"><div class="portal-head"><div><span class="ey">Khóa học online</span><h2 id="portal-courses-title">Lộ trình lập trình PLC Siemens</h2><p>Từ nền tảng TIA Portal đến lập trình trình tự máy và kiểm thử chương trình.</p></div><a href="khoa-hoc.html">Xem toàn bộ khóa học →</a></div><div class="portal-course-grid">
-  <a class="portal-course" href="khoa-hoc.html"><img src="assets/img/khoa-plc-co-ban.webp" alt="Khóa PLC Siemens S7-1200 cơ bản" loading="lazy"><div><h3>PLC Siemens S7-1200 cơ bản</h3><p>Dành cho người mới bắt đầu học lập trình PLC và mô phỏng.</p><strong>Xem lộ trình →</strong></div></a>
-  <a class="portal-course" href="khoa-hoc.html"><img src="assets/img/khoa-plc-nang-cao.webp" alt="Khóa PLC Siemens S7-1200 nâng cao" loading="lazy"><div><h3>PLC Siemens S7-1200 nâng cao</h3><p>Hướng tới cấu trúc chương trình và các dự án tự động hóa.</p><strong>Xem lộ trình →</strong></div></a>
+  <a class="portal-course" href="khoa-hoc-plc-s7-1200.html#lo-trinh"><img src="assets/img/khoa-plc-co-ban.webp" alt="Khóa PLC Siemens S7-1200 cơ bản" loading="lazy"><div><h3>PLC Siemens S7-1200 cơ bản</h3><p>Dành cho người mới bắt đầu học lập trình PLC và mô phỏng.</p><strong>Xem lộ trình →</strong></div></a>
+  <a class="portal-course" href="khoa-hoc-plc-s7-1200.html#lo-trinh-nang-cao"><img src="assets/img/khoa-plc-nang-cao.webp" alt="Khóa PLC Siemens S7-1200 nâng cao" loading="lazy"><div><h3>PLC Siemens S7-1200 nâng cao</h3><p>Hướng tới cấu trúc chương trình và các dự án tự động hóa.</p><strong>Xem lộ trình →</strong></div></a>
 </div></div></section>
 <script>
 (()=>{'use strict';const el=id=>document.getElementById(id);const fmt=(v,d=2)=>v.toLocaleString('vi-VN',{maximumFractionDigits:d});
