@@ -51,3 +51,19 @@ document.addEventListener('play', function (e) {
     if (all[i] !== v && !all[i].paused) all[i].pause();
   }
 }, true);
+
+/* Điều hướng nền tảng học tập trên mọi trang, giữ menu cũ và không nhân đôi link. */
+(function () {
+  'use strict';
+  var list=document.querySelector('.header .nav__list');
+  if(!list)return;
+  var links=Array.from(list.querySelectorAll('a'));
+  var near=links.find(function(a){return a.getAttribute('href')&&a.getAttribute('href').includes('#thu-vien')});
+  var before=(near&&near.closest('li'))?near.closest('li').nextElementSibling:list.firstElementChild;
+  [['#thiet-bi','Thiết bị'],['#cong-cu','Công cụ']].forEach(function(entry){
+    if(links.some(function(a){return a.hash===entry[0]}))return;
+    var item=document.createElement('li'), link=document.createElement('a');
+    link.href='/'+entry[0]; link.textContent=entry[1];item.appendChild(link);
+    list.insertBefore(item,before);
+  });
+})();
