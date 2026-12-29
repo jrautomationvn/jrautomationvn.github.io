@@ -840,3 +840,21 @@ fieldset.field{border:0;padding:0;margin:0;min-width:0}
 @media (prefers-reduced-motion:reduce){.post-card{transition:none}.post-card:hover{transform:none}}
 .sec.post{padding-top:clamp(36px,5vw,64px)}
 @media (max-width:600px){.post__table th,.post__table td{padding:9px 10px;font-size:.92rem}.post__cta{padding:24px 22px}}
+
+/* JR Automation — Industrial Tech refresh, 2026-12-29. Additive layer.
+   Preserves existing templates, responsive navigation and form behavior. */
+:root{--paper:#f3f6fa;--panel:#fff;--ink:#122338;--ink-2:#47586b;--blue:#12345b;--blue-deep:#08192d;--blue-mid:#2268a9;--ice:#d7e5f6;--amber:#ffb627;--amber-soft:#ffe5b0;--rule:#dce4ee;--r:14px;--focus:#235e9b}
+body{background:var(--paper);color:var(--ink)}
+.wrap{max-width:1320px;padding-inline:clamp(20px,4.2vw,48px)}
+.header{background:#08192d;border-bottom:1px solid #263b51;box-shadow:0 4px 20px #06172b16}
+.header__row{min-height:74px;gap:clamp(14px,2vw,32px)}
+.header .brand{gap:10px}.header .brand__mark{height:42px}.header .brand__word{height:15px}
+.nav__list{gap:clamp(10px,1.25vw,19px)}.nav__list a:not(.btn){font-size:.9rem;font-weight:600;color:#dbe6f4;border-bottom-width:2px}
+.nav__list a:not(.btn):hover,.nav__list a[aria-current=page]:not(.btn){color:#fff;border-bottom-color:#ffb627}
+.btn{border-radius:9px;font-weight:600;box-shadow:none}.btn--amber{background:#ffb627;border-color:#ffb627;color:#122338}.btn--amber:hover{background:#ffc653;border-color:#ffc653}.btn--blue{background:#16477a;border-color:#16477a}.btn--blue:hover{background:#2268a9;border-color:#2268a9}
+.hero,.contact{background-color:#0d2744}.hero h1{font-stretch:85%;letter-spacing:-.025em}.sec{padding-block:clamp(52px,7vw,96px)}.sec--panel{background:#eaf0f7}.sec-head h1,.sec-head h2,.h2{font-stretch:90%;letter-spacing:-.025em}.sec-head p{color:#47586b}
+.tile{border:1px solid #dce4ee;border-radius:16px;box-shadow:0 6px 22px #13283f08}.tile--blue{border-color:#284d72}.tile--amber{border-color:#e8c675}.tile:has(.tile__go):hover{transform:translateY(-3px);box-shadow:0 14px 32px #122d4d16}.tile:has(.tile__go):focus-within{box-shadow:0 0 0 3px #2268a94c}.tile--blue:has(.tile__go):hover{box-shadow:0 14px 32px #122d4d22}
+.form{border:1px solid #dce4ee;border-radius:16px;box-shadow:0 12px 32px #0b223517}.post-card{border:1px solid #dce4ee;border-radius:14px;box-shadow:0 4px 16px #13283f08}.post-card:hover{box-shadow:0 10px 24px #13283f14}.post-card__tag{background:#e7f0fa;color:#1a578e}
+.footer{background:#08192d;padding-block:48px;color:#cbd9e7}.footer__copy{border-top-color:#29425a;color:#afc2d6}.footer__tag{color:#b6c8db}.footer__cols h2{letter-spacing:.01em}.mbar{background:#08192d}
+@media(max-width:900px){.header__row{min-height:66px}.header .brand__mark{height:36px}.header .brand__word{height:14px}.nav{background:#08192d}.nav__list{gap:0}}
+@media(prefers-reduced-motion:reduce){.tile:has(.tile__go),.btn,.post-card{transition:none}.tile:has(.tile__go):hover{transform:none}}
