@@ -1,0 +1,36 @@
+/* Header bridge for the standalone hub pages. The actual menu, route selection,
+   pointer/keyboard events and submenu rules are provided by assets/js/main.js. */
+.hub .hub-header{z-index:100;position:sticky;top:0;background:#08192d;border-bottom:1px solid #30475e;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hub .hub-header .hub-navrow{min-height:74px;gap:32px;justify-content:space-between}
+.hub .hub-header .hub-brand{gap:10px}
+.hub .hub-header .hub-brand img:first-child{height:42px;width:auto}
+.hub .hub-header .hub-brand img:nth-child(2){width:180px;height:auto}
+.hub .hub-header .nav{display:block}
+.hub .hub-header .nav__list{display:flex;align-items:center;gap:16px;list-style:none;margin:0;padding:0}
+.hub .hub-header .nav__list>li{margin:0;padding:0;list-style:none}
+.hub .hub-header .nav__list>li>a:not(.btn){display:inline-block;color:#dbe6f4;text-decoration:none;font-size:.9rem;font-weight:600;white-space:nowrap;line-height:1.35;padding:12px 0;border-bottom:2px solid transparent}
+.hub .hub-header .nav__list>li>a:not(.btn):hover,.hub .hub-header .nav__list>li>a[aria-current]:not(.btn){color:#fff;border-bottom-color:#ffb624}
+.hub .hub-header .nav__list>li>a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 17px;background:#ffb627;color:#10253a;border-radius:9px;text-decoration:none;font-size:.95rem;font-weight:600;white-space:nowrap}
+.hub .hub-header .nav__list>li>a.btn:hover{background:#ffc653}
+.hub .hub-header .nav__toggle{display:none;width:44px;height:44px;border:1px solid #405b77;border-radius:9px;color:#e7effa;background:transparent;align-items:center;justify-content:center;cursor:pointer}
+.hub .hub-header .jr-menu-bars{display:block;position:relative;width:20px;height:2px;background:currentColor;border-radius:2px}
+.hub .hub-header .jr-menu-bars:before,.hub .hub-header .jr-menu-bars:after{content:"";position:absolute;left:0;width:20px;height:2px;background:currentColor;border-radius:2px}
+.hub .hub-header .jr-menu-bars:before{top:-6px}
+.hub .hub-header .jr-menu-bars:after{top:6px}
+.hub .hub-header .nav__toggle[aria-expanded=true] .jr-menu-bars{background:transparent}
+.hub .hub-header .nav__toggle[aria-expanded=true] .jr-menu-bars:before{top:0;transform:rotate(45deg)}
+.hub .hub-header .nav__toggle[aria-expanded=true] .jr-menu-bars:after{top:0;transform:rotate(-45deg)}
+@media(max-width:1270px){.hub .hub-header .nav__list{gap:10px}}
+@media(max-width:1180px){
+  .hub .hub-header .hub-navrow{min-height:66px;gap:12px}
+  .hub .hub-header .nav__toggle{display:inline-flex}
+  .hub .hub-header .nav{display:none;position:absolute;top:100%;left:0;right:0;background:#08192d;border-bottom:1px solid #30475e;padding:10px clamp(18px,4.2vw,48px) 22px}
+  .hub .hub-header .nav.open{display:block;max-height:calc(100dvh - 67px);overflow-y:auto;overscroll-behavior:contain}
+  .hub .hub-header .nav__list{flex-direction:column;align-items:stretch;gap:0}
+  .hub .hub-header .nav__list>li>a:not(.btn){display:block;font-size:1.05rem;padding:14px 0}
+  .hub .hub-header .nav__list>li>a.btn{width:100%;margin-top:12px}
+}
+@media(max-width:720px){.hub .hub-header .hub-brand img:nth-child(2){width:155px}}
+@media(max-width:360px){.hub .hub-header .hub-brand img:nth-child(2){width:135px}}
+@media print{.hub .hub-header{display:none!important}}
+
