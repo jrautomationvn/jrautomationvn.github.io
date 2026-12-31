@@ -120,7 +120,7 @@ document.addEventListener('play', function (e) {
     '.header .jr-chevron{width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-3px;transition:transform .16s}',
     '.header .jr-nav-trigger[aria-expanded=true] .jr-chevron{transform:rotate(225deg);margin-top:3px}',
     '.header .jr-subnav[hidden]{display:none!important}',
-    '.header .jr-subnav{position:absolute;z-index:80;top:calc(100% + 10px);left:-14px;min-width:232px;max-width:min(320px,calc(100vw - 30px));padding:7px;background:#0d2138;border:1px solid #2e4661;border-radius:12px;box-shadow:0 16px 38px #0005;list-style:none;margin:0}',
+    '.header .jr-subnav{position:absolute;z-index:80;top:100%;left:-14px;min-width:232px;max-width:min(320px,calc(100vw - 30px));padding:7px;background:#0d2138;border:1px solid #2e4661;border-radius:12px;box-shadow:0 16px 38px #0005;list-style:none;margin:0}',
     '.header .jr-unified .jr-nav-group:nth-last-child(2) .jr-subnav{left:auto;right:0}',
     '.header .jr-unified .jr-subnav>li{margin:0;padding:0;border:0}',
     '.header .jr-unified .jr-subnav a:not(.btn){display:block;padding:12px 13px;border:0;border-radius:7px;font-size:.9rem;line-height:1.35;text-decoration:none;color:#e4edf8;white-space:normal}',
@@ -133,9 +133,11 @@ document.addEventListener('play', function (e) {
   ].join('\n');
   document.head.appendChild(style);
   var groups = [];
+  var hoverQuery = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1181px)');
   function close(except) {
     groups.forEach(function(g){
       if (g === except) return;
+      clearTimeout(g.leaveTimer);
       g.button.setAttribute('aria-expanded','false');
       g.panel.hidden = true;
     });
@@ -183,7 +185,28 @@ document.addEventListener('play', function (e) {
       li.append(button,panel);
       var group = {button:button,panel:panel,entry:entry};
       groups.push(group);
-      button.addEventListener('click',function(){activate(group)});
+      // Mouse: mở ngay khi rê, có khoảng đệm khi di chuyển sang menu con.
+      li.addEventListener('pointerenter',function(e){
+        if(!hoverQuery.matches || e.pointerType !== 'mouse')return;
+        clearTimeout(group.leaveTimer);
+        if(panel.hidden)activate(group);
+      });
+      li.addEventListener('pointerleave',function(e){
+        if(!hoverQuery.matches || e.pointerType !== 'mouse')return;
+        clearTimeout(group.leaveTimer);
+        group.leaveTimer=setTimeout(function(){
+          if(!li.matches(':hover') && !panel.contains(document.activeElement)){
+            button.setAttribute('aria-expanded','false');
+            panel.hidden=true;
+          }
+        },160);
+      });
+      // Touch và bàn phím tiếp tục bấm mở/đóng như trước.
+      button.addEventListener('click',function(e){
+        clearTimeout(group.leaveTimer);
+        if(hoverQuery.matches && e.detail>0 && !panel.hidden)return;
+        activate(group);
+      });
       button.addEventListener('keydown',function(e){
         if(e.key === 'ArrowDown'){
           e.preventDefault();
