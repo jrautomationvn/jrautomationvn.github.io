@@ -79,20 +79,20 @@ document.addEventListener('play', function (e) {
   }
   var data = [
     {name:'Trang chủ', href:home},
-    {name:'Dịch vụ', id:'dich-vu', paths:['/plc-hmi-do-an.html','/co-khi-do-an.html'], items:[
-      ['Tổng quan dịch vụ','/#dich-vu'],
-      ['Lập trình PLC',plcPage+'#lap-trinh-plc'],
-      ['Thiết kế HMI / SCADA',plcPage+'#thiet-ke-hmi'],
+    {name:'Dịch vụ', id:'dich-vu', paths:['/dich-vu.html','/lap-trinh-plc.html','/thiet-ke-hmi.html','/plc-hmi-do-an.html','/co-khi-do-an.html'], items:[
+      ['Tổng quan dịch vụ','/dich-vu.html'],
+      ['Lập trình PLC','/lap-trinh-plc.html'],
+      ['Thiết kế HMI / SCADA','/thiet-ke-hmi.html'],
       ['Thiết kế cơ khí','/co-khi-do-an.html'],
       ['Gửi yêu cầu tư vấn','/lien-he.html']
     ]},
-    {name:'Khóa học', id:'khoa-hoc', paths:['/khoa-hoc.html','/khoa-hoc-plc-s7-1200.html','/khoa-hoc-ket-qua.html'], items:[
+    {name:'Khóa học', id:'khoa-hoc', paths:['/khoa-hoc.html','/khoa-hoc-plc-co-ban.html','/khoa-hoc-plc-nang-cao.html','/khoa-hoc-plc-s7-1200.html','/khoa-hoc-ket-qua.html'], items:[
       ['Tổng quan khóa học','/khoa-hoc.html'],
-      ['PLC Siemens cơ bản','/khoa-hoc-plc-s7-1200.html#lo-trinh'],
-      ['PLC Siemens nâng cao','/khoa-hoc-plc-s7-1200.html#lo-trinh-nang-cao']
+      ['PLC Siemens cơ bản','/khoa-hoc-plc-co-ban.html'],
+      ['PLC Siemens nâng cao','/khoa-hoc-plc-nang-cao.html']
     ]},
-    {name:'Học viện', id:'hoc-vien', paths:['/plc-thuc-hanh.html','/cam-bien-hmi.html','/truyen-dong-do-an.html','/kien-thuc.html','/tai-lieu-thuc-hanh.html','/phong-thuc-hanh.html'], items:[
-      ['Tổng quan học viện','/#thu-vien'],
+    {name:'Học viện', id:'hoc-vien', paths:['/hoc-vien.html','/plc-thuc-hanh.html','/cam-bien-hmi.html','/truyen-dong-do-an.html','/kien-thuc.html','/tai-lieu-thuc-hanh.html','/phong-thuc-hanh.html'], items:[
+      ['Tổng quan học viện','/hoc-vien.html'],
       ['PLC thực hành','/plc-thuc-hanh.html'],
       ['HMI & cảm biến','/cam-bien-hmi.html'],
       ['Truyền động & đồ án','/truyen-dong-do-an.html'],
@@ -100,8 +100,8 @@ document.addEventListener('play', function (e) {
       ['Phòng mô phỏng','/phong-thuc-hanh.html'],
       ['Kiến thức & video','/kien-thuc.html']
     ]},
-    {name:'Thiết bị', href:'/#thiet-bi'},
-    {name:'Công cụ', href:'/#cong-cu'},
+    {name:'Thiết bị', href:'/thu-vien-thiet-bi.html'},
+    {name:'Công cụ', href:'/cong-cu-ky-thuat.html'},
     {name:'Robot Vector & AI', id:'robot', paths:['/vector-store.html','/vector-server.html','/lap-trinh-ai.html'], items:[
       ['Cửa hàng Robot Vector','/vector-store.html'],
       ['Sửa chữa & máy chủ','/vector-server.html'],
@@ -223,7 +223,7 @@ document.addEventListener('play', function (e) {
     var all=Array.from(list.querySelectorAll('a'));
     all.forEach(function(a){a.removeAttribute('aria-current')});
     var exact=all.find(function(a){return a.pathname===path && a.hash===h});
-    if(!exact && path===plcPage && !h) exact=all.find(function(a){return a.hash==='#lap-trinh-plc'});
+    if(!exact && path===plcPage) exact=all.find(function(a){return a.pathname===(h==='#thiet-ke-hmi'?'/thiet-ke-hmi.html':'/lap-trinh-plc.html')});
     if(exact) exact.setAttribute('aria-current',h?'location':'page');
     groups.forEach(function(g){
       var on=g.entry.paths.includes(path) || (g.entry.id==='hoc-vien' && /^\/(bai-|do-an-|de-tai-)/.test(path)) || Array.from(g.panel.querySelectorAll('a')).some(function(a){return a.pathname===path && a.hash===h});
