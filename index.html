@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="JR Automation">
-<meta property="og:title" content="JR Automation | Học PLC, HMI, servo, biến tần và cảm biến">
+<meta property="og:title" content="Jr. Automation | Lập trình PLC, thiết kế HMI và cơ khí">
 <meta property="og:description" content="Thực hành PLC Siemens, Mitsubishi, Omron và Rockwell cùng Tuan Cong Jr. Mô phỏng 4–20 mA, kiểm tra HMI, chẩn đoán lỗi băng tải và chuẩn bị bảo vệ đồ án.">
 <meta property="og:url" content="https://jrautomationvn.github.io/">
 <meta property="og:image" content="https://jrautomationvn.github.io/assets/img/og-image-v3.png">
@@ -70,8 +70,8 @@
 }
 </script>
 <link rel="stylesheet" href="hoc.css?v=20261229c">
-<link rel="stylesheet" href="jr-design-2027.css?v=1">
-<script defer src="jr-digital-twin.js?v=1"></script>
+<link rel="stylesheet" href="jr-design-2027.css?v=3">
+<script defer src="jr-digital-twin.js?v=3"></script>
 <script defer src="hoc.js?v=20261229"></script>
 </head>
 <body>
@@ -98,29 +98,28 @@
 <div class="jr">
 <section class="banner portal-hero jr-twin-hero on-dark" id="top" aria-labelledby="h1">
   <div class="wrap hero-in">
-    <div>
-      <span class="ey">PLC · HMI/SCADA · CƠ KHÍ · ROBOT</span>
-      <h1 id="h1">Giải pháp tự động hóa.<strong>Học và làm thực tế.</strong></h1>
-      <p class="lead">Cần lập trình PLC, thiết kế giao diện HMI hoặc mô hình cơ khí? Jr. Automation hỗ trợ từ yêu cầu, mô phỏng đến bàn giao. Học PLC Siemens từ cơ bản đến nâng cao với các bài thực hành và dự án.</p>
-      <div class="action"><a class="btn btn--amber" href="dich-vu.html">Xem dịch vụ kỹ thuật</a><a class="btn btn--ghost" href="khoa-hoc.html">Khám phá khóa học PLC</a></div>
-      <a class="jr-hero-nudge" href="hoc-vien.html">Học miễn phí tại học viện →</a>
-      <div class="portal-stats" aria-label="Nội dung học tập"><div><b>34</b><span>Bài thực hành</span></div><div><b>4</b><span>Hãng PLC</span></div><div><b>6</b><span>Nhóm thiết bị</span></div></div>
+    <div class="jr-copy">
+      <span class="ey">Tự động hóa công nghiệp</span>
+      <h1 id="h1">Lập trình PLC.<strong>Thiết kế HMI.</strong></h1>
+      <p class="lead">Từ bản vẽ cơ khí đến dây chuyền vận hành. Jr. Automation hỗ trợ thiết kế máy, lập trình và mô phỏng theo yêu cầu.</p>
+      <div class="action"><a class="btn btn--amber" href="dich-vu.html">Xem dịch vụ <span aria-hidden="true">→</span></a><a class="btn btn--ghost" href="khoa-hoc.html">Khóa học PLC</a></div>
+      <a class="jr-hero-nudge" href="hoc-vien.html">Học miễn phí với 34 bài thực hành <span aria-hidden="true">↗</span></a>
     </div>
     <figure class="jr-twin-panel" aria-label="Mô phỏng dây chuyền tự động hóa 3D">
-      <div class="jr-twin-top"><span class="jr-twin-label"><i class="jr-twin-dot" aria-hidden="true"></i> Dây chuyền mô phỏng 3D</span><button type="button" class="jr-twin-switch" aria-pressed="false" aria-controls="jr-twin-canvas">Tạm dừng</button></div>
+      <div class="jr-twin-top"><span class="jr-twin-label"><i class="jr-twin-dot" aria-hidden="true"></i>Mô phỏng 3D</span><div class="jr-controls"><button class="jr-view" type="button" aria-controls="jr-twin-canvas">Đổi góc nhìn</button><button type="button" class="jr-twin-switch" aria-pressed="false" aria-controls="jr-twin-canvas">Tạm dừng</button></div></div>
       <canvas class="jr-twin-canvas" id="jr-twin-canvas" width="720" height="496" role="img" aria-label="Mô hình ba chiều minh họa băng tải, camera, robot gắp sản phẩm và tủ PLC đang vận hành">Mô hình băng tải và robot minh họa quy trình tự động hóa.</canvas>
-      <div class="jr-twin-footer" aria-label="Trạng thái mô phỏng"><div><small>PLC mô phỏng</small><strong class="signal" data-twin-state>RUN</strong></div><div><small>Tín hiệu cảm biến</small><strong data-twin-sensor>I0.0 = 0</strong></div><div><small>Robot mô phỏng</small><strong data-twin-robot>Tiếp cận</strong></div></div>
-      <figcaption class="jr-twin-caption"><span>Minh họa nguyên lý · Không kết nối máy thật</span><a href="phong-thuc-hanh.html">Thử mô phỏng →</a></figcaption>
+      <div class="jr-twin-footer" aria-label="Trạng thái mô phỏng"><div><small>PLC</small><strong class="signal" data-twin-state>RUN</strong></div><div><small>Cảm biến</small><strong data-twin-sensor>I0.0 = 0</strong></div><div><small>Robot</small><strong data-twin-robot>Tiếp cận</strong></div></div>
+      <figcaption class="jr-twin-caption"><a href="phong-thuc-hanh.html">Mở phòng mô phỏng →</a></figcaption>
     </figure>
   </div>
 </section>
-<section class="portal-access" aria-label="Khám phá Jr. Automation"><div class="wrap portal-quick">
+<section class="portal-access" aria-label="Khám phá Jr. Automation"><div class="wrap portal-quick jr-shortcuts">
   <a href="lap-trinh-plc.html"><b>Lập trình PLC <span aria-hidden="true">↗</span></b><small>TIA Portal, LAD/SCL và kiểm thử chương trình.</small></a>
   <a href="thiet-ke-hmi.html"><b>Thiết kế HMI / SCADA <span aria-hidden="true">↗</span></b><small>Giao diện điều khiển, cảnh báo và giám sát.</small></a>
   <a href="co-khi-do-an.html"><b>Thiết kế cơ khí <span aria-hidden="true">↗</span></b><small>SolidWorks, mô hình và thiết kế máy.</small></a>
   <a href="khoa-hoc.html"><b>Khóa học PLC <span aria-hidden="true">↗</span></b><small>Lộ trình cơ bản và nâng cao.</small></a>
   <a href="hoc-vien.html"><b>Học viện miễn phí <span aria-hidden="true">↗</span></b><small>Siemens, Mitsubishi, Omron, Rockwell và HMI.</small></a>
-  <a href="thu-vien-thiet-bi.html"><b>Thiết bị &amp; dụng cụ <span aria-hidden="true">↗</span></b><small>Thông số, cách chọn và link tham khảo.</small></a>
+  <a href="thu-vien-thiet-bi.html"><b>Thư viện thiết bị <span aria-hidden="true">↗</span></b><small>Thông số, cách chọn và link tham khảo.</small></a>
 </div></section>
 <section id="khoa-hoc-noi-bat" class="portal-section portal-courses" aria-labelledby="portal-courses-title"><div class="wrap"><div class="portal-head"><div><span class="ey">Khóa học online</span><h2 id="portal-courses-title">Lộ trình lập trình PLC Siemens</h2><p>Từ nền tảng TIA Portal đến lập trình trình tự máy và kiểm thử chương trình.</p></div><a href="khoa-hoc.html">Xem toàn bộ khóa học →</a></div><div class="portal-course-grid">
   <a class="portal-course" href="khoa-hoc-plc-co-ban.html"><img src="assets/img/khoa-plc-co-ban.webp" alt="Khóa PLC Siemens S7-1200 cơ bản" loading="lazy"><div><h3>PLC Siemens S7-1200 cơ bản</h3><p>Dành cho người mới bắt đầu học lập trình PLC và mô phỏng. 32 bài học, 9 chương.</p><strong>Xem lộ trình →</strong></div></a>
@@ -132,7 +131,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 id="h-dv">Dịch vụ tự động hóa và cơ khí tại TP.HCM</h2>
-      <p>Chọn một mục để xem chi tiết và gửi yêu cầu. Việc chưa có trong danh sách, cứ nhắn để mình xem có làm được không.</p>
+      <p>Gửi yêu cầu kèm bản vẽ hoặc video mô hình để được tư vấn phạm vi công việc và báo giá.</p>
     </div>
 
     <div class="svc-grid">
@@ -329,7 +328,7 @@ const [d,r,i]=read(['b-dia','b-rpm','b-ratio']);if([d,r,i].every(Number.isFinite
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=20261209c" defer></script>
+<script src="assets/js/main.js?v=20270101m" defer></script>
 <script src="assets/js/chatbot.js?v=20261229a" defer></script>
 </body>
 </html>
