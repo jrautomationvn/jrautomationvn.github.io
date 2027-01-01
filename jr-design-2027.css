@@ -218,3 +218,22 @@
  .jr-2027 :is(.header,.jr-twin-hero,.jr-shortcuts,.portal-course,.svc,.dhero,.hub-card) *{transition:none!important;animation:none!important}
  .jr-2027 .jr-detail .dcard:hover,.jr-2027 .svc:hover,.jr-2027 .portal-course:hover,.jr-2027 .hub-card:hover,.jr-2027 .jr-shortcuts>a:hover{transform:none!important}
 }
+/* Keep the 3D controls and navigation above unobstructed on compact screens. */
+@media(max-width:1180px){
+ .jr-2027 .jrbot .jrbot__teaser{display:none!important}
+ .jr-2027 body:has(.header .nav.open) .jrbot{visibility:hidden;pointer-events:none}
+ .jr-2027 .header .nav.open{max-height:calc(100dvh - 69px);overflow-y:auto;overscroll-behavior:contain}
+}
+@media(max-width:820px){
+ .jr-2027 .jr #top .jr-twin-footer{padding-left:0;padding-right:32px}
+ .jr-2027 .jr #top .jr-twin-footer>div{padding-inline:3%}
+ .jr-2027 .jr #top .jr-twin-footer strong{font-size:.79rem}
+}
+@media(max-width:360px){
+ .jr-2027 .jr #top .jr-twin-footer{padding-right:0}
+ .jr-2027 .jr #top .jr-twin-footer strong{font-size:.74rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ .jr-2027 main:not(:has(.jr-twin-hero)) :is(.dhero,.hub-hero,.banner):first-child{animation:jr-rise .42s var(--ease-jr) backwards;transform-origin:50% 0}
+ .jr-2027 main:not(:has(.jr-twin-hero)) :is(.dhero,.hub-hero,.banner) h1{animation-delay:55ms}
+}

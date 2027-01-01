@@ -59,9 +59,9 @@
     const out='rgb('+rgb.join(',')+')';shades.set(key,out);return out;
   }
   function project(p){
-    const q=sub(p,center), scale=Math.min(width/12.35,height/7.9);
+    const q=sub(p,center), scale=Math.min(width/12.46,height/8.23);
     const z=dot(q,view), perspective=1/(1-z*.018);
-    return [width*.5+dot(q,right)*scale*perspective,height*.55-dot(q,up)*scale*perspective,z];
+    return [width*.5+dot(q,right)*scale*perspective,height*.524-dot(q,up)*scale*perspective,z];
   }
   function poly(points,base,stroke=true){
     let n=normalize(cross(sub(points[1],points[0]),sub(points[2],points[0])));
@@ -131,6 +131,22 @@
     for(const x of [-4.9,4.9])for(const z of [-2.45,2.45])cylinder([x,.19,z],.075,.014,'#adc6d3');
     for(let i=0;i<8;i++)box([-4.75+i*.29,.19,2.37],[.16,.016,.22],'#edac37');
     paint();
+    // PLC cabinet with door and status lamps.
+    box([-4.0,1.35,-1.95],[1.35,2.42,.71],'#7b9aab');
+    box([-4.0,1.39,-1.55],[1.16,2.17,.11],'#b0c5cf');
+    box([-4.0,1.86,-1.48],[.80,.48,.08],'#152d49');
+    box([-4.0,1.86,-1.43],[.68,.36,.025],'#25a3cc');
+    box([-4.45,1.31,-1.47],[.08,.35,.08],'#2a3c4b');
+    for(let n=0;n<3;n++)cylinder([-4.27+n*.27,1.13,-1.43],.055,.07,n===0?'#60d7ab':n===1?'#f8bb55':'#426078',[0,0,1],10);
+    cylinder([-4.0,2.73,-1.95],.08,.33,'#70889a');
+    cylinder([-4.0,2.94,-1.95],.14,.16,'#33d0a1');
+    paint();
+    cylinder([1.2,.30,-1.85],.72,.23,'#879fac');
+    cylinder([1.2,.63,-1.85],.49,.48,'#c3d6df');
+    cylinder([1.2,1.00,-1.85],.46,.3,'#ebae30');
+    box([1.2,1.27,-1.85],[.64,.55,.68],'#ebae30');
+    cylinder([1.2,1.55,-1.85],.39,.66,'#ffbf39',[1,0,0]);
+    paint();
     for (const x of [-4.6,-1.6,1.6,4.5]){
       for(const z of [-.86,.86]){
         box([x,.20,z],[.48,.12,.50],'#526b79');
@@ -153,21 +169,11 @@
     paint();
     // Vision station and photoelectric sensor (illustrative).
     for(const z of [-1.15])box([-1.8,1.94,z],[.16,1.68,.16],'#a5bcc5');
-    box([-1.8,2.77,0],[.23,.17,2.48],'#a5bcc5');
+
     box([-1.8,2.60,0],[.52,.26,.54],'#314d62');
     box([-1.8,2.43,0],[.20,.12,.20],'#51d7ef');
     box([-1.0,1.48,.92],[.19,.29,.22],'#276aa0');
     box([-1.0,1.48,-.92],[.19,.29,.22],'#276aa0');
-    // PLC cabinet with door and status lamps.
-    box([-4.0,1.35,-1.95],[1.35,2.42,.71],'#7b9aab');
-    box([-4.0,1.39,-1.55],[1.16,2.17,.11],'#b0c5cf');
-    box([-4.0,1.86,-1.48],[.80,.48,.08],'#152d49');
-    box([-4.0,1.86,-1.43],[.68,.36,.025],'#25a3cc');
-    box([-4.45,1.31,-1.47],[.08,.35,.08],'#2a3c4b');
-    for(let n=0;n<3;n++)cylinder([-4.27+n*.27,1.13,-1.43],.055,.07,n===0?'#60d7ab':n===1?'#f8bb55':'#426078',[0,0,1],10);
-    cylinder([-4.0,2.73,-1.95],.08,.33,'#70889a');
-    cylinder([-4.0,2.94,-1.95],.14,.16,'#33d0a1');
-    paint();
     function carton(x,y,z){
       box([x,y,z],[.62,.59,.58],'#e6ac5c');
       box([x,y+.30,z],[.14,.015,.58],'#ffe3a1');
@@ -192,18 +198,12 @@
     else if(cycle<.75)tip=mix(liftPlace,place,easing((cycle-.60)/.15));
     else if(cycle<.87)tip=mix(place,liftPlace,easing((cycle-.75)/.12));
     else tip=mix(liftPlace,liftPick,easing((cycle-.87)/.13));
-    const base=[1.2,.30,-1.85], shoulder=[1.2,1.55,-1.85];
+    const shoulder=[1.2,1.55,-1.85];
     const wrist=[tip[0],tip[1]+.38,tip[2]];
     // Two fixed-length links. Solve the elevated elbow in the radial arm plane.
     const reach=sub(wrist,shoulder), dist=Math.hypot(...reach);
     const across=normalize(cross(reach,[0,1,0])), high=normalize(cross(across,reach));
     const elbow=add(mix(shoulder,wrist,.5),mul(high,Math.sqrt(Math.max(0,2.44**2-dist**2/4))));
-    cylinder(base,.72,.23,'#879fac');
-    cylinder([1.2,.63,-1.85],.49,.48,'#c3d6df');
-    cylinder([1.2,1.00,-1.85],.46,.3,'#ebae30');
-    box([1.2,1.27,-1.85],[.64,.55,.68],'#ebae30');
-    cylinder(shoulder,.39,.66,'#ffbf39',across);
-    paint();
     beam(shoulder,elbow,.45,.48,'#ffb62f');
     cylinder(elbow,.35,.59,'#ffad22',across);
     for(const sign of [-1,1]){
@@ -238,8 +238,8 @@
       ctx.fillStyle='#071c30dc';ctx.fillRect(x,y-17,tw,24);ctx.strokeStyle='#6bacd371';ctx.strokeRect(x,y-17,tw,24);
       ctx.fillStyle='#e0f4fd';ctx.fillText(txt,x+9,y);
     }
-    if(width>440)tag([-4,2.8,-1.95],'PLC / HMI',-83,-29);
-    if(yaw>-.12 || width>540)tag([-1.8,2.77,0],'VISION',-28,-23);
+    if(width>440 && yaw>-.32)tag([-4,2.8,-1.95],'PLC / HMI',-83,-29);
+    if(width>440 && yaw<.76)tag([-1.8,2.77,0],'VISION',-28,-23);
     tag(elbow,'ROBOT',27,-24);
 
     if(sensor) sensor.textContent=on?'I0.0 = 1':'I0.0 = 0';
