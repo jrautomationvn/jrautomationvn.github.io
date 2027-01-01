@@ -241,3 +241,15 @@ document.addEventListener('play', function (e) {
   var toggle=document.querySelector('.nav__toggle');
   if(toggle)toggle.addEventListener('click',function(){if(!menu.classList.contains('open'))close()});
 })();
+
+/* JR 2027 shared visual theme; no changes to forms or payment. */
+(function () {
+  'use strict';
+  if (!document.querySelector('header.header')) return;
+  document.documentElement.classList.add('jr-2027');
+  if (document.querySelector('link[href*="jr-design-2027.css"]')) return;
+  var link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = '/jr-design-2027.css?v=1';
+  document.head.appendChild(link);
+})();
