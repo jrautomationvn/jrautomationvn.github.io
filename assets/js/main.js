@@ -250,6 +250,7 @@ document.addEventListener('play', function (e) {
   if (document.querySelector('link[href*="jr-design-2027.css"]')) return;
   var link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = '/jr-design-2027.css?v=1';
+  link.href = '/jr-design-2027.css?v=3';
+  link.setAttribute('blocking', 'render');
   document.head.appendChild(link);
 })();
